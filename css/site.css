@@ -169,15 +169,6 @@ h1, h2, h3, h4, h5, h6, .section-title, .hero-title, .brand-font { font-family: 
 .t-ranks a:hover b { color: var(--mustard); }
 
 /* ===== Latest reviews ===== */
-.t-row { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 20px; margin-top: 26px; }
-.t-vid { flex: 0 0 232px; scroll-snap-align: start; background: #fff; border-radius: 16px; overflow: hidden; color: var(--ink); text-decoration: none; box-shadow: 0 3px 0 var(--line); }
-.t-vid div { height: 186px; background: var(--navy); display: grid; place-items: center; position: relative; }
-.t-vid div img { width: 112px; height: 112px; object-fit: contain; background: #fff; border-radius: 50%; padding: 4px; }
-.t-vid div::after { content: '\25B6'; position: absolute; right: 12px; bottom: 12px; width: 42px; height: 42px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font-size: 15px; padding-left: 3px; }
-.t-vid:nth-child(3n+2) div { background: var(--mustard); }
-.t-vid:nth-child(3n) div { background: var(--sky); }
-.t-vid p { padding: 14px 16px 18px; font-size: 14px; color: var(--soft); }
-.t-vid b { display: block; font-size: 17px; line-height: 1.25; color: var(--ink); margin-bottom: 3px; }
 
 /* ===== Signup ===== */
 .t-sign-up { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 48px; align-items: center; }
@@ -343,6 +334,27 @@ h1, h2, h3, h4, h5, h6, .section-title, .hero-title, .brand-font { font-family: 
 /* on this list a check means "been", not "done" */
 .t-town-list .t-check input:checked ~ b { text-decoration: none; }
 .t-near { margin: 52px 0 22px; }
+
+/* ===== Homepage video carousel ===== */
+.t-clips { padding-inline: 0; overflow: hidden; }
+.t-clips-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 24px; padding-inline: max(4vw, 16px); }
+.t-clips-head .t-more { white-space: nowrap; color: var(--mustard); }
+.t-clips-track { --w: clamp(230px, 24vw, 320px); position: relative; display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 34px calc(50% - var(--w) / 2) 30px; }
+.t-clips-track::-webkit-scrollbar { display: none; }
+.t-clip { position: relative; flex: 0 0 var(--w); aspect-ratio: 9 / 16; scroll-snap-align: center; border-radius: 22px; overflow: hidden; background: var(--navy); color: #fff; text-decoration: none; opacity: .5; transform: scale(.88); transition: transform .35s, opacity .35s; }
+.t-clip:hover { color: #fff; opacity: .8; }
+.t-clip.on { opacity: 1; transform: none; box-shadow: 0 0 0 5px var(--mustard), 0 18px 40px rgba(0, 0, 0, .4); }
+.t-clip:focus-visible { outline: 3px solid #fff; outline-offset: 6px; opacity: 1; }
+.t-clip img, .t-clip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.t-clip video { opacity: 0; }
+.t-clip video.ready { opacity: 1; }
+.t-clip-play { position: absolute; z-index: 1; right: 14px; bottom: 16px; width: 48px; height: 48px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font-size: 17px; padding-left: 3px; }
+.t-clip-name { position: absolute; inset: auto 0 0; padding: 64px 72px 18px 18px; font-size: 15px; background: linear-gradient(to top, rgba(8, 18, 48, .92), rgba(8, 18, 48, 0)); }
+.t-clip-name b { display: block; font: 400 30px/1 var(--display); letter-spacing: .02em; margin-bottom: 4px; }
+.t-clips-nav { display: flex; justify-content: center; gap: 12px; }
+.t-clips-nav button { width: 50px; height: 50px; border-radius: 50%; border: 2px solid #fff; background: none; color: #fff; font-size: 17px; cursor: pointer; }
+.t-clips-nav button:hover { background: #fff; color: var(--deep); }
+@media (prefers-reduced-motion: reduce) { .t-clip { transition: none; } }
 
 /* ===== Results, day trips and events ===== */
 .t-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

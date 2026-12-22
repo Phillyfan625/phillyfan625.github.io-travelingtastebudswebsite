@@ -35,6 +35,9 @@ data/results.json holds the view counts on /results, copied by hand from the app
 stats. Update "checked" whenever the numbers change. A platform at 0 was not tracked.
 data/day-trips.json has one day trip per page under /day-trips/. Every "spot" is an exact
 name in spots.json, and none of them can be in unconfirmed.json.
+data/reels.json is the video carousel on the homepage, in order. "clip" is the name of a
+short silent mp4 and a matching jpg (its first frame) in Images/clips/, 432x768 and under
+half a megabyte. The spot needs a "tiktokId", which is what plays when somebody taps it.
 data/events.json lists the events on /events, soonest first. An event disappears from the
 page by itself the day after "ends". Leave "status" on until there is a real ticket link.
 """
@@ -465,6 +468,22 @@ def trip_pages(trips, by_name, unsure, streets, ranked):
                         [('Home', '/'), ('Day Trips', '/day-trips/')], body))
     return urls, cards
 
+def reel_cards(reels, by_name):
+    """The homepage video carousel."""
+    out = ''
+    for r in reels:
+        s = by_name.get(r['spot'])
+        if not s or not s.get('tiktokId'):
+            raise SystemExit('data/reels.json: "%s" is not in data/spots.json or has no tiktokId' % r['spot'])
+        for ext in ('mp4', 'jpg'):
+            if not os.path.exists(os.path.join(ROOT, 'Images/clips', r['clip'] + '.' + ext)):
+                raise SystemExit('data/reels.json: Images/clips/%s.%s is missing' % (r['clip'], ext))
+        out += ('<a class="t-clip" data-tiktok="{0}" href="https://www.tiktok.com/@travelingtastebuds/video/{0}" target="_blank" rel="noopener">'
+                '<img src="/Images/clips/{1}.jpg" alt="" loading="lazy" width="432" height="768"><video data-src="/Images/clips/{1}.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>'
+                '<span class="t-clip-play" aria-hidden="true"><i class="fas fa-play"></i></span><span class="t-clip-name"><b>{2}</b>{3}<span class="t-sr"> (watch the review)</span></span></a>\n').format(
+            e(s['tiktokId']), e(r['clip']), e(s['name']), e(s['location']))
+    return out
+
 def events_page(events):
     out = ''
     for ev in events:
@@ -734,7 +753,6 @@ def main():
         ('mexican', 'Mexican', 'food-tacos', 'Tacos with red onion and pickled peppers'),
         ('sweets', 'Sweets', 'jersey-diner', 'Stacked waffle dessert with strawberries and whipped cream at the Jersey Diner'),
         ('coffee', 'Coffee', 'food-coffee', 'Coffee topped with caramel foam')))
-    latest = sorted((s for s in spots if re.fullmatch(r'\d{15,22}', s.get('tiktokId') or '')), key=lambda s: -int(s['tiktokId']))[:10]  # TikTok ids go up over time
     blocks = {
         'spot-count': str(len(spots)),
         'map': map_svg(dots, '40 90 960 880', 'Map of South Jersey, Philadelphia and the Shore with a dot for every spot PJ has reviewed', '<text class="m-sea" x="800" y="655">the ocean</text>' + labels),
@@ -745,8 +763,7 @@ def main():
         'signs': signs(order, towns, 12),
         'town-total': str(len(order)),
         'ranks': rank_rows,
-        'latest': ''.join('<a class="t-vid" data-tiktok="{0}" href="https://www.tiktok.com/@travelingtastebuds/video/{0}" target="_blank" rel="noopener"><div><img src="{1}" alt="" loading="lazy"></div><p><b>{2}</b>{3}</p></a>\n'.format(
-            e(s['tiktokId']), e(s.get('logoImage') or '/Images/ttbLogo.png'), e(s['name']), e(s['location'])) for s in latest),
+        'reels': reel_cards(load('data/reels.json'), by_name),
         'signup': band.replace('<!-- ticket -->', '<div class="t-ticket"><h3>The first few</h3><ol>%s</ol><p>+ %d more</p></div>' % (
             ''.join('<li>%s <span>%s</span></li>' % (e(p['name']), e(p['location'].split(',')[0])) for p, _, _ in picks[:5]), len(picks) - 5)),
     }
