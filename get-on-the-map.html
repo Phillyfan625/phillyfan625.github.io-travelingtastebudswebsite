@@ -54,7 +54,6 @@
             <label>I'm here because<select name="reason" id="reason">
                 <option value="Owner: wants a feature">It's my place and I want PJ to film here</option>
                 <option value="Owner: fix listing">It's my place and the map listing needs a fix</option>
-                <option value="Owner: offer a TTB deal">It's my place and I want to offer a TTB merch deal</option>
                 <option value="Fan: suggest a spot">I'm a fan and PJ needs to try this place</option>
             </select></label>
             <label>Restaurant<input type="text" name="restaurant" autocomplete="organization" required></label>
@@ -84,7 +83,7 @@
     <script src="/js/site.js"></script>
     <script>
         // /get-on-the-map?for=fan opens with the fan option picked
-        if (new URLSearchParams(location.search).get('for') === 'fan') document.getElementById('reason').selectedIndex = 3;
+        if (new URLSearchParams(location.search).get('for') === 'fan') document.getElementById('reason').selectedIndex = 2;
     </script>
 </body>
 

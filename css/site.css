@@ -208,17 +208,6 @@ h1, h2, h3, h4, h5, h6, .section-title, .hero-title, .brand-font { font-family: 
 .t-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .t-split > img { width: 100%; height: 100%; min-height: 420px; max-height: 640px; object-fit: cover; }
 .t-split > div { padding: clamp(40px, 5vw, 80px) max(4vw, 16px); align-self: center; }
-.t-steps { list-style: none; counter-reset: s; margin: 22px 0 0; padding: 0; }
-.t-steps li { counter-increment: s; display: flex; gap: 14px; align-items: center; padding: 13px 0; font-weight: 600; border-bottom: 1px dashed rgba(255, 255, 255, .3); }
-.t-steps li::before { content: counter(s); flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--mustard); color: var(--deep); display: grid; place-items: center; font: 400 23px/1 var(--display); }
-.t-perks { display: grid; grid-template-columns: repeat(auto-fill, minmax(178px, 1fr)); gap: 14px; }
-.t-perk { background: #fff; border: 3px solid var(--navy); border-radius: 14px; padding: 16px 12px; text-align: center; color: var(--navy); text-decoration: none; display: block; }
-.t-perk:nth-child(3n+2) { border-color: var(--red); color: var(--red); }
-.t-perk:nth-child(3n) { border-color: var(--exit); color: var(--exit); }
-.t-perk:nth-child(even) { transform: rotate(1.6deg); }
-.t-perk:nth-child(odd) { transform: rotate(-1.4deg); }
-.t-perk b { display: block; font: 400 32px/1 var(--display); }
-.t-perk span { font-size: 14px; font-weight: 600; color: var(--ink); }
 
 /* ===== Town + list pages ===== */
 .t-town-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); background: var(--navy); color: #fff; }
@@ -240,7 +229,6 @@ h1, h2, h3, h4, h5, h6, .section-title, .hero-title, .brand-font { font-family: 
 .t-card p { font-size: 15px; line-height: 1.45; color: var(--soft); }
 .t-card .badge-row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .t-badge { font-size: 13px; font-weight: 700; background: var(--mustard); color: var(--deep); border-radius: 6px; padding: 5px 9px; text-decoration: none; }
-.t-badge.deal { background: #dff1e7; color: #0a5637; }
 .t-links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 8px; font-size: 14px; font-weight: 700; }
 .t-links a { color: var(--navy); text-decoration: none; padding: 7px 0; }
 .t-links a:hover { text-decoration: underline; }
@@ -359,7 +347,6 @@ h1, h2, h3, h4, h5, h6, .section-title, .hero-title, .brand-font { font-family: 
 .t-deep p > a:not([class]), .t-navy p > a:not([class]) { color: var(--mustard); }
 @media (min-width: 1100px) { .t-signs { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 @media (max-width: 700px) {
-    .t-perks { grid-template-columns: 1fr 1fr; }
     .t-merch-pic .t-pol small { font-size: 9px; }
     .t-merch-pic .t-pol figcaption { font-size: 12px; }
 }

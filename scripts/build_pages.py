@@ -109,8 +109,6 @@ def card(s, badges=(), rank=None, note=None, pin=None, town=False):
     row = ''.join(badges)
     if float(s.get('rating') or 0) > 0:
         row = '<span class="t-badge">PJ gave it %g/10</span>' % float(s['rating']) + row
-    if s.get('discount'):
-        row += '<span class="t-badge deal">%s in TTB merch</span>' % e(s['discount'])
     text = note or s.get('snippet') or ''
     if town:
         text = '%s%s' % (s['location'], '. ' + text if text else '')
@@ -294,7 +292,7 @@ def main():
         if not p.get('spot'):
             return card({'name': p['name'], 'location': p.get('location', '')}, rank=rank, note=p.get('note'), town=True)
         s = by_name[p['spot']]
-        return card(dict(s, name=p.get('name') or s['name'], location=p.get('location') or s['location'], discount=''), rank=rank,
+        return card(dict(s, name=p.get('name') or s['name'], location=p.get('location') or s['location']), rank=rank,
                     note=p.get('note') or s.get('snippet'), pin=s['name'], town=True)
 
     for L in lists:
@@ -379,8 +377,6 @@ def main():
             e(s['tiktokId']), e(s.get('logoImage') or '/Images/ttbLogo.png'), e(s['name']), e(s['location'])) for s in latest),
         'signup': band.replace('<!-- ticket -->', '<div class="t-ticket"><h3>The first few</h3><ol>%s</ol><p>+ %d more</p></div>' % (
             ''.join('<li>%s <span>%s</span></li>' % (e(p['name']), e(p['location'].split(',')[0])) for p, _, _ in picks[:5]), len(picks) - 5)),
-        'perks': ''.join('<a class="t-perk" href="/food-map?spot=%s"><b>%s</b><span>%s, %s</span></a>\n' % (
-            slug(s['name']), e(re.sub(r'\s*\(.*', '', s['discount'])), e(s['name']), e(s['location'].split(',')[0])) for s in spots if s.get('discount')),
     }
     for name in FILL:
         full = os.path.join(ROOT, name)
