@@ -79,6 +79,12 @@
         <priority>0.7</priority>
     </url>
     <url>
+        <loc>https://travelingtastebuds.org/best-food/sewell-nj</loc>
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
         <loc>https://travelingtastebuds.org/best-food/glassboro-nj</loc>
         <lastmod>2026-12-22</lastmod>
         <changefreq>weekly</changefreq>
@@ -91,25 +97,19 @@
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://travelingtastebuds.org/best-food/sewell-nj</loc>
-        <lastmod>2026-12-22</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
         <loc>https://travelingtastebuds.org/best-food/ocean-city-nj</loc>
         <lastmod>2026-12-22</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://travelingtastebuds.org/best-food/cape-may-nj</loc>
+        <loc>https://travelingtastebuds.org/best-food/swedesboro-nj</loc>
         <lastmod>2026-12-22</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://travelingtastebuds.org/best-food/swedesboro-nj</loc>
+        <loc>https://travelingtastebuds.org/best-food/cape-may-nj</loc>
         <lastmod>2026-12-22</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
@@ -127,6 +127,12 @@
         <priority>0.7</priority>
     </url>
     <url>
+        <loc>https://travelingtastebuds.org/best-food/mullica-hill-nj</loc>
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
         <loc>https://travelingtastebuds.org/best-food/north-wildwood-nj</loc>
         <lastmod>2026-12-22</lastmod>
         <changefreq>weekly</changefreq>
@@ -134,12 +140,6 @@
     </url>
     <url>
         <loc>https://travelingtastebuds.org/best-food/atlantic-city-nj</loc>
-        <lastmod>2026-12-22</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://travelingtastebuds.org/best-food/mullica-hill-nj</loc>
         <lastmod>2026-12-22</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
@@ -163,6 +163,12 @@
         <priority>0.7</priority>
     </url>
     <url>
+        <loc>https://travelingtastebuds.org/best-food/woodbury-nj</loc>
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
         <loc>https://travelingtastebuds.org/best-food/beach-haven-nj</loc>
         <lastmod>2026-12-22</lastmod>
         <changefreq>weekly</changefreq>
@@ -175,7 +181,7 @@
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://travelingtastebuds.org/best-food/woodbury-nj</loc>
+        <loc>https://travelingtastebuds.org/best-food/turnersville-nj</loc>
         <lastmod>2026-12-22</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
@@ -199,6 +205,18 @@
         <priority>0.7</priority>
     </url>
     <url>
+        <loc>https://travelingtastebuds.org/best-food/collingswood-nj</loc>
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://travelingtastebuds.org/best-food/deptford-nj</loc>
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
         <loc>https://travelingtastebuds.org/best-food/montclair-nj</loc>
         <lastmod>2026-12-22</lastmod>
         <changefreq>weekly</changefreq>
@@ -217,18 +235,6 @@
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://travelingtastebuds.org/best-food/collingswood-nj</loc>
-        <lastmod>2026-12-22</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://travelingtastebuds.org/best-food/deptford-nj</loc>
-        <lastmod>2026-12-22</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
         <loc>https://travelingtastebuds.org/best-food/hammonton-nj</loc>
         <lastmod>2026-12-22</lastmod>
         <changefreq>weekly</changefreq>
@@ -236,12 +242,6 @@
     </url>
     <url>
         <loc>https://travelingtastebuds.org/best-food/merchantville-nj</loc>
-        <lastmod>2026-12-22</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://travelingtastebuds.org/best-food/turnersville-nj</loc>
         <lastmod>2026-12-22</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
@@ -2809,6 +2809,12 @@
         <priority>0.7</priority>
     </url>
     <url>
+        <loc>https://travelingtastebuds.org/spots/dots-homemade-ice-cream-and-water-ice</loc>
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
         <loc>https://travelingtastebuds.org/spots/ishkabibbles</loc>
         <lastmod>2026-12-22</lastmod>
         <changefreq>weekly</changefreq>
@@ -2816,6 +2822,18 @@
     </url>
     <url>
         <loc>https://travelingtastebuds.org/spots/jims-south-st</loc>
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://travelingtastebuds.org/spots/latteria</loc>
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://travelingtastebuds.org/spots/silver-coin-diner</loc>
         <lastmod>2026-12-22</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
@@ -3326,6 +3344,126 @@
     </url>
     <url>
         <loc>https://travelingtastebuds.org/spots/dolans-bar</loc>
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://travelingtastebuds.org/spots/jims-pizza</loc>
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://travelingtastebuds.org/spots/chit-chat-diner</loc>
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://travelingtastebuds.org/spots/rays-pizza-swedesboro</loc>
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://travelingtastebuds.org/spots/mama-francesca-pizzeria</loc>
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://travelingtastebuds.org/spots/blue-plate</loc>
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://travelingtastebuds.org/spots/luna-restaurant</loc>
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://travelingtastebuds.org/spots/local-bar-and-kitchen</loc>
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://travelingtastebuds.org/spots/franks-ii-pizzeria</loc>
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://travelingtastebuds.org/spots/twp-deli</loc>
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://travelingtastebuds.org/spots/the-wing-kitchen</loc>
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://travelingtastebuds.org/spots/nifty-fiftys</loc>
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://travelingtastebuds.org/spots/carmens-deli</loc>
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://travelingtastebuds.org/spots/hoagie-haven</loc>
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://travelingtastebuds.org/spots/jersey-freeze</loc>
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://travelingtastebuds.org/spots/cold-stone-creamery-sewell</loc>
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://travelingtastebuds.org/spots/sunshine-nutrition</loc>
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://travelingtastebuds.org/spots/gianmarcos</loc>
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://travelingtastebuds.org/spots/colonial-diner</loc>
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://travelingtastebuds.org/spots/guss-pizzeria</loc>
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://travelingtastebuds.org/spots/pizzeria-manninos</loc>
         <lastmod>2026-12-22</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
