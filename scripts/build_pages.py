@@ -102,6 +102,8 @@ def links(s, pin=None):
         out.append('<a data-tiktok="{0}" href="https://www.tiktok.com/@travelingtastebuds/video/{0}" target="_blank" rel="noopener"><i class="fab fa-tiktok"></i> Watch the review</a>'.format(e(s['tiktokId'])))
     if re.fullmatch(r'[A-Za-z0-9_-]{5,40}', s.get('instagramCode') or ''):
         out.append('<a href="https://www.instagram.com/reel/%s/" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> Instagram</a>' % e(s['instagramCode']))
+    if re.fullmatch(r'[A-Za-z0-9_-]{11}', s.get('youtubeId') or ''):
+        out.append('<a href="https://www.youtube.com/shorts/%s" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> YouTube</a>' % e(s['youtubeId']))
     out.append('<a href="/food-map?spot=%s"><i class="fas fa-map-pin"></i> On the map</a>' % slug(pin or s['name']))
     return '<div class="t-links">%s</div>' % ''.join(out)
 
