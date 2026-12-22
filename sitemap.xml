@@ -85,13 +85,13 @@
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://travelingtastebuds.org/best-food/sewell-nj</loc>
+        <loc>https://travelingtastebuds.org/best-food/cherry-hill-nj</loc>
         <lastmod>2026-12-22</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://travelingtastebuds.org/best-food/cherry-hill-nj</loc>
+        <loc>https://travelingtastebuds.org/best-food/sewell-nj</loc>
         <lastmod>2026-12-22</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
@@ -121,25 +121,25 @@
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://travelingtastebuds.org/best-food/north-wildwood-nj</loc>
-        <lastmod>2026-12-22</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
         <loc>https://travelingtastebuds.org/best-food/marlton-nj</loc>
         <lastmod>2026-12-22</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://travelingtastebuds.org/best-food/mullica-hill-nj</loc>
+        <loc>https://travelingtastebuds.org/best-food/north-wildwood-nj</loc>
         <lastmod>2026-12-22</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://travelingtastebuds.org/best-food/atlantic-city-nj</loc>
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://travelingtastebuds.org/best-food/mullica-hill-nj</loc>
         <lastmod>2026-12-22</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
@@ -175,6 +175,12 @@
         <priority>0.7</priority>
     </url>
     <url>
+        <loc>https://travelingtastebuds.org/best-food/woodbury-nj</loc>
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
         <loc>https://travelingtastebuds.org/best-food/maple-shade-nj</loc>
         <lastmod>2026-12-22</lastmod>
         <changefreq>weekly</changefreq>
@@ -205,7 +211,7 @@
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://travelingtastebuds.org/best-food/woodbury-nj</loc>
+        <loc>https://travelingtastebuds.org/best-food/voorhees-nj</loc>
         <lastmod>2026-12-22</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
@@ -241,7 +247,7 @@
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://travelingtastebuds.org/best-food/voorhees-nj</loc>
+        <loc>https://travelingtastebuds.org/best-food/vineland-nj</loc>
         <lastmod>2026-12-22</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
