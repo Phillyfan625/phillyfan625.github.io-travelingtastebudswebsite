@@ -514,7 +514,7 @@ def events_page(events):
         </form>
         <div class="t-done" hidden><b>You're on the list.</b><p>You'll hear from us when there's a date.</p></div>
     </div>
-    <figure class="t-pol"><img src="/Images/site/cornhole.jpg" alt="PJ holding Shannon up in front of the Traveling Tastebuds balloon wall" loading="lazy"><figcaption>last time was a good time<small>Photo: @itsmediabymo</small></figcaption></figure>
+    <figure class="t-pol"><img src="/Images/site/cornhole-champs.jpg" style="aspect-ratio:1300/793" alt="PJ and the 2026 Cornhole Classic champions holding their trophies" loading="lazy"><figcaption>your 2026 champs<small>Photo: @itsmediabymo</small></figcaption></figure>
 </div></section>
 <section class="t-band t-deep" style="padding-block:34px"><div class="t-wrap"><p>Cornhole photos by <a href="https://www.instagram.com/itsmediabymo/">@itsmediabymo</a>.</p></div></section>
 <script>
