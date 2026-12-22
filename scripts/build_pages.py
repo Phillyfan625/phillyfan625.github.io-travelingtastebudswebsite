@@ -495,9 +495,9 @@ def events_page(events):
 </div></article>
 ''' % (e(ev.get('color')), e(ev['ends']), art, e(ev['when']), e(ev['name']), e(ev['where']), e(ev['text']), e(ev['status']), e(ev['name']),
        '<a class="t-btn t-btn-2" href="%s">See last year</a>' % e(ev['link']) if ev.get('link') else '')
-    body = '''<section class="t-band t-red"><div class="t-wrap"><p class="t-note">come hang out</p><h1 class="t-h2" style="font-size:clamp(60px,8.4vw,124px)">Eat with me in real life</h1><p class="t-sub">Parties, cornhole and an excuse to get everybody in the same place. Here's what's coming up.</p></div></section>
+    body = '''<section class="t-band t-red"><div class="t-wrap"><p class="t-note">come hang out</p><h1 class="t-h2" style="font-size:clamp(60px,8.4vw,124px)">Eat with me in real life</h1><p class="t-sub">Parties, cornhole and an excuse to get everybody in the same place.</p></div></section>
 <main class="t-band"><div class="t-wrap t-events">
-%s<p class="t-events-none t-sub" hidden>Nothing on the calendar right now. Leave your email below and you'll know before anybody else.</p>
+%s<p class="t-events-none t-sub"%s>Nothing on the calendar right now. Leave your email below and you'll know before anybody else.</p>
 </div></main>
 <section class="t-band t-navy" id="first"><div class="t-wrap t-sign-up">
     <div>
@@ -532,8 +532,8 @@ def events_page(events):
     box.querySelector('.t-events-none').hidden = left > 0;
 })();
 </script>
-''' % (out, FORM, ''.join('<option>%s</option>' % e(ev['name']) for ev in events))
-    return page('events', 'Events: Cornhole, St. Patrick\'s Day and More | Traveling Tastebuds',
+''' % (out, ' hidden' if events else '', FORM, ''.join('<option>%s</option>' % e(ev['name']) for ev in events))
+    return page('events', 'Events: Parties, Cornhole and More | Traveling Tastebuds',
                 'Come eat, drink and play cornhole with Traveling Tastebuds. See what\'s coming up in South Jersey and at the Shore, and hear about it first.',
                 [('Home', '/'), ('Events', '/events')], body)
 
