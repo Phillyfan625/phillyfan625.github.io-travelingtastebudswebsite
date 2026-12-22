@@ -1,0 +1,94 @@
+[
+  {
+    "id": "r1-town",
+    "starts": "2026-12-21",
+    "question": "Which town should I eat my way through?",
+    "options": [
+      {
+        "id": "asbury-park",
+        "label": "Asbury Park"
+      },
+      {
+        "id": "red-bank",
+        "label": "Red Bank"
+      },
+      {
+        "id": "lambertville",
+        "label": "Lambertville"
+      },
+      {
+        "id": "new-hope",
+        "label": "New Hope, PA"
+      }
+    ]
+  },
+  {
+    "id": "r2-hunt",
+    "starts": "2027-01-04",
+    "question": "What should I go hunt down?",
+    "options": [
+      {
+        "id": "chicken-parm",
+        "label": "The best chicken parm"
+      },
+      {
+        "id": "pork-roll",
+        "label": "The best pork roll, egg and cheese"
+      },
+      {
+        "id": "tomato-pie",
+        "label": "The best tomato pie"
+      },
+      {
+        "id": "soft-serve",
+        "label": "The best soft serve"
+      }
+    ]
+  },
+  {
+    "id": "r3-drive",
+    "starts": "2027-01-11",
+    "question": "Which one is worth the drive?",
+    "options": [
+      {
+        "id": "lancaster",
+        "label": "Lancaster, PA"
+      },
+      {
+        "id": "wilmington",
+        "label": "Wilmington, DE"
+      },
+      {
+        "id": "phoenixville",
+        "label": "Phoenixville, PA"
+      },
+      {
+        "id": "allentown",
+        "label": "Allentown, PA"
+      }
+    ]
+  },
+  {
+    "id": "r4-shore",
+    "starts": "2027-01-18",
+    "question": "Which Shore town is next?",
+    "options": [
+      {
+        "id": "brigantine",
+        "label": "Brigantine"
+      },
+      {
+        "id": "smithville",
+        "label": "Smithville"
+      },
+      {
+        "id": "tuckerton",
+        "label": "Tuckerton"
+      },
+      {
+        "id": "seaside",
+        "label": "Seaside Heights"
+      }
+    ]
+  }
+]

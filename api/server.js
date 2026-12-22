@@ -194,6 +194,7 @@ async function connectDB() {
     await db.collection('testimonials').createIndex({ createdAt: -1 });
     await db.collection('settings').createIndex({ key: 1 }, { unique: true });
     await db.collection('packages').createIndex({ sortOrder: 1 });
+    await db.collection('votes').createIndex({ poll: 1, voter: 1 }, { unique: true });
 }
 
 // ── Middleware ──────────────────────────────────────
@@ -752,6 +753,65 @@ app.post('/api/seed', requireAuth, async (req, res) => {
     } catch (err) {
         console.error('Seed error:', err);
         res.status(500).json({ error: 'Failed to seed database' });
+    }
+});
+
+// ── Weekly vote ("Where am I going next?") ─────────
+// The questions live in data/polls.json. One vote per browser; voting again changes it.
+
+let polls = [];
+try {
+    polls = require('../data/polls.json');
+} catch (err) {
+    console.error('data/polls.json not found, voting is off');
+}
+
+const voteLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 20,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { error: 'Too many votes, please try again later' }
+});
+
+async function countVotes(poll) {
+    const rows = await db.collection('votes').aggregate([
+        { $match: { poll: poll.id } },
+        { $group: { _id: '$option', n: { $sum: 1 } } }
+    ]).toArray();
+    const counts = {};
+    poll.options.forEach(o => { counts[o.id] = 0; });
+    rows.forEach(r => { if (r._id in counts) counts[r._id] = r.n; });
+    return counts;
+}
+
+app.get('/api/polls/:id', async (req, res) => {
+    const poll = polls.find(p => p.id === req.params.id);
+    if (!poll) return res.status(404).json({ error: 'Poll not found' });
+    try {
+        res.json({ counts: await countVotes(poll) });
+    } catch (err) {
+        console.error('GET /api/polls error:', err);
+        res.status(500).json({ error: 'Failed to load votes' });
+    }
+});
+
+app.post('/api/polls/:id', voteLimiter, async (req, res) => {
+    const poll = polls.find(p => p.id === req.params.id);
+    if (!poll) return res.status(404).json({ error: 'Poll not found' });
+    const { option, voter } = req.body || {};
+    if (!poll.options.some(o => o.id === option)) return res.status(400).json({ error: 'Unknown option' });
+    if (typeof voter !== 'string' || !/^[a-z0-9-]{16,64}$/.test(voter)) return res.status(400).json({ error: 'Invalid voter' });
+    try {
+        await db.collection('votes').updateOne(
+            { poll: poll.id, voter },
+            { $set: { option, updatedAt: new Date() } },
+            { upsert: true }
+        );
+        res.json({ counts: await countVotes(poll) });
+    } catch (err) {
+        console.error('POST /api/polls error:', err);
+        res.status(500).json({ error: 'Failed to save vote' });
     }
 });
 

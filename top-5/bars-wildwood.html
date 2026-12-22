@@ -5,21 +5,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Top 5 Bar Spots in the Wildwoods | Traveling Tastebuds</title>
-    <link rel="stylesheet" href="/styles.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="icon" href="/favicon.ico" type="image/x-icon">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#1e40af">
     <meta name="description" content="Top 5 Bar Spots in the Wildwoods, ranked by PJ of Traveling Tastebuds: Keenan&#x27;s, The Inlet, Seaport Pier, Tacos &amp; Tequila, Exit 6.">
     <link rel="canonical" href="https://travelingtastebuds.org/top-5/bars-wildwood">
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <meta name="author" content="Traveling Tastebuds">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/site.css">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#0f2358">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Top 5 Bar Spots in the Wildwoods | Traveling Tastebuds">
     <meta property="og:description" content="Top 5 Bar Spots in the Wildwoods, ranked by PJ of Traveling Tastebuds: Keenan&#x27;s, The Inlet, Seaport Pier, Tacos &amp; Tequila, Exit 6.">
@@ -27,162 +24,48 @@
     <meta property="og:url" content="https://travelingtastebuds.org/top-5/bars-wildwood">
     <meta property="og:site_name" content="Traveling Tastebuds">
     <meta name="twitter:card" content="summary_large_image">
-    <script type="application/ld+json">
-[
-    {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-            {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Home",
-                "item": "https://travelingtastebuds.org/"
-            },
-            {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "Top 5 Lists",
-                "item": "https://travelingtastebuds.org/best-food/"
-            },
-            {
-                "@type": "ListItem",
-                "position": 3,
-                "name": "Top 5 Bar Spots in the Wildwoods",
-                "item": "https://travelingtastebuds.org/top-5/bars-wildwood"
-            }
-        ]
-    },
-    {
-        "@context": "https://schema.org",
-        "@type": "ItemList",
-        "name": "Top 5 Bar Spots in the Wildwoods | Traveling Tastebuds",
-        "numberOfItems": 5,
-        "itemListElement": [
-            {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Keenan's Irish Pub",
-                "url": "https://travelingtastebuds.org/food-map?spot=keenans-irish-pub"
-            },
-            {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "The Inlet",
-                "url": "https://travelingtastebuds.org/food-map?spot=the-inlet"
-            },
-            {
-                "@type": "ListItem",
-                "position": 3,
-                "name": "Seaport Pier",
-                "url": "https://travelingtastebuds.org/food-map?spot=seaport-pier"
-            },
-            {
-                "@type": "ListItem",
-                "position": 4,
-                "name": "Tacos & Tequila",
-                "url": "https://travelingtastebuds.org/food-map?spot=tacos-and-tequila"
-            },
-            {
-                "@type": "ListItem",
-                "position": 5,
-                "name": "Exit 6",
-                "url": "https://travelingtastebuds.org/food-map?spot=exit-6"
-            }
-        ]
-    }
-]
-    </script>
-    <style>
-        .town-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; }
-        .town-card { background: #fff; border: 1px solid var(--glass-border, #e5e7eb); border-radius: 16px; padding: 1.25rem; display: flex; flex-direction: column; }
-        .town-card-top { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0.6rem; }
-        .town-card-top img { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; flex: none; }
-        .town-card h2, .town-card h3 { font-size: 1.1rem; margin: 0; font-family: 'Poppins', sans-serif; font-weight: 600; }
-        .town-card .rank { font-family: 'Chewy', cursive; font-size: 1.6rem; color: var(--accent, #f7a94b); flex: none; }
-        .town-card p { font-size: 0.9rem; color: var(--text-muted, #6b7280); margin: 0 0 0.6rem; }
-        .town-links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.85rem; font-weight: 600; }
-        .town-links a { color: var(--header-color, #1e40af); text-decoration: none; }
-        .town-links a:hover { text-decoration: underline; }
-        .town-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
-        .town-chips a { padding: 0.45rem 1rem; border-radius: 50px; border: 1px solid var(--glass-border, #e5e7eb); background: #fff; color: var(--header-color, #1e40af); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
-        .town-chips a:hover { background: var(--header-color, #1e40af); color: #fff; }
-    </style>
+    <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://travelingtastebuds.org/"}, {"@type": "ListItem", "position": 2, "name": "PJ's lists", "item": "https://travelingtastebuds.org/best-food/"}, {"@type": "ListItem", "position": 3, "name": "Top 5 Bar Spots in the Wildwoods", "item": "https://travelingtastebuds.org/top-5/bars-wildwood"}]}, {"@context": "https://schema.org", "@type": "ItemList", "name": "Top 5 Bar Spots in the Wildwoods | Traveling Tastebuds", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Keenan's Irish Pub", "url": "https://travelingtastebuds.org/food-map?spot=keenans-irish-pub"}, {"@type": "ListItem", "position": 2, "name": "The Inlet", "url": "https://travelingtastebuds.org/food-map?spot=the-inlet"}, {"@type": "ListItem", "position": 3, "name": "Seaport Pier", "url": "https://travelingtastebuds.org/food-map?spot=seaport-pier"}, {"@type": "ListItem", "position": 4, "name": "Tacos & Tequila", "url": "https://travelingtastebuds.org/food-map?spot=tacos-and-tequila"}, {"@type": "ListItem", "position": 5, "name": "Exit 6", "url": "https://travelingtastebuds.org/food-map?spot=exit-6"}]}]</script>
 </head>
 
-<body>
+<body class="t-page">
     <script src="/navbar-loader.js"></script>
-    <section class="services-hero">
-        <div class="hero-content">
-            <h1 class="section-title" style="font-size: 2.5rem;">Top 5 Bar Spots in the Wildwoods</h1>
-            <p class="section-subtitle">PJ&#x27;s five favorite bars in the Wildwoods, plus three honorable mentions.</p>
-            <hr class="section-divider">
-        </div>
-    </section>
-    <section class="container" style="padding: 2rem 1rem 4rem; max-width: 760px;">
-        <div class="town-grid" style="grid-template-columns: 1fr;">
-            <article class="town-card">
-                <div class="town-card-top"><span class="rank">#1</span><img src="/Images/ttbLogo.png" alt="Keenan&#x27;s logo" loading="lazy" width="56" height="56"><h2>Keenan&#x27;s</h2></div>
-                <p>Live music and nightlife</p>
-                <p><i class="fas fa-map-marker-alt" style="color:var(--accent);"></i> North Wildwood, NJ</p>
-                <div class="town-links"><a href="/food-map?spot=keenans-irish-pub"><i class="fas fa-map-location-dot"></i> See it on the map</a></div>
-            </article>
-            <article class="town-card">
-                <div class="town-card-top"><span class="rank">#2</span><img src="/Images/ttbLogo.png" alt="The Inlet logo" loading="lazy" width="56" height="56"><h2>The Inlet</h2></div>
-                <p>Ocean views and music</p>
-                <p><i class="fas fa-map-marker-alt" style="color:var(--accent);"></i> North Wildwood, NJ</p>
-                <div class="town-links"><a href="/food-map?spot=the-inlet"><i class="fas fa-map-location-dot"></i> See it on the map</a></div>
-            </article>
-            <article class="town-card">
-                <div class="town-card-top"><span class="rank">#3</span><img src="/Images/ttbLogo.png" alt="Seaport Pier logo" loading="lazy" width="56" height="56"><h2>Seaport Pier</h2></div>
-                <p>Boardwalk drinks</p>
-                <p><i class="fas fa-map-marker-alt" style="color:var(--accent);"></i> North Wildwood, NJ</p>
-                <div class="town-links"><a href="/food-map?spot=seaport-pier"><i class="fas fa-map-location-dot"></i> See it on the map</a></div>
-            </article>
-            <article class="town-card">
-                <div class="town-card-top"><span class="rank">#4</span><img src="/Images/ttbLogo.png" alt="Tacos &amp; Tequila logo" loading="lazy" width="56" height="56"><h2>Tacos &amp; Tequila</h2></div>
-                <p>Fun outside area</p>
-                <p><i class="fas fa-map-marker-alt" style="color:var(--accent);"></i> North Wildwood, NJ</p>
-                <div class="town-links"><a href="/food-map?spot=tacos-and-tequila"><i class="fas fa-map-location-dot"></i> See it on the map</a></div>
-            </article>
-            <article class="town-card">
-                <div class="town-card-top"><span class="rank">#5</span><img src="/Images/ttbLogo.png" alt="Exit 6 logo" loading="lazy" width="56" height="56"><h2>Exit 6</h2></div>
-                <p>Shore nightlife</p>
-                <p><i class="fas fa-map-marker-alt" style="color:var(--accent);"></i> North Wildwood, NJ</p>
-                <div class="town-links"><a href="/food-map?spot=exit-6"><i class="fas fa-map-location-dot"></i> See it on the map</a></div>
-            </article>
-        </div>
-        <h2 class="section-title" style="font-size:1.5rem;text-align:center;margin:2rem 0 1rem;">Honorable mentions</h2>
-        <div class="town-grid" style="grid-template-columns: 1fr;">
-            <article class="town-card">
-                <div class="town-card-top"><img src="/Images/ttbLogo.png" alt="Westside Saloon logo" loading="lazy" width="56" height="56"><h2>Westside Saloon</h2></div>
-                <p>Local hangout</p>
-                <p><i class="fas fa-map-marker-alt" style="color:var(--accent);"></i> West Wildwood, NJ</p>
-                <div class="town-links"><a href="https://www.tiktok.com/@travelingtastebuds/video/7384957945861115166" target="_blank" rel="noopener"><i class="fab fa-tiktok"></i> Watch the review</a> <a href="/food-map?spot=westside-saloon"><i class="fas fa-map-location-dot"></i> See it on the map</a></div>
-            </article>
-            <article class="town-card">
-                <div class="town-card-top"><img src="/Images/ttbLogo.png" alt="Anglesea Pub logo" loading="lazy" width="56" height="56"><h2>Anglesea Pub</h2></div>
-                <p>Irish pub atmosphere</p>
-                <p><i class="fas fa-map-marker-alt" style="color:var(--accent);"></i> North Wildwood, NJ</p>
-                <div class="town-links"><a href="https://www.instagram.com/reel/DKNsfZXNdQB/" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> Instagram reel</a> <a href="/food-map?spot=anglesea-pub"><i class="fas fa-map-location-dot"></i> See it on the map</a></div>
-            </article>
-            <article class="town-card">
-                <div class="town-card-top"><img src="/Images/ttbLogo.png" alt="#1 Tavern logo" loading="lazy" width="56" height="56"><h2>#1 Tavern</h2></div>
-                <p>Must try: Super Tully Nut</p>
-                <p><i class="fas fa-map-marker-alt" style="color:var(--accent);"></i> North Wildwood, NJ</p>
-                <div class="town-links"><a href="https://www.instagram.com/reel/Cxl6JACO2PN/" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> Instagram reel</a> <a href="/food-map?spot=1-tavern"><i class="fas fa-map-location-dot"></i> See it on the map</a></div>
-            </article>
-        </div>
-        <p style="text-align:center;margin-top:1.5rem;"><a href="https://www.instagram.com/p/Ddul9DlGvXX/" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> See the original post on Instagram</a></p>
-        <p style="text-align:center;margin-top:1rem;"><a href="/best-food/">More lists and towns</a></p>
-    </section>
+<section class="t-band t-navy"><div class="t-wrap"><p class="t-crumb"><a href="/best-food/#top5">All of PJ's lists</a></p><h1 class="t-h2" style="font-size:clamp(52px,7.4vw,104px)">Top 5 Bar Spots in the Wildwoods</h1><p class="t-sub">PJ&#x27;s five favorite bars in the Wildwoods, plus three honorable mentions.</p></div></section>
+<main class="t-band"><div class="t-wrap" style="max-width:820px"><div class="t-cards" style="grid-template-columns:minmax(0,1fr)">
+<article class="t-card rank"><span class="no">1</span><span class="t-ico"><i class="fas fa-beer-mug-empty" aria-hidden="true"></i></span><h3><a href="/spots/keenans-irish-pub">Keenan&#x27;s</a></h3><p>North Wildwood, NJ. Live music and nightlife</p><div class="t-links"><a href="/food-map?spot=keenans-irish-pub"><i class="fas fa-map-pin"></i> On the map</a></div></article>
+<article class="t-card rank"><span class="no">2</span><span class="t-ico"><i class="fas fa-shrimp" aria-hidden="true"></i></span><h3><a href="/spots/the-inlet">The Inlet</a></h3><p>North Wildwood, NJ. Ocean views and music</p><div class="t-links"><a href="/food-map?spot=the-inlet"><i class="fas fa-map-pin"></i> On the map</a></div></article>
+<article class="t-card rank"><span class="no">3</span><span class="t-ico"><i class="fas fa-beer-mug-empty" aria-hidden="true"></i></span><h3><a href="/spots/seaport-pier">Seaport Pier</a></h3><p>North Wildwood, NJ. Boardwalk drinks</p><div class="t-links"><a href="/food-map?spot=seaport-pier"><i class="fas fa-map-pin"></i> On the map</a></div></article>
+<article class="t-card rank"><span class="no">4</span><span class="t-ico"><i class="fas fa-pepper-hot" aria-hidden="true"></i></span><h3><a href="/spots/tacos-and-tequila">Tacos &amp; Tequila</a></h3><p>North Wildwood, NJ. Fun outside area</p><div class="t-links"><a href="/food-map?spot=tacos-and-tequila"><i class="fas fa-map-pin"></i> On the map</a></div></article>
+<article class="t-card rank"><span class="no">5</span><span class="t-ico"><i class="fas fa-beer-mug-empty" aria-hidden="true"></i></span><h3><a href="/spots/exit-6">Exit 6</a></h3><p>North Wildwood, NJ. Shore nightlife</p><div class="t-links"><a href="/food-map?spot=exit-6"><i class="fas fa-map-pin"></i> On the map</a></div></article>
+</div>
+<h2 class="t-h2" style="font-size:44px;margin:44px 0 18px">Honorable mentions</h2><div class="t-cards" style="grid-template-columns:minmax(0,1fr)">
+<article class="t-card"><span class="t-ico"><i class="fas fa-beer-mug-empty" aria-hidden="true"></i></span><h3><a href="/spots/westside-saloon">Westside Saloon</a></h3><p>West Wildwood, NJ. Local hangout</p><div class="t-links"><a data-tiktok="7384957945861115166" href="https://www.tiktok.com/@travelingtastebuds/video/7384957945861115166" target="_blank" rel="noopener"><i class="fab fa-tiktok"></i> Watch the review</a><a href="/food-map?spot=westside-saloon"><i class="fas fa-map-pin"></i> On the map</a></div></article>
+<article class="t-card"><span class="t-ico"><i class="fas fa-beer-mug-empty" aria-hidden="true"></i></span><h3><a href="/spots/anglesea-pub">Anglesea Pub</a></h3><p>North Wildwood, NJ. Irish pub atmosphere</p><div class="t-links"><a href="https://www.instagram.com/reel/DKNsfZXNdQB/" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> Instagram</a><a href="/food-map?spot=anglesea-pub"><i class="fas fa-map-pin"></i> On the map</a></div></article>
+<article class="t-card"><span class="t-ico"><i class="fas fa-beer-mug-empty" aria-hidden="true"></i></span><h3><a href="/spots/1-tavern">#1 Tavern</a></h3><p>North Wildwood, NJ. Must try: Super Tully Nut</p><div class="t-links"><a href="https://www.instagram.com/reel/Cxl6JACO2PN/" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> Instagram</a><a href="/food-map?spot=1-tavern"><i class="fas fa-map-pin"></i> On the map</a></div></article>
+</div>
+<p><a class="t-more" href="https://www.instagram.com/p/Ddul9DlGvXX/" target="_blank" rel="noopener">Disagree? Tell PJ on the original post</a></p>
+</div></main>
+<section class="t-band t-red" id="the-25"><div class="t-wrap t-sign-up">
+    <div>
+        <p class="t-note">free, no gatekeeping</p>
+        <h2 class="t-h2">The 25 spots you have to try</h2>
+        <p class="t-sub">662 places is a lot. This is the short list, pulled straight from PJ's own rankings. Drop your email and it opens right away, with a box to check off each one.</p>
+        <form class="t-form t-inline" data-ttb-form action="https://formspree.io/f/meqvrjrg" method="POST">
+            <input type="hidden" name="_subject" value="Website: send me the 25">
+            <input type="hidden" name="list" value="The 25">
+            <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input type="email" name="email" placeholder="you@email.com" aria-label="Your email" autocomplete="email" required>
+            <button class="t-btn" type="submit">Get the 25</button>
+            <p class="t-form-msg" role="status"></p>
+        </form>
+        <div class="t-done" hidden><b>You're in.</b><p>Here's your list. Bookmark it, it remembers what you've checked off.</p><p style="margin-top:16px"><a class="t-btn" href="/the-25">Open the 25</a></p></div>
+        <p class="t-fine">New spots, events and merch drops now and then. Unsubscribe whenever by replying "stop".</p>
+    </div>
+    <!-- ticket -->
+</div></section>
+<section class="t-band"><div class="t-wrap"><h2 class="t-h2">More lists</h2><div class="t-chips"><a href="/top-5/wings-south-jersey">Top 5 Wings in South Jersey</a><a href="/top-5/cheesesteaks-philly">Top 5 Cheesesteaks in Philly</a><a href="/top-5/burgers-south-jersey">Top 5 Burgers in South Jersey</a><a href="/top-5/wildwood-eats">Top 5 Wildwood Eats</a><a href="/top-5/cheesesteaks-south-jersey">Top 5 Cheesesteaks in South Jersey</a><a href="/top-5/ice-cream-south-jersey">Top 5 Ice Cream Spots in South Jersey</a><a href="/top-5/pizza-south-jersey">Top 5 Pizza Spots in South Jersey</a><a href="/top-5/diners-south-jersey">Top 5 Diners in South Jersey</a><a href="/top-5/sandwich-shops-south-jersey">Top 5 Sandwich Shops in South Jersey</a><a href="/top-5/dive-bars-south-jersey">Top 10 Dive Bars in South Jersey</a></div></div></section>
 
     <div id="footer-container"></div>
-    <script>
-        fetch('/footer.html').then(function (r) { return r.text(); })
-            .then(function (html) { document.getElementById('footer-container').innerHTML = html; })
-            .catch(function () {});
-    </script>
+    <script src="/js/site.js"></script>
 </body>
 
 </html>

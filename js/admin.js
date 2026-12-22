@@ -962,7 +962,7 @@ function selectSpot(spotId) {
         document.getElementById('testimonialLocation').value = spot.location || '';
     }
     if (!document.getElementById('testimonialTiktokUrl').value.trim() && spot.tiktokId) {
-        document.getElementById('testimonialTiktokUrl').value = 'https://www.tiktok.com/@the.traveling.tastebuds/video/' + spot.tiktokId;
+        document.getElementById('testimonialTiktokUrl').value = 'https://www.tiktok.com/@travelingtastebuds/video/' + spot.tiktokId;
     }
 }
 

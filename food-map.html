@@ -10,7 +10,7 @@
         integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Poppins:wght@300;400;500;600;700&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -22,12 +22,12 @@
         .map-filters { margin-top: 0.75rem; }
         .map-chip-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); margin: 0.6rem 0 0.35rem; }
         .map-chip-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-        .map-chip { display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid var(--card-border); background: var(--card-bg); color: var(--text-white); font-family: 'Poppins', sans-serif; font-size: 0.78rem; font-weight: 500; padding: 0.35rem 0.75rem; border-radius: 50px; cursor: pointer; white-space: nowrap; transition: var(--transition); }
+        .map-chip { display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid var(--card-border); background: var(--card-bg); color: var(--text-white); font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 500; padding: 0.35rem 0.75rem; border-radius: 50px; cursor: pointer; white-space: nowrap; transition: var(--transition); }
         .map-chip:hover { border-color: var(--header-color); }
         .map-chip.active { background: var(--header-color); border-color: var(--header-color); color: #fff; }
         .map-chip-count { font-size: 0.7rem; opacity: 0.65; }
         .map-chip.loading { opacity: 0.6; pointer-events: none; }
-        .map-chip.deals.active, .map-chip.near.active { background: var(--accent); border-color: var(--accent); color: #1e293b; }
+        .map-chip.near.active { background: var(--accent); border-color: var(--accent); color: #1e293b; }
         .map-chip.clear { border-style: dashed; color: var(--text-muted); }
         .map-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
         .map-near-note { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.4rem; min-height: 1em; }
@@ -38,7 +38,7 @@
         @media (min-width: 992px) { .food-map-sidebar-header { position: static; } }
         .popup-directions:hover { text-decoration: underline; }
         .marker-cluster-small, .marker-cluster-medium, .marker-cluster-large { background-color: rgba(30, 64, 175, 0.25); }
-        .marker-cluster-small div, .marker-cluster-medium div, .marker-cluster-large div { background-color: #1e40af; color: #fff; font-family: 'Poppins', sans-serif; font-weight: 600; }
+        .marker-cluster-small div, .marker-cluster-medium div, .marker-cluster-large div { background-color: #1f408c; color: #fff; font-family: 'Inter', sans-serif; font-weight: 600; }
         .map-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: 0.6rem; }
         .map-count { margin: 0; }
         .map-filters-done { display: none; }
@@ -49,7 +49,7 @@
             .food-map-sidebar-header h5 { display: none; }
             .food-map-search { padding-top: 0.6rem; padding-bottom: 0.6rem; font-size: 16px; }
             .map-toolbar { margin-top: 0.5rem; }
-            .map-filter-toggle { display: inline-flex; align-items: center; gap: 0.4rem; border: 1px solid var(--card-border); background: var(--card-bg); color: var(--text-white); font-family: 'Poppins', sans-serif; font-size: 0.85rem; font-weight: 600; padding: 0.5rem 1rem; border-radius: 50px; min-height: 40px; }
+            .map-filter-toggle { display: inline-flex; align-items: center; gap: 0.4rem; border: 1px solid var(--card-border); background: var(--card-bg); color: var(--text-white); font-family: 'Inter', sans-serif; font-size: 0.85rem; font-weight: 600; padding: 0.5rem 1rem; border-radius: 50px; min-height: 40px; }
             .map-filter-badge { background: var(--header-color); color: #fff; border-radius: 50px; font-size: 0.7rem; padding: 0 0.45rem; }
             .map-filters { display: none; position: absolute; left: 0; right: 0; top: 100%; margin-top: 0; background: var(--bg-dark); padding: 0.25rem 0.75rem 0.9rem; border-bottom: 1px solid var(--glass-border); box-shadow: 0 16px 24px rgba(0, 0, 0, 0.18); max-height: 62vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
             .map-filters.open { display: block; }
@@ -70,7 +70,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#1e40af">
+    <meta name="theme-color" content="#0f2358">
     <meta name="description" content="Explore every restaurant reviewed by Traveling Tastebuds on our interactive food map. Best eats across South Jersey, Philadelphia, and the Delaware Valley.">
     <link rel="canonical" href="https://travelingtastebuds.org/food-map">
     <meta name="robots" content="index, follow, max-image-preview:large">
@@ -102,6 +102,7 @@
         ]
     }
     </script>
+    <link rel="stylesheet" href="/css/site.css">
 </head>
 
 <body class="food-map-page">
@@ -133,7 +134,6 @@
                     <div class="map-chip-row" id="foodChips"></div>
                     <div class="map-actions">
                         <button type="button" class="map-chip near" id="nearMe"><i class="fas fa-location-crosshairs"></i> Near me</button>
-                        <button type="button" class="map-chip deals" id="dealsToggle"><i class="fas fa-tag"></i> TTB deals</button>
                         <button type="button" class="map-chip clear" id="clearFilters" style="display:none;"><i class="fas fa-xmark"></i> Clear</button>
                         <button type="button" class="map-chip map-filters-done" id="filtersDone">Done</button>
                     </div>
@@ -181,7 +181,7 @@
         var clusterLayer = null;
         var userLatLng = null;
         var userMarker = null;
-        var filters = { area: 'all', food: 'all', deals: false, q: '' };
+        var filters = { area: 'all', food: 'all', q: '' };
 
         var AREAS = [
             { key: 'all', label: 'All' },
@@ -246,7 +246,7 @@
             var half = isActive ? 11 : 8;
             return L.divIcon({
                 className: 'custom-marker',
-                html: '<div style="width:' + size + 'px;height:' + size + 'px;background:' + (isActive ? '#f7a94b' : '#1e40af') + ';border-radius:50%;border:3px solid white;box-shadow:0 2px 12px rgba(0,0,0,0.15);transition:all 0.3s ease;"></div>',
+                html: '<div style="width:' + size + 'px;height:' + size + 'px;background:' + (isActive ? '#d4402b' : '#1f408c') + ';border-radius:50%;border:3px solid white;box-shadow:0 2px 12px rgba(0,0,0,0.15);transition:all 0.3s ease;"></div>',
                 iconSize: [size, size], iconAnchor: [half, half]
             });
         }
@@ -292,7 +292,8 @@
                 var a = p.get('area'), f = p.get('food');
                 if (a && AREAS.some(function (x) { return x.key === a; })) filters.area = a;
                 if (f && FOODS.some(function (x) { return x.key === f; })) filters.food = f;
-                if (p.get('deals') === '1') filters.deals = true;
+                var q = (p.get('q') || '').trim();
+                if (q) { filters.q = q.toLowerCase(); document.getElementById('mapSearch').value = q; }
             } catch (e) { /* older browsers: ignore */ }
         }
 
@@ -301,7 +302,6 @@
                 var p = new URLSearchParams();
                 if (filters.area !== 'all') p.set('area', filters.area);
                 if (filters.food !== 'all') p.set('food', filters.food);
-                if (filters.deals) p.set('deals', '1');
                 var qs = p.toString();
                 window.history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : ''));
             } catch (e) { /* ignore */ }
@@ -339,7 +339,6 @@
             if (!s._ok) return false;
             if (filters.area !== 'all' && s._area !== filters.area) return false;
             if (filters.food !== 'all' && s._foods.indexOf(filters.food) === -1) return false;
-            if (filters.deals && !s.discount) return false;
             if (filters.q) {
                 var q = filters.q;
                 var hit = s.name.toLowerCase().indexOf(q) !== -1 || (s.location || '').toLowerCase().indexOf(q) !== -1 ||
@@ -399,8 +398,7 @@
             document.querySelectorAll('#foodChips .map-chip').forEach(function (b) {
                 b.classList.toggle('active', b.getAttribute('data-food') === filters.food);
             });
-            document.getElementById('dealsToggle').classList.toggle('active', filters.deals);
-            var activeCount = (filters.area !== 'all' ? 1 : 0) + (filters.food !== 'all' ? 1 : 0) + (filters.deals ? 1 : 0);
+            var activeCount = (filters.area !== 'all' ? 1 : 0) + (filters.food !== 'all' ? 1 : 0);
             document.getElementById('clearFilters').style.display = (activeCount || filters.q) ? 'inline-flex' : 'none';
             var badge = document.getElementById('filterBadge');
             badge.textContent = activeCount ? activeCount : '';
@@ -416,7 +414,7 @@
         }
 
         function clearFilters() {
-            filters.area = 'all'; filters.food = 'all'; filters.deals = false; filters.q = '';
+            filters.area = 'all'; filters.food = 'all'; filters.q = '';
             document.getElementById('mapSearch').value = '';
             applyFilters(true);
         }
@@ -463,17 +461,19 @@
                 var marker = L.marker([spot.lat, spot.lng], { icon: createMarkerIcon(false) });
                 var videoId = safeTikTok(spot.tiktokId);
                 var igCode = /^[A-Za-z0-9_-]{5,40}$/.test(spot.instagramCode || '') ? spot.instagramCode : '';
+                var ytId = /^[A-Za-z0-9_-]{11}$/.test(spot.youtubeId || '') ? spot.youtubeId : '';
 
                 marker.bindPopup(
                     '<div class="ttb-map-popup">' +
                     '<img src="' + esc(spot.logoImage || '/Images/ttbLogo.png') + '" alt="' + esc(spot.name) + '" class="popup-logo"' + (spot.logoBgColor ? ' style="background:' + esc(spot.logoBgColor) + ';"' : '') + '>' +
                     '<h3>' + esc(spot.name) + '</h3><p>' + esc(spot.location) + '</p>' +
                     '<div class="popup-tags">' + (spot.tags || []).map(function (t) { return '<span class="popup-tag">' + esc(t) + '</span>'; }).join('') + '</div>' +
-                    (spot.discount ? '<div class="popup-discount"><i class="fas fa-tag"></i> ' + esc(spot.discount) + '</div>' : '') +
                     '<p style="font-size:0.8rem;color:#888;margin:0.3rem 0;">' + esc(spot.snippet || '') + '</p>' +
                     (videoId ? '<button class="popup-btn" data-kind="tiktok" data-video="' + videoId + '" data-name="' + esc(spot.name) + '"><i class="fab fa-tiktok"></i> Watch Review</button>' : '') +
                     (igCode ? '<button class="popup-btn popup-btn-ig" data-kind="instagram" data-video="' + igCode + '" data-name="' + esc(spot.name) + '"><i class="fab fa-instagram"></i> Watch Instagram Reel</button>' : '') +
+                    (ytId ? '<a class="popup-directions" target="_blank" rel="noopener" href="https://www.youtube.com/shorts/' + ytId + '"><i class="fab fa-youtube"></i> Watch on YouTube</a>' : '') +
                     '<a class="popup-directions" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(spot.name + ', ' + spot.location) + '"><i class="fas fa-diamond-turn-right"></i> Directions</a>' +
+                    '<a class="popup-directions" href="/spots/' + slugOf(spot.name) + '"><i class="fas fa-utensils"></i> More about this spot</a>' +
                     '<a class="popup-directions popup-share" href="#" data-share="' + slugOf(spot.name) + '" data-name="' + esc(spot.name) + '"><i class="fas fa-share-nodes"></i> Share this spot</a></div>',
                     { maxWidth: 280, className: 'ttb-popup' }
                 );
@@ -497,7 +497,6 @@
                     '<img src="' + esc(spot.logoImage || '/Images/ttbLogo.png') + '" alt="' + esc(spot.name) + '" class="food-map-item-img" loading="lazy"' + (spot.logoBgColor ? ' style="background:' + esc(spot.logoBgColor) + ';"' : '') + '>' +
                     '<div class="food-map-item-info"><h4>' + esc(spot.name) + '</h4>' +
                     '<p><i class="fas fa-map-marker-alt" style="color:var(--accent);"></i> ' + esc(spot.location) + ' <span class="food-map-item-dist"></span></p>' +
-                    (spot.discount ? '<div class="food-map-item-discount"><i class="fas fa-tag"></i> ' + esc(spot.discount) + '</div>' : '') +
                     '</div>';
                 item.addEventListener('click', function () { selectSpot(index); });
                 items[index] = item;
@@ -506,7 +505,7 @@
 
             readUrlFilters();
             buildChips();
-            applyFilters(filters.area !== 'all' || filters.food !== 'all' || filters.deals);
+            applyFilters(filters.area !== 'all' || filters.food !== 'all' || !!filters.q);
             openSpotFromUrl();
         })();
 
@@ -538,10 +537,6 @@
             applyFilters(false);
         });
 
-        document.getElementById('dealsToggle').addEventListener('click', function () {
-            filters.deals = !filters.deals;
-            applyFilters(true);
-        });
 
         document.getElementById('clearFilters').addEventListener('click', clearFilters);
 

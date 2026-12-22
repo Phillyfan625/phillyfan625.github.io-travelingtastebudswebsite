@@ -5,120 +5,99 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Best Food by Town in South Jersey &amp; Philly | Traveling Tastebuds</title>
-    <link rel="stylesheet" href="/styles.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <meta name="description" content="Pick a town and see where PJ of Traveling Tastebuds has eaten: Philadelphia, Wildwood, Sewell, Glassboro, Cherry Hill, Ocean City and more, plus his Top 5 lists.">
+    <link rel="canonical" href="https://travelingtastebuds.org/best-food/">
+    <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/site.css">
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#1e40af">
-    <meta name="description" content="Browse Traveling Tastebuds food reviews by town: Philadelphia, Wildwood, Cherry Hill, Glassboro, Cape May, Ocean City and more.">
-    <link rel="canonical" href="https://travelingtastebuds.org/best-food/">
-    <meta name="robots" content="index, follow, max-image-preview:large">
-    <meta name="author" content="Traveling Tastebuds">
+    <meta name="theme-color" content="#0f2358">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Best Food by Town in South Jersey &amp; Philly | Traveling Tastebuds">
-    <meta property="og:description" content="Browse Traveling Tastebuds food reviews by town: Philadelphia, Wildwood, Cherry Hill, Glassboro, Cape May, Ocean City and more.">
+    <meta property="og:description" content="Pick a town and see where PJ of Traveling Tastebuds has eaten: Philadelphia, Wildwood, Sewell, Glassboro, Cherry Hill, Ocean City and more, plus his Top 5 lists.">
     <meta property="og:image" content="https://travelingtastebuds.org/ttb-og-image.png">
     <meta property="og:url" content="https://travelingtastebuds.org/best-food/">
     <meta property="og:site_name" content="Traveling Tastebuds">
     <meta name="twitter:card" content="summary_large_image">
-    <script type="application/ld+json">
-[
-    {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-            {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Home",
-                "item": "https://travelingtastebuds.org/"
-            },
-            {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "Best Food by Town",
-                "item": "https://travelingtastebuds.org/best-food/"
-            }
-        ]
-    }
-]
-    </script>
-    <style>
-        .town-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; }
-        .town-card { background: #fff; border: 1px solid var(--glass-border, #e5e7eb); border-radius: 16px; padding: 1.25rem; display: flex; flex-direction: column; }
-        .town-card-top { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0.6rem; }
-        .town-card-top img { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; flex: none; }
-        .town-card h2, .town-card h3 { font-size: 1.1rem; margin: 0; font-family: 'Poppins', sans-serif; font-weight: 600; }
-        .town-card .rank { font-family: 'Chewy', cursive; font-size: 1.6rem; color: var(--accent, #f7a94b); flex: none; }
-        .town-card p { font-size: 0.9rem; color: var(--text-muted, #6b7280); margin: 0 0 0.6rem; }
-        .town-links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.85rem; font-weight: 600; }
-        .town-links a { color: var(--header-color, #1e40af); text-decoration: none; }
-        .town-links a:hover { text-decoration: underline; }
-        .town-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
-        .town-chips a { padding: 0.45rem 1rem; border-radius: 50px; border: 1px solid var(--glass-border, #e5e7eb); background: #fff; color: var(--header-color, #1e40af); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
-        .town-chips a:hover { background: var(--header-color, #1e40af); color: #fff; }
-    </style>
+    <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://travelingtastebuds.org/"}, {"@type": "ListItem", "position": 2, "name": "Best Food by Town", "item": "https://travelingtastebuds.org/best-food/"}]}]</script>
 </head>
 
-<body>
+<body class="t-page">
     <script src="/navbar-loader.js"></script>
-    <section class="services-hero">
-        <div class="hero-content">
-            <h1 class="section-title" style="font-size: 2.5rem;">Best Food by Town</h1>
-            <p class="section-subtitle">Pick a town to see every spot PJ has reviewed there. 535 restaurants across South Jersey, Philadelphia and the Shore are on the <a href="/food-map">food map</a>.</p>
-            <hr class="section-divider">
-        </div>
-    </section>
-    <section class="container" style="padding: 2rem 1rem 3rem;">
-        <div class="town-chips">
-            <a href="/best-food/philadelphia-pa">Philadelphia (50)</a>
-            <a href="/best-food/wildwood-nj">Wildwood (23)</a>
-            <a href="/best-food/glassboro-nj">Glassboro (18)</a>
-            <a href="/best-food/cherry-hill-nj">Cherry Hill (17)</a>
-            <a href="/best-food/sewell-nj">Sewell (17)</a>
-            <a href="/best-food/ocean-city-nj">Ocean City (14)</a>
-            <a href="/best-food/cape-may-nj">Cape May (13)</a>
-            <a href="/best-food/swedesboro-nj">Swedesboro (12)</a>
-            <a href="/best-food/north-wildwood-nj">North Wildwood (11)</a>
-            <a href="/best-food/marlton-nj">Marlton (10)</a>
-            <a href="/best-food/medford-nj">Medford (9)</a>
-            <a href="/best-food/mullica-hill-nj">Mullica Hill (9)</a>
-            <a href="/best-food/pitman-nj">Pitman (9)</a>
-            <a href="/best-food/sea-isle-city-nj">Sea Isle City (9)</a>
-            <a href="/best-food/westmont-nj">Westmont (8)</a>
-            <a href="/best-food/beach-haven-nj">Beach Haven (7)</a>
-            <a href="/best-food/pennsauken-nj">Pennsauken (7)</a>
-        </div>
-    </section>
-    <section class="container" style="padding: 0 1rem 4rem;">
-        <h2 class="section-title" style="font-size:1.6rem;text-align:center;">PJ's Top 5 lists</h2>
-        <div class="town-chips">
-            <a href="/top-5/wings-south-jersey">Top 5 Wings in South Jersey</a>
-            <a href="/top-5/cheesesteaks-philly">Top 5 Cheesesteaks in Philly</a>
-            <a href="/top-5/burgers-south-jersey">Top 5 Burgers in South Jersey</a>
-            <a href="/top-5/wildwood-eats">Top 5 Wildwood Eats</a>
-            <a href="/top-5/bars-wildwood">Top 5 Bar Spots in the Wildwoods</a>
-            <a href="/top-5/cheesesteaks-south-jersey">Top 5 Cheesesteaks in South Jersey</a>
-            <a href="/top-5/ice-cream-south-jersey">Top 5 Ice Cream Spots in South Jersey</a>
-            <a href="/top-5/pizza-south-jersey">Top 5 Pizza Spots in South Jersey</a>
-            <a href="/top-5/diners-south-jersey">Top 5 Diners in South Jersey</a>
-            <a href="/top-5/sandwich-shops-south-jersey">Top 5 Sandwich Shops in South Jersey</a>
-            <a href="/top-5/dive-bars-south-jersey">Top 10 Dive Bars in South Jersey</a>
-        </div>
-    </section>
+<section class="t-band t-navy"><div class="t-wrap"><h1 class="t-h2" style="font-size:clamp(52px,7.4vw,104px)">Pick an exit</h1><p class="t-sub">32 towns where PJ has tried 5 spots or more, and every ranking he has made. The other spots are on the <a href="/food-map" style="color:inherit">food map</a>.</p></div></section>
+<main class="t-band"><div class="t-wrap"><h2 class="t-h2">Best food by town</h2><div class="t-signs">
+<a class="t-sign" href="/best-food/philadelphia-pa"><em>56 spots</em><b>Philadelphia</b><span>Pennsylvania</span></a>
+<a class="t-sign" href="/best-food/wildwood-nj"><em>27 spots</em><b>Wildwood</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/sewell-nj"><em>25 spots</em><b>Sewell</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/glassboro-nj"><em>23 spots</em><b>Glassboro</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/cherry-hill-nj"><em>22 spots</em><b>Cherry Hill</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/ocean-city-nj"><em>17 spots</em><b>Ocean City</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/swedesboro-nj"><em>16 spots</em><b>Swedesboro</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/cape-may-nj"><em>14 spots</em><b>Cape May</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/pitman-nj"><em>13 spots</em><b>Pitman</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/marlton-nj"><em>11 spots</em><b>Marlton</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/mullica-hill-nj"><em>11 spots</em><b>Mullica Hill</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/north-wildwood-nj"><em>11 spots</em><b>North Wildwood</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/atlantic-city-nj"><em>10 spots</em><b>Atlantic City</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/sea-isle-city-nj"><em>10 spots</em><b>Sea Isle City</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/medford-nj"><em>9 spots</em><b>Medford</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/westmont-nj"><em>9 spots</em><b>Westmont</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/woodbury-nj"><em>9 spots</em><b>Woodbury</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/beach-haven-nj"><em>8 spots</em><b>Beach Haven</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/moorestown-nj"><em>8 spots</em><b>Moorestown</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/turnersville-nj"><em>8 spots</em><b>Turnersville</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/maple-shade-nj"><em>7 spots</em><b>Maple Shade</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/montclair-nj"><em>7 spots</em><b>Montclair</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/pennsauken-nj"><em>7 spots</em><b>Pennsauken</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/blackwood-nj"><em>6 spots</em><b>Blackwood</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/collingswood-nj"><em>6 spots</em><b>Collingswood</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/deptford-nj"><em>6 spots</em><b>Deptford</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/stone-harbor-nj"><em>6 spots</em><b>Stone Harbor</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/voorhees-nj"><em>6 spots</em><b>Voorhees</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/hammonton-nj"><em>5 spots</em><b>Hammonton</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/merchantville-nj"><em>5 spots</em><b>Merchantville</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/vineland-nj"><em>5 spots</em><b>Vineland</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/woodstown-nj"><em>5 spots</em><b>Woodstown</b><span>New Jersey</span></a>
+</div></div></main>
+<section class="t-band t-deep" id="top5"><div class="t-wrap"><h2 class="t-h2">PJ's rankings</h2><div class="t-ranks">
+<a href="/top-5/wings-south-jersey"><b>Top 5 Wings in South Jersey</b><span>#1: Pic-A-Lilli Inn, Shamong</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+<a href="/top-5/cheesesteaks-philly"><b>Top 5 Cheesesteaks in Philly</b><span>#1: Angelo&#x27;s Pizzeria, Philadelphia</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+<a href="/top-5/burgers-south-jersey"><b>Top 5 Burgers in South Jersey</b><span>#1: Burger Barr, Sewell</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+<a href="/top-5/wildwood-eats"><b>Top 5 Wildwood Eats</b><span>#1: Sam&#x27;s Pizza Palace, Wildwood</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+<a href="/top-5/bars-wildwood"><b>Top 5 Bar Spots in the Wildwoods</b><span>#1: Keenan&#x27;s, North Wildwood</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+<a href="/top-5/cheesesteaks-south-jersey"><b>Top 5 Cheesesteaks in South Jersey</b><span>#1: Lillo&#x27;s Tomato Pies, Hainesport</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+<a href="/top-5/ice-cream-south-jersey"><b>Top 5 Ice Cream Spots in South Jersey</b><span>#1: Leo&#x27;s Yum Yum, Medford</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+<a href="/top-5/pizza-south-jersey"><b>Top 5 Pizza Spots in South Jersey</b><span>#1: Tacconelli&#x27;s, Maple Shade</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+<a href="/top-5/diners-south-jersey"><b>Top 5 Diners in South Jersey</b><span>#1: Angelo&#x27;s Glassboro Diner, Glassboro</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+<a href="/top-5/sandwich-shops-south-jersey"><b>Top 5 Sandwich Shops in South Jersey</b><span>#1: Louie G&#x27;s Roast Beef, Sewell</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+<a href="/top-5/dive-bars-south-jersey"><b>Top 10 Dive Bars in South Jersey</b><span>#1: Golden Nugget Tavern, Berlin</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+</div></div></section>
+<section class="t-band t-red" id="the-25"><div class="t-wrap t-sign-up">
+    <div>
+        <p class="t-note">free, no gatekeeping</p>
+        <h2 class="t-h2">The 25 spots you have to try</h2>
+        <p class="t-sub">662 places is a lot. This is the short list, pulled straight from PJ's own rankings. Drop your email and it opens right away, with a box to check off each one.</p>
+        <form class="t-form t-inline" data-ttb-form action="https://formspree.io/f/meqvrjrg" method="POST">
+            <input type="hidden" name="_subject" value="Website: send me the 25">
+            <input type="hidden" name="list" value="The 25">
+            <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input type="email" name="email" placeholder="you@email.com" aria-label="Your email" autocomplete="email" required>
+            <button class="t-btn" type="submit">Get the 25</button>
+            <p class="t-form-msg" role="status"></p>
+        </form>
+        <div class="t-done" hidden><b>You're in.</b><p>Here's your list. Bookmark it, it remembers what you've checked off.</p><p style="margin-top:16px"><a class="t-btn" href="/the-25">Open the 25</a></p></div>
+        <p class="t-fine">New spots, events and merch drops now and then. Unsubscribe whenever by replying "stop".</p>
+    </div>
+    <!-- ticket -->
+</div></section>
 
     <div id="footer-container"></div>
-    <script>
-        fetch('/footer.html').then(function (r) { return r.text(); })
-            .then(function (html) { document.getElementById('footer-container').innerHTML = html; })
-            .catch(function () {});
-    </script>
+    <script src="/js/site.js"></script>
 </body>
 
 </html>
