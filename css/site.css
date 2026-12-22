@@ -98,22 +98,29 @@ h1, h2, h3, h4, h5, h6, .section-title, .hero-title, .brand-font { font-family: 
 .t-pol small { display: block; font: 500 13px/1.3 'Inter', Arial, sans-serif; color: var(--soft); }
 
 /* ===== Home hero ===== */
-.t-hero { background: var(--navy); color: #fff; position: relative; overflow: hidden; }
-.t-hero-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); max-width: 1440px; margin: 0 auto; }
-.t-hero-text { padding: clamp(40px, 5vw, 80px) 0 clamp(40px, 5vw, 80px) max(4vw, 16px); position: relative; z-index: 2; align-self: center; }
+.t-hero { background: var(--navy); color: #fff; position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: min(760px, calc(100vh - var(--nav-h) - 52px)); }
+.t-hero-text { order: -1; padding: clamp(40px, 5vw, 80px) max(4vw, 16px); position: relative; z-index: 2; align-self: center; }
 .t-hero h1 { font-size: clamp(64px, 8.6vw, 124px); line-height: .86; margin: 0; color: #fff; }
 .t-hero .t-sub { font-size: 18px; max-width: 46ch; margin-top: 20px !important; }
+
+/* rotating photos: the first one loads with the page, js/site.js brings in the rest */
+.t-slides { position: relative; background: var(--deep); overflow: hidden; }
+.t-slides figure { position: absolute; inset: 0; margin: 0; opacity: 0; visibility: hidden; transition: opacity 1.1s, visibility 0s 1.1s; }
+.t-slides figure.on { opacity: 1; visibility: visible; transition: opacity 1.1s; }
+.t-slides img { width: 100%; height: 100%; object-fit: cover; }
+.t-slides figcaption { position: absolute; right: 84px; bottom: 24px; font: 400 18px/1.2 var(--marker); color: var(--ink); background: #fff; padding: 9px 15px; transform: rotate(-2deg); box-shadow: 0 6px 16px rgba(8, 18, 48, .35); }
+.t-slides button { position: absolute; right: 22px; bottom: 20px; width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--deep); color: #fff; font-size: 16px; cursor: pointer; }
+
+.t-mapband { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+.t-mapband > div:first-child { padding: clamp(40px, 5vw, 80px) max(4vw, 16px); align-self: center; }
+.t-mapband-map { position: relative; min-height: 720px; background: var(--deep); }
+.t-mapband-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .t-search { display: flex; margin-top: 26px; max-width: 520px; background: #fff; border-radius: 999px; padding: 6px; box-shadow: 0 5px 0 var(--deep); }
 .t-search input { flex: 1; min-width: 0; border: 0; background: none; padding: 0 10px 0 20px; font: 500 16px 'Inter', Arial, sans-serif; color: var(--ink); outline-offset: -4px; border-radius: 999px; }
 .t-search .t-btn { min-height: 48px; padding: 10px 22px; box-shadow: none; }
 .t-quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .t-quick a { color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; padding: 9px 15px; border-radius: 999px; background: rgba(255, 255, 255, .13); }
 .t-quick a:hover { background: var(--mustard); color: var(--deep); }
-.t-hero-map { position: relative; min-height: 640px; background: var(--deep); }
-.t-hero-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.t-hero-map .t-pol { position: absolute; width: clamp(120px, 12.5vw, 184px); }
-.t-hero-map .p1 { right: 4%; top: 7%; transform: rotate(5deg); }
-.t-hero-map .p2 { right: 9%; bottom: 5%; transform: rotate(-4deg); }
 
 .m-land { fill: #2a51a8; }
 .m-county { fill: none; stroke: #3b64bd; stroke-width: 1.4; }
@@ -304,11 +311,7 @@ h1, h2, h3, h4, h5, h6, .section-title, .hero-title, .brand-font { font-family: 
     .t-vote { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 800px) {
-    .t-hero-in, .t-split, .t-town-hero, .t-sign-up { grid-template-columns: minmax(0, 1fr); }
-    .t-hero-text { padding: 40px 16px 34px; }
-    .t-hero-map { min-height: 460px; }
-    .t-hero-map .t-pol { width: 118px; }
-    .t-hero-map .t-pol figcaption { font-size: 13px; }
+    .t-split, .t-mapband, .t-town-hero, .t-sign-up { grid-template-columns: minmax(0, 1fr); }
     .t-merch-pic { min-height: 480px; }
     .t-stamp { left: 16px; bottom: 20px; width: 132px; height: 132px; font-size: 20px; }
     .t-stamp b { font-size: 40px; }
@@ -353,3 +356,16 @@ h1, h2, h3, h4, h5, h6, .section-title, .hero-title, .brand-font { font-family: 
 
 /* services and testimonials: the intro card used to overlap the hero */
 .services-hero + * { margin-top: 32px !important; }
+
+/* phone: photo on top, fading into the words */
+@media (max-width: 900px) {
+    .t-hero { display: block; min-height: 0; }
+    .t-slides { height: clamp(300px, 46svh, 560px); }
+    .t-slides::after { content: ''; position: absolute; inset: auto 0 0; height: 34%; background: linear-gradient(to bottom, rgba(31, 64, 140, 0), var(--navy)); pointer-events: none; }
+    .t-hero-text { padding: 0 16px 34px; margin-top: -34px; }
+    .t-hero .t-sub { margin-top: 12px !important; }
+    .t-slides figcaption { right: 16px; bottom: 48px; font-size: 15px; z-index: 1; }
+    .t-slides button { top: 12px; right: 14px; bottom: auto; z-index: 2; }
+    .t-mapband-map { min-height: 440px; }
+}
+@media (prefers-reduced-motion: reduce) { .t-slides figure, .t-slides figure.on { transition: none; } }

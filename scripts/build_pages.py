@@ -366,7 +366,7 @@ def main():
     latest = sorted((s for s in spots if re.fullmatch(r'\d{15,22}', s.get('tiktokId') or '')), key=lambda s: -int(s['tiktokId']))[:10]  # TikTok ids go up over time
     blocks = {
         'spot-count': str(len(spots)),
-        'map': map_svg(dots, '40 90 960 880', 'Map of South Jersey, Philadelphia and the Shore with a dot for every spot PJ has reviewed', '<text class="m-sea" x="700" y="800">the ocean</text>' + labels),
+        'map': map_svg(dots, '40 90 960 880', 'Map of South Jersey, Philadelphia and the Shore with a dot for every spot PJ has reviewed', '<text class="m-sea" x="800" y="655">the ocean</text>' + labels),
         'cravings': tile('burgers', 'Burgers', 'pic', 'heemos', "Two smash burgers with fries and onion rings at Heemo's") + tile('pizza', 'Pizza') + tile('cheesesteaks', 'Cheesesteaks', 'lt') +
                     tile('sweets', 'Sweets', 'pic', 'jersey-diner', 'Stacked waffle dessert with strawberries and whipped cream at the Jersey Diner') + tile('bars', 'Bars &amp; wings', 'sk') + tile('breakfast', 'Breakfast') +
                     tile('italian', 'Italian') + tile('seafood', 'Seafood', 'sk') + tile('mexican', 'Mexican', 'lt') + tile('coffee', 'Coffee'),

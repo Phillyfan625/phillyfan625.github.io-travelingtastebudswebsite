@@ -61,3 +61,39 @@
         });
     }
 })();
+
+// Homepage hero: changes photo every 5 seconds, with a pause button.
+(function () {
+    var box = document.getElementById('heroSlides');
+    if (!box) return;
+    var slides = box.querySelectorAll('figure'), btn = box.querySelector('button'), at = 0, timer = null;
+
+    function load(i) {
+        var img = slides[i].querySelector('img');
+        if (img.dataset.src) { img.src = img.dataset.src; img.removeAttribute('data-src'); }
+        return img;
+    }
+    function next() {
+        var to = (at + 1) % slides.length, img = load(to);
+        if (!img.complete || !img.naturalWidth) return; // still downloading: try again next time
+        slides[at].classList.remove('on');
+        slides[to].classList.add('on');
+        at = to;
+        load((to + 1) % slides.length);
+    }
+    function play(on) {
+        clearInterval(timer);
+        timer = on ? setInterval(next, 5000) : null;
+        btn.setAttribute('aria-label', on ? 'Pause photos' : 'Play photos');
+        btn.firstElementChild.className = on ? 'fas fa-pause' : 'fas fa-play';
+    }
+    btn.addEventListener('click', function () {
+        if (!timer) next();
+        play(!timer);
+    });
+    function start() {
+        load(1);
+        play(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+    }
+    if (document.readyState === 'complete') start(); else addEventListener('load', start);
+})();
