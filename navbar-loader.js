@@ -2,8 +2,8 @@
 //   <script src="/navbar-loader.js"></script>
 (function () {
     var links = [
-        ['/food-map', 'Food map'],
-        ['/best-food/', 'Towns & top 5s'],
+        ['/food-map', 'Food Map'],
+        ['/best-food/', 'Towns & Top 5s'],
         ['/food-reviews', 'Reviews'],
         ['/merch', 'Merch'],
         ['/about', 'About']
@@ -18,7 +18,7 @@
         '<a class="t-nav-brand" href="/"><img src="/Images/ttbLogo.png" alt="" width="48" height="48">Traveling Tastebuds</a>' +
         '<button class="t-nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="tNavLinks"><i class="fas fa-bars"></i></button>' +
         '<div class="t-nav-links" id="tNavLinks">' + links.map(item).join('') +
-        '<a class="t-nav-cta" href="/get-on-the-map">Own a restaurant?</a></div></nav>');
+        '<a class="t-nav-cta" href="/get-on-the-map">Own a Restaurant?</a></div></nav>');
 
     var nav = document.querySelector('.t-nav'), btn = nav.querySelector('.t-nav-toggle');
     btn.addEventListener('click', function () {

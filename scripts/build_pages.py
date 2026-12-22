@@ -361,15 +361,22 @@ def main():
             x, y = project(*middle[k])
             labels += '<a class="m-label" href="/best-food/%s"><text x="%.0f" y="%.0f" text-anchor="%s">%s</text></a>' % (slug(k), x + dx, y + dy, anchor, e(k.split(',')[0]))
     count = {f[2]: sum(1 for s in spots if {str(t).lower() for t in s.get('tags') or []} & set(f[3])) for f in FOODS}
-    tile = lambda key, name, cls='', img='', alt='': '<a class="%s" href="/food-map?food=%s">%s<b>%s</b><span>%d spots</span></a>\n' % (
-        cls, key, '<img src="/Images/site/%s.jpg" alt="%s" loading="lazy">' % (img, e(alt)) if img else '<i class="fas %s" aria-hidden="true"></i>' % next(f[1] for f in FOODS if f[2] == key), name, count[key])
+    tiles = ''.join('<a class="pic" href="/food-map?food=%s"><img src="/Images/site/%s.jpg" alt="%s" loading="lazy"><b>%s</b><span>%d spots</span></a>\n' % (key, img, e(alt), name, count[key]) for key, name, img, alt in (
+        ('burgers', 'Burgers', 'heemos', "Two smash burgers with fries and onion rings at Heemo's"),
+        ('pizza', 'Pizza', 'food-pizza', 'Whole pizza with olives and peppers on a wooden board'),
+        ('cheesesteaks', 'Cheesesteaks', 'food-cheesesteak', 'Cheesesteak with melted cheese on a toasted roll'),
+        ('bars', 'Bars &amp; Wings', 'food-wings', 'Plate of buffalo wings'),
+        ('breakfast', 'Breakfast', 'food-breakfast', 'Waffles with strawberries and powdered sugar on a wooden board'),
+        ('italian', 'Italian', 'food-italian', 'Toasted sandwich with red sauce and melted mozzarella'),
+        ('seafood', 'Seafood', 'food-seafood', 'Mussels in red sauce at Bar Tacconelli'),
+        ('mexican', 'Mexican', 'food-tacos', 'Tacos with red onion and pickled peppers'),
+        ('sweets', 'Sweets', 'jersey-diner', 'Stacked waffle dessert with strawberries and whipped cream at the Jersey Diner'),
+        ('coffee', 'Coffee', 'food-coffee', 'Coffee topped with caramel foam')))
     latest = sorted((s for s in spots if re.fullmatch(r'\d{15,22}', s.get('tiktokId') or '')), key=lambda s: -int(s['tiktokId']))[:10]  # TikTok ids go up over time
     blocks = {
         'spot-count': str(len(spots)),
         'map': map_svg(dots, '40 90 960 880', 'Map of South Jersey, Philadelphia and the Shore with a dot for every spot PJ has reviewed', '<text class="m-sea" x="800" y="655">the ocean</text>' + labels),
-        'cravings': tile('burgers', 'Burgers', 'pic', 'heemos', "Two smash burgers with fries and onion rings at Heemo's") + tile('pizza', 'Pizza') + tile('cheesesteaks', 'Cheesesteaks', 'lt') +
-                    tile('sweets', 'Sweets', 'pic', 'jersey-diner', 'Stacked waffle dessert with strawberries and whipped cream at the Jersey Diner') + tile('bars', 'Bars &amp; wings', 'sk') + tile('breakfast', 'Breakfast') +
-                    tile('italian', 'Italian') + tile('seafood', 'Seafood', 'sk') + tile('mexican', 'Mexican', 'lt') + tile('coffee', 'Coffee'),
+        'cravings': tiles,
         'signs': signs(order, towns, 12),
         'town-total': str(len(order)),
         'ranks': rank_rows,
