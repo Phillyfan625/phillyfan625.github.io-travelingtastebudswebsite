@@ -38,6 +38,20 @@
         });
     });
 
+    // <button data-share-page><span>Send it</span></button>: phone share sheet, or copies the link.
+    document.querySelectorAll('[data-share-page]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var url = location.href.split('#')[0], label = btn.querySelector('span');
+            if (navigator.share) {
+                navigator.share({ title: document.title, url: url }).catch(function () {});
+            } else if (navigator.clipboard) {
+                navigator.clipboard.writeText(url).then(function () { label.textContent = 'Link copied'; }, function () { label.textContent = 'Copy the link up top'; });
+            } else {
+                label.textContent = 'Copy the link up top';
+            }
+        });
+    });
+
     // <a data-tiktok="123" href="https://www.tiktok.com/..."> plays in a pop-up.
     // Listens on the whole page so links added later (js/eat.js) work too.
     if (!window.HTMLDialogElement) return;

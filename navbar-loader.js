@@ -5,13 +5,15 @@
         ['/food-map', 'Food Map'],
         ['/where-should-i-eat', 'Pick for Me'],
         ['/best-food/', 'Towns & Top 5s'],
+        ['/day-trips/', 'Day Trips'],
         ['/food-reviews', 'Reviews'],
+        ['/events', 'Events'],
         ['/merch', 'Merch'],
         ['/about', 'About']
     ];
     var here = location.pathname.replace(/\.html$/, '');
     function item(l) {
-        var on = l[0] === here || (l[0] === '/best-food/' && /^\/(best-food|top-5)\//.test(here));
+        var on = l[0] === here || (l[0] === '/best-food/' && /^\/(best-food|top-5)\//.test(here)) || (l[0] === '/day-trips/' && here.indexOf('/day-trips/') === 0);
         return '<a href="' + l[0] + '"' + (on ? ' aria-current="page"' : '') + '>' + l[1] + '</a>';
     }
     document.currentScript.insertAdjacentHTML('afterend',

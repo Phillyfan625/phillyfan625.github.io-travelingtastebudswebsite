@@ -1,0 +1,271 @@
+[
+ {
+  "slug": "wildwood",
+  "town": "Wildwood",
+  "hero": "One day in Wildwood",
+  "intro": "Breakfast in town, a slice on the boards, crabs on the bay and live music to close it out.",
+  "image": "boardwalk",
+  "alt": "PJ and Shannon on the Wildwood boardwalk",
+  "stops": [
+   {
+    "time": "9 AM",
+    "what": "Breakfast",
+    "spot": "Key West Cafe",
+    "line": "Start with breakfast or brunch in town, before the boardwalk fills up."
+   },
+   {
+    "time": "12 PM",
+    "what": "Boardwalk slice",
+    "spot": "Sam's Pizza Palace",
+    "line": "My number one place to eat in Wildwood."
+   },
+   {
+    "time": "2:30 PM",
+    "what": "Something cold",
+    "spot": "Douglass Candies",
+    "line": "Get the chocolate peanut butter ice cream."
+   },
+   {
+    "time": "6 PM",
+    "what": "Dinner on the water",
+    "spot": "Uries Waterfront",
+    "line": "Go hungry. This is the all-you-can-eat crabs place."
+   },
+   {
+    "time": "9 PM",
+    "what": "Nightcap",
+    "spot": "Keenan's Irish Pub",
+    "line": "Live music, and first on my list of bars in the Wildwoods."
+   }
+  ],
+  "swaps": [
+   "Johnny Longhots",
+   "Boathouse",
+   "The Wharf"
+  ]
+ },
+ {
+  "slug": "ocean-city-nj",
+  "town": "Ocean City",
+  "hero": "One day in Ocean City",
+  "intro": "Boardwalk food from the first coffee to the last cone. It's a dry town, so dinner is all about the pasta.",
+  "image": "",
+  "alt": "",
+  "stops": [
+   {
+    "time": "8:30 AM",
+    "what": "Breakfast",
+    "spot": "Jon & Patty's Coffee Bar and Bistro",
+    "line": "Coffee and breakfast to get the day going."
+   },
+   {
+    "time": "12 PM",
+    "what": "Beach lunch",
+    "spot": "Sack O' Subs",
+    "line": "Grab subs and take them to the sand."
+   },
+   {
+    "time": "3 PM",
+    "what": "Boardwalk slice",
+    "spot": "3 Brothers Pizza",
+    "line": "The slices are giant. Split one."
+   },
+   {
+    "time": "4:30 PM",
+    "what": "Sweet stop",
+    "spot": "Jilly's",
+    "line": "Ice cream and fries on the boardwalk."
+   },
+   {
+    "time": "6:30 PM",
+    "what": "Dinner",
+    "spot": "Randazzo's Family Restaurant",
+    "line": "Italian food and pizza, down at the south end of town."
+   }
+  ],
+  "swaps": [
+   "Ocean City Coffee Co.",
+   "Nauti Donuts",
+   "Churn House"
+  ]
+ },
+ {
+  "slug": "cape-may",
+  "town": "Cape May",
+  "hero": "One day in Cape May",
+  "intro": "A bagel, a beach morning, seafood on the harbor and a beer on the way out of town.",
+  "image": "",
+  "alt": "",
+  "stops": [
+   {
+    "time": "9 AM",
+    "what": "Breakfast",
+    "spot": "Avalon Coffee",
+    "line": "Bagel sandwiches and coffee. I went back for a part two."
+   },
+   {
+    "time": "12 PM",
+    "what": "Harbor lunch",
+    "spot": "The Lobster House",
+    "line": "Seafood right on the harbor."
+   },
+   {
+    "time": "2:30 PM",
+    "what": "Sweet stop",
+    "spot": "Peace Pie",
+    "line": "Ice cream sandwiches, back in the middle of town."
+   },
+   {
+    "time": "4 PM",
+    "what": "A cold one",
+    "spot": "Cape May Brewing Co.",
+    "line": "The brewery is a short drive, over by the airport."
+   },
+   {
+    "time": "6:30 PM",
+    "what": "Dinner by the ocean",
+    "spot": "Harry's Ocean Bar & Grille",
+    "line": "Finish on Beach Avenue with the ocean across the street."
+   }
+  ],
+  "swaps": [
+   "Mad Batter",
+   "Lucky Bones",
+   "Carney's"
+  ]
+ },
+ {
+  "slug": "long-beach-island",
+  "town": "LBI",
+  "hero": "One day on LBI",
+  "intro": "Everything here is in Beach Haven, so park once and eat your way around.",
+  "image": "",
+  "alt": "",
+  "stops": [
+   {
+    "time": "8:30 AM",
+    "what": "Breakfast",
+    "spot": "Uncle Will's",
+    "line": "Breakfast and brunch in Beach Haven."
+   },
+   {
+    "time": "10 AM",
+    "what": "Coffee",
+    "spot": "Guapo's Coffee House",
+    "line": "A coffee for the walk to the beach."
+   },
+   {
+    "time": "1 PM",
+    "what": "Lunch",
+    "spot": "The Chicken or the Egg",
+    "line": "You're here for the wings."
+   },
+   {
+    "time": "3:30 PM",
+    "what": "Something cold",
+    "spot": "The Boardwalk LBI",
+    "line": "Ice cream time."
+   },
+   {
+    "time": "6:30 PM",
+    "what": "Dinner and a drink",
+    "spot": "Tuckers Tavern",
+    "line": "End the day at the tavern."
+   }
+  ],
+  "swaps": [
+   "Ellis' Chicken & Crab Cakes",
+   "Country Kettle Fudge",
+   "Crust and Crumb Bakery"
+  ]
+ },
+ {
+  "slug": "atlantic-city",
+  "town": "Atlantic City",
+  "hero": "One day in Atlantic City",
+  "intro": "Pancakes, a hoagie, a real distillery, steak frites and late-night pizza.",
+  "image": "espresso-martini",
+  "alt": "PJ and Shannon with an espresso martini",
+  "stops": [
+   {
+    "time": "9 AM",
+    "what": "Breakfast",
+    "spot": "Gilchrist Restaurant",
+    "line": "Pancakes by the water in Gardner's Basin."
+   },
+   {
+    "time": "12:30 PM",
+    "what": "Lunch",
+    "spot": "White House Subs",
+    "line": "Order a hoagie. Bring a friend or bring a cooler."
+   },
+   {
+    "time": "3:30 PM",
+    "what": "Cocktail hour",
+    "spot": "Little Water Distillery",
+    "line": "Cocktails made where the spirits are made."
+   },
+   {
+    "time": "6 PM",
+    "what": "Dinner",
+    "spot": "Chez Frites",
+    "line": "Steak frites at Ocean Casino, right on the Boardwalk."
+   },
+   {
+    "time": "9 PM",
+    "what": "Late-night pizza",
+    "spot": "Tony's Baltimore Grill",
+    "line": "Pizza and Italian, the old-school way."
+   }
+  ],
+  "swaps": [
+   "Tony Boloney's",
+   "Back Bay Ale House"
+  ]
+ },
+ {
+  "slug": "south-philly",
+  "town": "South Philly",
+  "hero": "One day in South Philly",
+  "intro": "Works any time of year. Doughnuts, my number one cheesesteak, the big rivalry, a giant slice and dinner on a ship.",
+  "image": "food-cheesesteak",
+  "alt": "Cheesesteak with melted cheese on a toasted roll",
+  "stops": [
+   {
+    "time": "9 AM",
+    "what": "Doughnuts",
+    "spot": "Beiler's Doughnuts",
+    "line": "Start in Center City at Reading Terminal Market. They're hand-rolled."
+   },
+   {
+    "time": "11:30 AM",
+    "what": "Lunch",
+    "spot": "Angelo's Pizzeria",
+    "line": "My number one cheesesteak in Philly."
+   },
+   {
+    "time": "2 PM",
+    "what": "Pick a side",
+    "spot": "Pat's King of Steaks",
+    "line": "Pat's and Geno's are across the street from each other. Get one of each and settle it."
+   },
+   {
+    "time": "4:30 PM",
+    "what": "Giant slice",
+    "spot": "Lorenzo and Sons Pizza",
+    "line": "Walk South Street with a slice bigger than your head."
+   },
+   {
+    "time": "7 PM",
+    "what": "Dinner on a ship",
+    "spot": "Moshulu",
+    "line": "Sit down for once, on a historic ship on the Delaware."
+   }
+  ],
+  "swaps": [
+   "John's Roast Pork",
+   "Ishkabibble's",
+   "Skinny Joey's Cheesesteaks South Philly"
+  ]
+ }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "st-pats-2027",
+    "name": "St. Patrick's Day Party: Round 2",
+    "when": "March 2027",
+    "day": "",
+    "ends": "2027-03-31",
+    "where": "Dom's Tavern",
+    "text": "My first ever event was a St. Patrick's Day party, and the place was packed. There was a raffle, an Irish jig contest that ended in a tie, and a leprechaun. We're doing it again.",
+    "status": "Date and tickets coming soon",
+    "image": "",
+    "alt": "",
+    "link": "",
+    "color": "green"
+  },
+  {
+    "id": "cornhole-memorial-2027",
+    "name": "Jersey Shore Cornhole Classic",
+    "when": "Memorial Day weekend 2027",
+    "ends": "2027-05-31",
+    "where": "The Wharf, Wildwood NJ",
+    "text": "Bags on the beach to kick off the summer. Grab a partner, or come watch with a drink in your hand.",
+    "status": "Team sign-ups coming soon",
+    "image": "cornhole-boards",
+    "alt": "Cornhole boards on the sand by the water",
+    "link": "/cornhole",
+    "color": ""
+  },
+  {
+    "id": "cornhole-labor-2027",
+    "name": "Cornhole Classic: Labor Day",
+    "when": "Labor Day weekend 2027",
+    "ends": "2027-09-06",
+    "where": "The Wharf, Wildwood NJ",
+    "text": "One last weekend at the Shore. Year one had 32 teams on the sand, and Bite Me took the trophy home.",
+    "status": "Team sign-ups coming soon",
+    "image": "cornhole-toss",
+    "alt": "Players mid-throw on the sand at dusk",
+    "link": "/cornhole",
+    "color": ""
+  }
+]

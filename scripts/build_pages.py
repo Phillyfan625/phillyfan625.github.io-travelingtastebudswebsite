@@ -6,7 +6,8 @@ Run from the repo root after changing data/spots.json, data/top5.json or data/un
     python3 scripts/build_pages.py
 
 Writes best-food/*.html, top-5/*.html, spots/*.html (one per restaurant), the-25.html,
-where-should-i-eat.html, been-there.html, vote.html and data/picks.json (the small copy of
+where-should-i-eat.html, been-there.html, vote.html, results.html, events.html,
+day-trips/*.html and data/picks.json (the small copy of
 the spots that js/eat.js reads), fills the
 <!-- build:name --> ... <!-- /build --> blocks in the hand-written pages listed in
 FILL, and refreshes sitemap.xml. Everything is plain HTML so search engines can read
@@ -29,6 +30,13 @@ data/addresses.json is {exact name: street address}. A spot without one just sho
 
 data/polls.json is the list of weekly votes. The page shows the newest one whose "starts"
 date has passed. Give every poll a new "id"; votes are counted by the API (api/server.js).
+
+data/results.json holds the view counts on /results, copied by hand from the apps' own
+stats. Update "checked" whenever the numbers change. A platform at 0 was not tracked.
+data/day-trips.json has one day trip per page under /day-trips/. Every "spot" is an exact
+name in spots.json, and none of them can be in unconfirmed.json.
+data/events.json lists the events on /events, soonest first. An event disappears from the
+page by itself the day after "ends". Leave "status" on until there is a real ticket link.
 """
 import collections, datetime, html, json, math, os, re, urllib.parse
 
@@ -309,6 +317,207 @@ def spot_page(s, spots, towns, ranked, unsure, street):
 def has_video(s):
     return bool(s.get('tiktokId') or s.get('instagramCode') or s.get('youtubeId'))
 
+def directions(*stops):
+    """Google Maps link through every (spot, street) in order. With one, just directions to it."""
+    at = [urllib.parse.quote(', '.join(x for x in (s['name'], street, s['location']) if x)) for s, street in stops]
+    url = 'https://www.google.com/maps/dir/?api=1&destination=' + at[-1]
+    if len(at) > 1:
+        url += '&origin=' + at[0]
+    if len(at) > 2:
+        url += '&waypoints=' + '%7C'.join(at[1:-1])
+    return url
+
+def short(n):
+    return '%dK' % (n // 1000) if n >= 1000 else str(n)
+
+PLATFORMS = (('tiktok', 'TikTok'), ('instagram', 'Instagram'), ('facebook', 'Facebook'))
+
+def results_page(data, by_name):
+    """Proof for restaurant owners: real view counts, then a form."""
+    total = lambda v: sum(v[k] for k, _ in PLATFORMS)
+    videos = sorted(data['videos'], key=total, reverse=True)
+    top = total(videos[0])
+    rows = ''
+    for v in videos:
+        s = by_name.get(v['spot'])
+        if not s:
+            raise SystemExit('data/results.json: "%s" is not in data/spots.json' % v['spot'])
+        parts = [(k, n, v[k]) for k, n in PLATFORMS if v[k]]
+        rows += ('<li><div class="t-res-name"><b>%s</b><span>%s. %s</span></div><div class="t-res-num"><b>%s</b><span>views</span></div>'
+                 '<div class="t-res-bar" style="width:%.1f%%" aria-hidden="true">%s</div>'
+                 '<p>%s<span>Shared %s times</span></p>%s</li>\n') % (
+            e(s['name']), e(s['location']), e(v['posted']), short(total(v)), 100 * total(v) / top,
+            ''.join('<i class="%s" style="flex:%d" title="%s: %s views"></i>' % (k, x, n, format(x, ',')) for k, n, x in parts),
+            ''.join('<span>%s %s</span>' % (n, short(x)) for _, n, x in parts), format(v['shares'], ','),
+            '<a data-tiktok="{0}" href="https://www.tiktok.com/@travelingtastebuds/video/{0}" target="_blank" rel="noopener">Watch it<span class="t-sr"> ({1})</span></a>'.format(e(s['tiktokId']), e(s['name'])) if s.get('tiktokId') else '')
+    whole = sum(map(total, videos))
+    body = '''<header class="t-split t-navy">
+    <div>
+        <p class="t-note">for restaurant owners</p>
+        <h1 class="t-h2" style="font-size:clamp(56px,7.4vw,108px);line-height:.88">I eat there. People see it.</h1>
+        <p class="t-sub">Ten of my 2026 reviews, %s views between them. One video per place, and you can watch every one of them.</p>
+        <div class="t-btns"><a class="t-btn" href="#book">Book a shoot</a><a class="t-btn t-btn-2" href="#numbers">See the numbers</a></div>
+    </div>
+    <img src="/Images/site/luongo.jpg" style="object-position:top" alt="PJ with a tray of barbecue and sides at Luongo Barbecue">
+</header>
+<section class="t-band t-white"><div class="t-wrap"><dl class="t-big">
+    <div><dt>views on Instagram and Facebook in 2026</dt><dd>%s</dd></div>%s
+</dl></div></section>
+<section class="t-band t-deep" id="numbers"><div class="t-wrap">
+    <h2 class="t-h2">What one review can do</h2>
+    <p class="t-sub">My ten most-watched reviews since July, each one a single video about a single place.</p>
+    <p class="t-res-key">%s</p>
+    <ol class="t-res">
+%s    </ol>
+    <p class="t-fine">Counted %s, from the stats inside each app, rounded down. Shares are TikTok and Instagram. Grubr went up before I was tracking Facebook, so its Facebook views aren't in there. Every place is different, so I can't promise you a number.</p>
+</div></section>
+<section class="t-band" id="book"><div class="t-wrap t-sign-up" style="align-items:start">
+    <div>
+        <h2 class="t-h2">Want your place up there?</h2>
+        <p class="t-sub">Tell me about it. I'll get back to you about dates and what to film.</p>
+        <form class="t-form" style="margin-top:26px" data-ttb-form action="%s" method="POST">
+            <input type="hidden" name="_subject" value="Website: book a shoot">
+            <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <label>Restaurant<input type="text" name="restaurant" autocomplete="organization" required></label>
+            <label>Town<input type="text" name="town" placeholder="Glassboro, NJ" required></label>
+            <label>Package<select name="package"><option>Not sure yet</option><option>Main Course: 1 reel + 10 photos</option><option>All the Fixins: 2 videos, 2 stories + 10 photos</option><option>Something every month</option></select></label>
+            <label>What do you want people to know about?<textarea name="message" placeholder="A new menu, a slow Tuesday, the sandwich nobody orders but should"></textarea></label>
+            <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+            <label>Email<input type="email" name="email" autocomplete="email" required></label>
+            <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel"></label>
+            <p class="t-form-msg" role="status"></p>
+            <div><button class="t-btn" type="submit">Send it to PJ</button></div>
+        </form>
+        <div class="t-done" hidden><b>Sent.</b><p>PJ reads these himself. You'll get an email back.</p></div>
+    </div>
+    <div class="t-ticket">
+        <h3>The menu</h3>
+        <ol><li>1 reel + 10 photos <span>$1,000</span></li><li>2 videos, 2 stories, 10 photos <span>$2,000+</span></li></ol>
+        <p>Food's on you, the hype's on us.</p>
+        <div style="margin-top:14px"><a href="/services" style="color:var(--navy);font-weight:700">Full package details</a></div>
+    </div>
+</div></section>
+''' % ('{:,}+'.format(whole // 10000 * 10000), e(data['yearViews']), ''.join('<div><dt>followers on %s</dt><dd>%s</dd></div>' % (e(n), e(x)) for n, x in data['followers']),
+       ''.join('<span><i class="%s"></i>%s</span>' % p for p in PLATFORMS), rows, e(data['checked']), FORM)
+    return page('results', 'Restaurant Marketing Results | Traveling Tastebuds',
+                'Real view counts from PJ of Traveling Tastebuds, one of South Jersey\'s food reviewers. See what a single video did for local restaurants and book a shoot.',
+                [('Home', '/'), ('Results', '/results')], body)
+
+def trip_pages(trips, by_name, unsure, streets, ranked):
+    """One page per day trip, plus the list of them."""
+    urls, cards = [], ''
+    for t in trips:
+        for n in [x['spot'] for x in t['stops']] + t['swaps']:
+            if n not in by_name or n in unsure:
+                raise SystemExit('data/day-trips.json: "%s" is %s' % (n, 'in data/unconfirmed.json' if n in by_name else 'not in data/spots.json'))
+        stops = [(x, by_name[x['spot']]) for x in t['stops']]
+        route = directions(*[(s, streets.get(s['name'])) for _, s in stops])
+        rows, last = '', None
+        for i, (x, s) in enumerate(stops):
+            if last:
+                d = miles((last['lat'], last['lng']), (s['lat'], s['lng']))
+                rows += '<li class="t-hop"><i class="fas fa-%s" aria-hidden="true"></i> %s</li>\n' % (
+                    ('person-walking', 'Right around the corner') if d < .15 else ('person-walking' if d < 1 else 'car', '%.1f miles, as the gull flies' % d))
+            last = s
+            top = sorted(ranked[s['name']], key=lambda r: r[0])[:2]
+            where = ', '.join(p for p in (streets.get(s['name']), s['location'].split(',')[0]) if p)
+            rows += '''<li class="t-stop"><div class="t-stop-time"><b>%s</b><span>%s</span></div><div class="t-stop-card">
+    <h2><a href="/spots/%s">%s</a></h2><p>%s</p><p class="t-stop-where">%s</p>%s
+    <div class="t-links">%s<a href="%s" target="_blank" rel="noopener"><i class="fas fa-diamond-turn-right"></i> Directions</a></div>
+</div></li>
+''' % (e(x['time']), e(x['what']), slug(s['name']), e(s['name']), e(x['line']), e(where),
+       '<div class="badge-row">%s</div>' % ''.join('<a class="t-badge" href="/top-5/%s">#%d %s</a>' % (L['slug'], r, e(re.sub(r'^Top \d+ ', '', L['title']))) for r, L in top) if top else '',
+       re.sub(r'<a href="/food-map.*?</a>', '', links(s))[len('<div class="t-links">'):-len('</div>')], e(directions((s, streets.get(s['name'])))))
+        lat, lng = [sum(s[k] for _, s in stops) / len(stops) for k in ('lat', 'lng')]
+        x, y = project(lat, lng)
+        art = ('<div class="t-town-map"><svg viewBox="%.0f %.0f 260 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map showing where %s is"><image href="/Images/region-map.svg" width="%d" height="%d"/>'
+               '<circle class="m-ring" cx="%.0f" cy="%.0f" r="17"/><circle class="m-dot" cx="%.0f" cy="%.0f" r="8"/><g class="m-label"><text x="%.0f" y="%.0f" text-anchor="middle">%s</text></g></svg></div>') % (
+            x - 130, y - 130, e(t['town']), REGION['width'], REGION['height'], x, y, x, y, x, y + 42, e(t['town']))
+        if t.get('image'):
+            art = '<img class="t-trip-pic" src="/Images/site/%s.jpg" alt="%s">' % (e(t['image']), e(t['alt']))
+        others = ''.join('<a href="/day-trips/%s">%s</a>' % (o['slug'], e(o['town'])) for o in trips if o is not t)
+        body = '''<section class="t-town-hero"><div>
+        <p class="t-crumb"><a href="/day-trips/">All day trips</a></p>
+        <h1>%s</h1>
+        <p class="t-sub">%s</p>
+        <div class="t-btns"><a class="t-btn" href="%s" target="_blank" rel="noopener"><i class="fas fa-route"></i> Open the whole route</a><button class="t-btn t-btn-2" type="button" data-share-page><i class="fas fa-share"></i> <span>Send it to a friend</span></button></div>
+    </div>%s</section>
+<main class="t-band"><div class="t-wrap" style="max-width:860px"><ol class="t-trip">
+%s</ol>
+<p class="t-warn" style="margin-top:34px"><b>Call before you drive.</b> %s</p>
+<h2 class="t-h2 t-near">Not feeling one of those?</h2><div class="t-cards">
+%s</div></div></main>
+<section class="t-band t-navy"><div class="t-wrap"><h2 class="t-h2">Got another free day?</h2><div class="t-chips">%s</div></div></section>
+''' % (e(t['hero']), e(t['intro']), e(route), art, rows,
+       'Hours change, and some counters close when they sell out.' if t['slug'] == 'south-philly' else 'Hours change, and a lot of Shore spots close or cut back in the off-season.',
+       ''.join(card(by_name[n], town=True) for n in t['swaps']), others)
+        urls.append(page('day-trips/' + t['slug'], '%s: Where to Eat in 5 Stops | Traveling Tastebuds' % t['hero'],
+                         'A full day of eating in %s from PJ of Traveling Tastebuds: %s. Times, videos and directions.' % (t['town'], join([s['name'] for _, s in stops])),
+                         [('Home', '/'), ('Day Trips', '/day-trips/'), (t['town'], '/day-trips/' + t['slug'])], body, [s for _, s in stops]))
+        cards += '<a class="t-tripcard" href="/day-trips/%s"><b>%s</b><span>%s</span><em>5 stops, %s to %s</em></a>\n' % (
+            t['slug'], e(t['town']), e(' / '.join(s['name'] for _, s in stops)), e(t['stops'][0]['time'].lower().replace(' ', '')), e(t['stops'][-1]['time'].lower().replace(' ', '')))
+    body = '''<section class="t-band t-navy"><div class="t-wrap"><p class="t-note">I planned it, you drive</p><h1 class="t-h2" style="font-size:clamp(56px,7.8vw,112px)">Eat your way through a day</h1><p class="t-sub">Pick a town. Each trip has five stops in order, breakfast to last call, with my videos and one button for the whole route.</p></div></section>
+<main class="t-band"><div class="t-wrap"><div class="t-trips">
+%s</div><p class="t-sub" style="margin-top:34px!important">Want a different town? <a href="/where-should-i-eat">Let me pick one spot for you</a>, or <a href="/best-food/">browse every town</a>.</p></div></main>
+''' % cards
+    urls.insert(0, page('day-trips/', 'Food Day Trips: Wildwood, Cape May, Philly and More | Traveling Tastebuds',
+                        'One-day eating plans from PJ of Traveling Tastebuds. Five stops each in %s.' % join([t['town'] for t in trips]),
+                        [('Home', '/'), ('Day Trips', '/day-trips/')], body))
+    return urls, cards
+
+def events_page(events):
+    out = ''
+    for ev in events:
+        art = '<img src="/Images/site/%s.jpg" alt="%s" loading="lazy">' % (e(ev['image']), e(ev['alt'])) if ev.get('image') else '<div class="t-event-art" aria-hidden="true">%s</div>' % e(ev['when'])
+        out += '''<article class="t-event %s" data-until="%s">%s<div>
+    <p class="t-event-when">%s</p><h2>%s</h2><p class="t-event-where"><i class="fas fa-location-dot" aria-hidden="true"></i> %s</p>
+    <p>%s</p><p class="t-event-status">%s</p>
+    <div class="t-btns"><a class="t-btn" href="#first" data-pick="%s">Tell me first</a>%s</div>
+</div></article>
+''' % (e(ev.get('color')), e(ev['ends']), art, e(ev['when']), e(ev['name']), e(ev['where']), e(ev['text']), e(ev['status']), e(ev['name']),
+       '<a class="t-btn t-btn-2" href="%s">See last year</a>' % e(ev['link']) if ev.get('link') else '')
+    body = '''<section class="t-band t-red"><div class="t-wrap"><p class="t-note">come hang out</p><h1 class="t-h2" style="font-size:clamp(60px,8.4vw,124px)">Eat with me in real life</h1><p class="t-sub">Parties, cornhole and an excuse to get everybody in the same place. Here's what's coming up.</p></div></section>
+<main class="t-band"><div class="t-wrap t-events">
+%s<p class="t-events-none t-sub" hidden>Nothing on the calendar right now. Leave your email below and you'll know before anybody else.</p>
+</div></main>
+<section class="t-band t-navy" id="first"><div class="t-wrap t-sign-up">
+    <div>
+        <h2 class="t-h2">Hear about it first</h2>
+        <p class="t-sub">Dates, tickets and team sign-ups go to this list before they go on Instagram.</p>
+        <form class="t-form" style="margin-top:26px" data-ttb-form action="%s" method="POST">
+            <input type="hidden" name="_subject" value="Website: events list">
+            <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <label>Which one?<select name="event" id="which"><option>All of them</option>%s</select></label>
+            <label>I want to<select name="interest"><option>Come out</option><option>Play or compete</option><option>Sponsor or be a vendor</option></select></label>
+            <label>Email<input type="email" name="email" autocomplete="email" required></label>
+            <p class="t-form-msg" role="status"></p>
+            <div><button class="t-btn" type="submit">Put me on the list</button></div>
+        </form>
+        <div class="t-done" hidden><b>You're on the list.</b><p>You'll hear from us when there's a date.</p></div>
+    </div>
+    <figure class="t-pol"><img src="/Images/site/cornhole.jpg" alt="PJ holding Shannon up in front of the Traveling Tastebuds balloon wall" loading="lazy"><figcaption>last time was a good time<small>Photo: @itsmediabymo</small></figcaption></figure>
+</div></section>
+<section class="t-band t-deep" style="padding-block:34px"><div class="t-wrap"><p>Cornhole photos by <a href="https://www.instagram.com/itsmediabymo/">@itsmediabymo</a>.</p></div></section>
+<script>
+(function () {
+    var today = new Date(), left = 0, box = document.querySelector('.t-events'), select = document.getElementById('which');
+    today = [today.getFullYear(), ('0' + (today.getMonth() + 1)).slice(-2), ('0' + today.getDate()).slice(-2)].join('-');
+    box.querySelectorAll('[data-until]').forEach(function (el) {
+        var pick = el.querySelector('[data-pick]');
+        if (el.dataset.until >= today) { left++; } else {
+            el.hidden = true;
+            [].slice.call(select.options).forEach(function (o) { if (o.text === pick.dataset.pick) o.remove(); });
+        }
+        pick.addEventListener('click', function () { select.value = pick.dataset.pick; });
+    });
+    box.querySelector('.t-events-none').hidden = left > 0;
+})();
+</script>
+''' % (out, FORM, ''.join('<option>%s</option>' % e(ev['name']) for ev in events))
+    return page('events', 'Events: Cornhole, St. Patrick\'s Day and More | Traveling Tastebuds',
+                'Come eat, drink and play cornhole with Traveling Tastebuds. See what\'s coming up in South Jersey and at the Shore, and hear about it first.',
+                [('Home', '/'), ('Events', '/events')], body)
+
 def main():
     spots, lists = load('data/spots.json'), load('data/top5.json')
     by_name = {s['name']: s for s in spots}
@@ -316,6 +525,7 @@ def main():
     for n in unsure - set(by_name):
         raise SystemExit('data/unconfirmed.json: "%s" is not in data/spots.json' % n)
     streets = load('data/addresses.json')
+    trips = load('data/day-trips.json')
     twice = [k for k, v in collections.Counter(slug(s['name']) for s in spots).items() if v > 1]
     if twice:
         raise SystemExit('data/spots.json: these names would share a page: ' + ', '.join(twice))
@@ -376,14 +586,16 @@ def main():
             svg = '<div class="t-town-map">%s</div>' % map_svg(
                 ''.join(dot(s, 3, 'm-dim') for s in region if s['name'] not in here) + ''.join(dot(s, 6) for s in towns[k] if on_region(s)),
                 '%.0f %.0f %d %d' % (x - view / 2, y - view / 2, view, view), 'Map of the %s spots' % town)
+        trip = next((t for t in trips if any(by_name[x['spot']]['location'] == k for x in t['stops'])), None)
+        trip = '<a class="t-btn t-btn-2" href="/day-trips/%s"><i class="fas fa-route"></i> Make a day of it</a>' % trip['slug'] if trip else ''
         body = '''<section class="t-town-hero%s"><div>
         <p class="t-crumb"><a href="/best-food/">All towns</a></p>
         <h1>Best food in %s, %s</h1>
         <p class="t-sub">%s</p>
-        <div class="t-btns"><a class="t-btn" href="/food-map?q=%s"><i class="fas fa-map-location-dot"></i> See them on the map</a></div>
+        <div class="t-btns"><a class="t-btn" href="/food-map?q=%s"><i class="fas fa-map-location-dot"></i> See them on the map</a>%s</div>
     </div>%s</section>
     <main class="t-band"><div class="t-wrap">
-''' % ('' if svg else ' solo', e(town), st, e(intro), e(town.lower().replace(' ', '+')), svg)
+''' % ('' if svg else ' solo', e(town), st, e(intro), e(town.lower().replace(' ', '+')), trip, svg)
         for f in ordered:
             body += '<section class="t-group"><div><h2>%s</h2><p>%d in %s</p></div><div class="t-cards">\n%s</div></section>\n' % (
                 e(f[0] if len(ordered) > 1 else 'The spots'), len(groups[f]), e(town), ''.join(card(s, badge(s)) for s in groups[f]))
@@ -494,6 +706,12 @@ def main():
 </div></main>
 ''' % (len(spots), len(spots), chips('show', [('all', 'All'), ('been', 'Been there'), ('not', 'Still need to try')])) + tail))
 
+    # ----- results, day trips and events -----
+    urls.append(results_page(load('data/results.json'), by_name))
+    trip_urls, trip_cards = trip_pages(trips, by_name, unsure, streets, ranked)
+    urls += trip_urls
+    urls.append(events_page(load('data/events.json')))
+
     # ----- homepage + other hand-written pages -----
     center = project(39.75, -75.05)
     dots = ''.join(dot(s, 5.5, delay=math.dist(project(s['lat'], s['lng']), center) / 420) for s in region)
@@ -523,6 +741,7 @@ def main():
         'cravings': tiles,
         'picker': picker(towns, middle),
         'vote': VOTE,
+        'trips': trip_cards,
         'signs': signs(order, towns, 12),
         'town-total': str(len(order)),
         'ranks': rank_rows,
@@ -543,7 +762,7 @@ def main():
     # ----- sitemap: keep hand-written entries, replace generated ones -----
     sm = os.path.join(ROOT, 'sitemap.xml')
     x = open(sm, encoding='utf-8').read()
-    x = re.sub(r'\s*<url>\s*<loc>%s/(?:(?:best-food|top-5|spots)/[^<]*|where-should-i-eat|vote|been-there)</loc>.*?</url>' % re.escape(SITE), '', x, flags=re.S)
+    x = re.sub(r'\s*<url>\s*<loc>%s/(?:(?:best-food|top-5|spots|day-trips)/[^<]*|where-should-i-eat|vote|been-there|results|events)</loc>.*?</url>' % re.escape(SITE), '', x, flags=re.S)
     today = datetime.date.today().isoformat()
     add = ''.join('\n    <url>\n        <loc>%s</loc>\n        <lastmod>%s</lastmod>\n        <changefreq>weekly</changefreq>\n        <priority>0.7</priority>\n    </url>' % (u, today) for u in urls)
     open(sm, 'w', encoding='utf-8').write(x.replace('\n</urlset>', add + '\n</urlset>'))

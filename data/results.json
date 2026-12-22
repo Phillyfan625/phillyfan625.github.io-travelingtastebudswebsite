@@ -1,0 +1,100 @@
+{
+  "checked": "December 22, 2026",
+  "yearViews": "12M",
+  "followers": [
+    [
+      "TikTok",
+      "129K"
+    ],
+    [
+      "Instagram",
+      "40K"
+    ],
+    [
+      "Facebook",
+      "14K"
+    ]
+  ],
+  "videos": [
+    {
+      "spot": "Bryson's Pub",
+      "posted": "Oct 2026",
+      "tiktok": 38984,
+      "instagram": 14355,
+      "facebook": 61857,
+      "shares": 893
+    },
+    {
+      "spot": "Il Viaggio 1935",
+      "posted": "Oct 2026",
+      "tiktok": 12906,
+      "instagram": 18748,
+      "facebook": 74699,
+      "shares": 437
+    },
+    {
+      "spot": "Flying Pig Blackwood",
+      "posted": "Oct 2026",
+      "tiktok": 31215,
+      "instagram": 17085,
+      "facebook": 58020,
+      "shares": 896
+    },
+    {
+      "spot": "Grubr",
+      "posted": "Jul 2026",
+      "tiktok": 57552,
+      "instagram": 47399,
+      "facebook": 0,
+      "shares": 3099
+    },
+    {
+      "spot": "High Street Deli",
+      "posted": "Oct 2026",
+      "tiktok": 28011,
+      "instagram": 34279,
+      "facebook": 37153,
+      "shares": 479
+    },
+    {
+      "spot": "Grilliant Greek Gyro",
+      "posted": "Oct 2026",
+      "tiktok": 21970,
+      "instagram": 7053,
+      "facebook": 59443,
+      "shares": 479
+    },
+    {
+      "spot": "La Morelense Plus",
+      "posted": "Oct 2026",
+      "tiktok": 14361,
+      "instagram": 15122,
+      "facebook": 58440,
+      "shares": 498
+    },
+    {
+      "spot": "Heemo's Burgers",
+      "posted": "Nov 2026",
+      "tiktok": 23435,
+      "instagram": 9369,
+      "facebook": 49140,
+      "shares": 644
+    },
+    {
+      "spot": "Outlaw's",
+      "posted": "Aug 2026",
+      "tiktok": 35948,
+      "instagram": 15275,
+      "facebook": 30021,
+      "shares": 671
+    },
+    {
+      "spot": "Douglass Candies",
+      "posted": "Jul 2026",
+      "tiktok": 16350,
+      "instagram": 20358,
+      "facebook": 34760,
+      "shares": 438
+    }
+  ]
+}
