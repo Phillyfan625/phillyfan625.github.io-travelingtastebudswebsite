@@ -473,6 +473,7 @@
                     (igCode ? '<button class="popup-btn popup-btn-ig" data-kind="instagram" data-video="' + igCode + '" data-name="' + esc(spot.name) + '"><i class="fab fa-instagram"></i> Watch Instagram Reel</button>' : '') +
                     (ytId ? '<a class="popup-directions" target="_blank" rel="noopener" href="https://www.youtube.com/shorts/' + ytId + '"><i class="fab fa-youtube"></i> Watch on YouTube</a>' : '') +
                     '<a class="popup-directions" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(spot.name + ', ' + spot.location) + '"><i class="fas fa-diamond-turn-right"></i> Directions</a>' +
+                    '<a class="popup-directions" href="/spots/' + slugOf(spot.name) + '"><i class="fas fa-utensils"></i> More about this spot</a>' +
                     '<a class="popup-directions popup-share" href="#" data-share="' + slugOf(spot.name) + '" data-name="' + esc(spot.name) + '"><i class="fas fa-share-nodes"></i> Share this spot</a></div>',
                     { maxWidth: 280, className: 'ttb-popup' }
                 );

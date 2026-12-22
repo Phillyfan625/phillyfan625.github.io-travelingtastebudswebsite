@@ -3,6 +3,7 @@
 (function () {
     var links = [
         ['/food-map', 'Food Map'],
+        ['/where-should-i-eat', 'Pick for Me'],
         ['/best-food/', 'Towns & Top 5s'],
         ['/food-reviews', 'Reviews'],
         ['/merch', 'Merch'],

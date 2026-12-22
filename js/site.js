@@ -39,27 +39,29 @@
     });
 
     // <a data-tiktok="123" href="https://www.tiktok.com/..."> plays in a pop-up.
-    var links = document.querySelectorAll('a[data-tiktok]');
-    if (links.length && window.HTMLDialogElement) {
-        var dlg = document.createElement('dialog');
+    // Listens on the whole page so links added later (js/eat.js) work too.
+    if (!window.HTMLDialogElement) return;
+    var dlg, frame;
+    function player() {
+        dlg = document.createElement('dialog');
         dlg.className = 't-player';
         dlg.setAttribute('aria-label', 'TikTok review');
         dlg.style.cssText = 'border:0;border-radius:18px;padding:0;width:min(400px,94vw);height:min(760px,92vh);background:#0f2358';
         dlg.innerHTML = '<button type="button" class="t-btn" style="position:absolute;right:10px;top:10px;z-index:2;min-height:44px;padding:8px 16px">Close</button><iframe title="TikTok review" allow="encrypted-media; fullscreen" style="border:0;width:100%;height:100%"></iframe>';
         document.body.appendChild(dlg);
-        var frame = dlg.querySelector('iframe');
+        frame = dlg.querySelector('iframe');
         dlg.querySelector('button').addEventListener('click', function () { dlg.close(); });
         dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
         dlg.addEventListener('close', function () { frame.removeAttribute('src'); });
-        links.forEach(function (a) {
-            a.addEventListener('click', function (e) {
-                if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-                e.preventDefault();
-                frame.src = 'https://www.tiktok.com/embed/' + a.dataset.tiktok.replace(/\D/g, '');
-                dlg.showModal();
-            });
-        });
     }
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[data-tiktok]');
+        if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        if (!dlg) player();
+        frame.src = 'https://www.tiktok.com/embed/' + a.dataset.tiktok.replace(/\D/g, '');
+        dlg.showModal();
+    });
 })();
 
 // Homepage hero: changes photo every 5 seconds, with a pause button.

@@ -56,17 +56,17 @@
 <li><label><input type="checkbox" data-spot="uries-waterfront"><b>Urie&#x27;s</b><span>Wildwood, NJ. #3 on Top 5 Wildwood Eats. Must try: all you can eat crabs</span></label><a href="/food-map?spot=uries-waterfront">Map</a></li>
 <li><label><input type="checkbox" data-spot="seaport-pier"><b>Seaport Pier</b><span>North Wildwood, NJ. #3 on Top 5 Bar Spots in the Wildwoods. Boardwalk drinks</span></label><a href="/food-map?spot=seaport-pier">Map</a></li>
 <li><label><input type="checkbox" data-spot="cheessteaks"><b>Cheessteaks</b><span>Merchantville, NJ. #3 on Top 5 Cheesesteaks in South Jersey. New school</span></label><a href="/food-map?spot=cheessteaks">Map</a></li>
-</ul><p class="t-sub" style="margin-top:28px!important">Hours change, so check before you drive. When you hit one, tag <a href="https://www.instagram.com/the.traveling.tastebuds/">@the.traveling.tastebuds</a>.</p></div></main>
+</ul><p class="t-sub" style="margin-top:28px!important">Hours change, so check before you drive. When you hit one, tag <a href="https://www.instagram.com/the.traveling.tastebuds/">@the.traveling.tastebuds</a>. Your checks count toward <a href="/been-there">your full score</a> too.</p></div></main>
 <script>
 (function () {
     var boxes = document.querySelectorAll('[data-spot]'), out = document.getElementById('eaten'), saved = {};
-    try { saved = JSON.parse(localStorage.getItem('ttb25')) || {}; } catch (e) { /* private mode */ }
+    try { saved = JSON.parse(localStorage.getItem('ttbBeen')) || {}; } catch (e) { /* private mode */ }
     function show() { out.textContent = document.querySelectorAll('[data-spot]:checked').length + ' of ' + boxes.length + ' eaten.'; }
     boxes.forEach(function (b) {
         b.checked = !!saved[b.dataset.spot];
         b.addEventListener('change', function () {
-            saved[b.dataset.spot] = b.checked;
-            try { localStorage.setItem('ttb25', JSON.stringify(saved)); } catch (e) { /* private mode */ }
+            if (b.checked) saved[b.dataset.spot] = 1; else delete saved[b.dataset.spot];
+            try { localStorage.setItem('ttbBeen', JSON.stringify(saved)); } catch (e) { /* private mode */ }
             show();
         });
     });

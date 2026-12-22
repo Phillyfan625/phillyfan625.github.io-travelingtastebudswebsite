@@ -274,6 +274,75 @@ h1, h2, h3, h4, h5, h6, .section-title, .hero-title, .brand-font { font-family: 
 .t-vote input:checked + img { border-color: var(--red); transform: rotate(-2deg) scale(1.03); }
 .t-vote input:focus-visible + img { outline: 3px solid var(--navy); outline-offset: 2px; }
 
+/* ===== Picker, vote, checklist and restaurant pages ===== */
+.t-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.t-opts label { position: relative; cursor: pointer; }
+.t-opts input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.t-opts span { display: block; padding: 11px 16px; border-radius: 999px; font: 600 15px/1.3 'Inter', Arial, sans-serif; background: rgba(255, 255, 255, .13); }
+.t-opts input:checked + span { background: var(--mustard); color: var(--deep); }
+.t-opts input:focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
+.t-find .t-opts span { background: #fff; color: var(--navy); }
+.t-find .t-opts input:checked + span { background: var(--navy); color: #fff; }
+.t-quick a.t-quick-hot { background: var(--mustard); color: var(--deep); }
+
+.t-pick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.t-pick h1.t-h2 { font-size: clamp(52px, 7.4vw, 104px); }
+.t-pick fieldset { border: 0; padding: 0; margin: 24px 0 0; min-width: 0; }
+.t-pick legend, .t-start { font-weight: 700; font-size: 15px; padding: 0; margin-bottom: 9px; }
+.t-start { display: grid; gap: 8px; margin: 24px 0 0; max-width: 420px; }
+.t-start select { min-height: 50px; padding: 12px 16px; border: 0; border-radius: 12px; background: #fff; color: var(--ink); font: 500 16px/1.4 'Inter', Arial, sans-serif; width: 100%; }
+.t-pick form > .t-btn { margin-top: 28px; font-size: 18px; min-height: 58px; padding: 14px 34px; }
+.t-reel { background: var(--cream); color: var(--ink); border-radius: 22px; border: 10px solid var(--mustard); padding: 34px clamp(20px, 3vw, 40px); min-height: 380px; display: grid; align-content: center; justify-items: center; text-align: center; overflow: hidden; }
+.t-reel-name { font: 400 clamp(44px, 5.4vw, 76px)/.95 var(--display); color: var(--red); overflow-wrap: anywhere; text-wrap: balance; }
+.t-reel.spin .t-reel-name { color: var(--navy); animation: t-spin .12s linear infinite; }
+@keyframes t-spin { from { transform: translateY(-16px); opacity: .55; } to { transform: translateY(16px); opacity: .9; } }
+.t-reel-info { margin-top: 14px; font-size: 16px; line-height: 1.5; color: var(--soft); display: grid; justify-items: center; }
+.t-reel-info img { width: 84px; height: 84px; object-fit: contain; border-radius: 14px; background: #fff; margin-bottom: 14px; }
+.t-reel-info b { display: block; color: var(--ink); font-size: 17px; }
+.t-reel-info .t-btns { justify-content: center; }
+.t-reel-info .t-btn-2 { color: var(--navy); }
+
+.t-poll { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 48px; align-items: center; }
+.t-poll-q { font: 400 clamp(30px, 3.2vw, 40px)/1 var(--display); color: var(--ink); }
+.t-poll-opts { display: grid; gap: 12px; margin-top: 18px; }
+.t-poll-opts button { position: relative; overflow: hidden; display: flex; justify-content: space-between; align-items: center; gap: 14px; min-height: 60px; padding: 14px 20px; border: 0; border-radius: 14px; background: var(--cream); box-shadow: inset 0 0 0 2px var(--line); color: var(--ink); font: 700 17px/1.3 'Inter', Arial, sans-serif; text-align: left; cursor: pointer; }
+.t-poll-opts button:hover, .t-poll-opts button[aria-pressed=true] { box-shadow: inset 0 0 0 3px var(--navy); }
+.t-poll-opts i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--sky); opacity: .5; transition: width .7s; }
+.t-poll-opts button[aria-pressed=true] i { background: var(--mustard); opacity: .75; }
+.t-poll-opts span, .t-poll-opts b { position: relative; }
+.t-poll-msg, .t-poll-last { font-size: 15px; font-weight: 600; color: var(--soft); margin-top: 14px !important; }
+.t-poll-msg:empty { display: none; }
+
+.t-score { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: 48px; align-items: center; }
+.t-score h1.t-h2 { font-size: clamp(52px, 7.4vw, 104px); }
+.t-score-box { background: var(--cream); color: var(--ink); border-radius: 22px; padding: 26px; text-align: center; }
+.t-score-box > b { font: 400 128px/.85 var(--display); color: var(--navy); display: block; }
+.t-score-box small { font-size: 38px; margin-left: 10px; }
+.t-score-box [data-rank] { font: 400 22px/1.2 var(--marker); color: var(--red); margin: 8px 0 18px; }
+.t-score-box .t-form-msg { margin-top: 14px; font-size: 15px; }
+.t-find { display: grid; gap: 14px; position: sticky; top: var(--nav-h); background: var(--cream); padding: 14px 0; z-index: 5; }
+.t-find > input { min-height: 52px; border: 2px solid var(--line); border-radius: 999px; padding: 0 22px; font: 500 16px 'Inter', Arial, sans-serif; color: var(--ink); width: 100%; max-width: 520px; background: #fff; }
+.t-town-list { margin-top: 34px; content-visibility: auto; contain-intrinsic-size: auto 400px; }
+.t-town-list h2 { font-size: 36px; line-height: 1; margin: 0; color: var(--navy); }
+.t-town-list h2 small { font: 600 15px 'Inter', Arial, sans-serif; color: var(--soft); margin-left: 8px; }
+.t-town-list .t-check { margin-top: 6px; }
+.t-page [hidden] { display: none !important; }
+
+.t-card h3 a { color: inherit; text-decoration: none; }
+.t-card h3 a:hover { text-decoration: underline; }
+.t-town-hero .badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.m-ring { fill: none; stroke: #fff; stroke-width: 3; }
+.t-been { margin-top: 18px; min-height: 48px; background: none; border: 0; color: #fff; font: 700 16px 'Inter', Arial, sans-serif; cursor: pointer; padding: 8px 0; display: inline-flex; align-items: center; gap: 12px; }
+.t-been i { width: 32px; height: 32px; border-radius: 8px; box-shadow: inset 0 0 0 2px #fff; display: grid; place-items: center; color: transparent; }
+.t-been[aria-pressed=true] i { background: var(--mustard); box-shadow: none; color: var(--deep); }
+.t-facts { display: flex; flex-wrap: wrap; gap: 18px 56px; margin: 0; border-top: 3px solid var(--ink); padding-top: 22px; }
+.t-facts dt { font-size: 14px; font-weight: 600; color: var(--soft); }
+.t-facts dd { margin: 3px 0 0; font-size: 18px; font-weight: 700; }
+.t-warn { background: var(--mustard); color: var(--deep); padding: 14px 18px; border-radius: 12px; margin-bottom: 28px !important; }
+/* on this list a check means "been", not "done" */
+.t-town-list .t-check input:checked ~ b { text-decoration: none; }
+.t-near { margin: 52px 0 22px; }
+
 /* ===== Footer ===== */
 .t-foot { background: var(--deep); color: #d5def4; padding: 56px max(4vw, 16px) 28px; }
 .t-foot-big { font: 400 clamp(46px, 7vw, 92px)/.9 var(--display); color: #fff; }
@@ -305,6 +374,9 @@ h1, h2, h3, h4, h5, h6, .section-title, .hero-title, .brand-font { font-family: 
     .t-vote { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 800px) {
+    .t-pick, .t-poll, .t-score { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .t-reel { min-height: 300px; }
+    .t-find .t-opts span { padding: 10px 14px; }
     .t-split, .t-mapband, .t-town-hero, .t-sign-up { grid-template-columns: minmax(0, 1fr); }
     .t-merch-pic { min-height: 480px; }
     .t-stamp { left: 16px; bottom: 20px; width: 132px; height: 132px; font-size: 20px; }
@@ -331,7 +403,7 @@ h1, h2, h3, h4, h5, h6, .section-title, .hero-title, .brand-font { font-family: 
     .t-peek span { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .t-ticker div, .m-dot { animation: none; }
+    .t-ticker div, .m-dot, .t-reel-name { animation: none !important; }
     html { scroll-behavior: auto; }
 }
 
@@ -340,7 +412,7 @@ h1, h2, h3, h4, h5, h6, .section-title, .hero-title, .brand-font { font-family: 
 .t-hero .t-note, .t-town-hero .t-note { color: var(--mustard); }
 /* plain links inside running text */
 .t-page p > a:not([class]) { color: var(--navy); font-weight: 600; }
-.t-deep p > a:not([class]), .t-navy p > a:not([class]) { color: var(--mustard); }
+.t-deep p > a:not([class]), .t-navy p > a:not([class]), .t-red p > a:not([class]), .t-town-hero p > a:not([class]) { color: var(--mustard); }
 @media (min-width: 1100px) { .t-signs { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 @media (max-width: 700px) {
     .t-merch-pic .t-pol small { font-size: 9px; }

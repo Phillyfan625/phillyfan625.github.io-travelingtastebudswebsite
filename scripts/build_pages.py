@@ -5,7 +5,9 @@ Run from the repo root after changing data/spots.json, data/top5.json or data/un
 
     python3 scripts/build_pages.py
 
-Writes best-food/*.html, top-5/*.html and the-25.html, fills the
+Writes best-food/*.html, top-5/*.html, spots/*.html (one per restaurant), the-25.html,
+where-should-i-eat.html, been-there.html, vote.html and data/picks.json (the small copy of
+the spots that js/eat.js reads), fills the
 <!-- build:name --> ... <!-- /build --> blocks in the hand-written pages listed in
 FILL, and refreshes sitemap.xml. Everything is plain HTML so search engines can read
 every restaurant name without running JavaScript.
@@ -22,8 +24,13 @@ and links to the review and map pin.
 data/unconfirmed.json lists spots (exact names) nobody has confirmed are still open. Town
 pages put them in their own "check before you go" section and never recommend them. Take
 a name out once it is confirmed.
+
+data/addresses.json is {exact name: street address}. A spot without one just shows its town.
+
+data/polls.json is the list of weekly votes. The page shows the newest one whose "starts"
+date has passed. Give every poll a new "id"; votes are counted by the API (api/server.js).
 """
-import collections, datetime, html, json, math, os, re
+import collections, datetime, html, json, math, os, re, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://travelingtastebuds.org'
@@ -114,8 +121,9 @@ def card(s, badges=(), rank=None, note=None, pin=None, town=False):
     text = note or s.get('snippet') or ''
     if town:
         text = '%s%s' % (s['location'], '. ' + text if text else '')
+    title = '<a href="/spots/%s">%s</a>' % (slug(pin or s['name']), e(s['name'])) if s.get('lat') else e(s['name'])
     return '<article class="t-card%s">%s%s<h3>%s</h3><p>%s</p>%s%s</article>\n' % (
-        ' rank' if rank else '', '<span class="no">%d</span>' % rank if rank else '', picture(s), e(s['name']), e(text),
+        ' rank' if rank else '', '<span class="no">%d</span>' % rank if rank else '', picture(s), title, e(text),
         '<div class="badge-row">%s</div>' % row if row else '', links(s, pin))
 
 def signs(order, towns, limit=None):
@@ -145,7 +153,7 @@ def signup(count):
 ''' % (count, FORM)
 
 # ---------- page shell ----------
-def page(path, title, desc, crumbs, body, items=None, index=True):
+def page(path, title, desc, crumbs, body, items=None, index=True, extra=None):
     url = SITE + '/' + path
     ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(crumbs)]}]
@@ -153,6 +161,8 @@ def page(path, title, desc, crumbs, body, items=None, index=True):
         ld.append({"@context": "https://schema.org", "@type": "ItemList", "name": title, "numberOfItems": len(items),
                    "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": s['name'],
                                         "url": SITE + '/food-map?spot=' + slug(s['name'])} for i, s in enumerate(items)]})
+    if extra:
+        ld.append(extra)
     out = SHELL.format(title=e(title), desc=e(desc), url=url, site=SITE, body=body,
                        robots='index, follow, max-image-preview:large' if index else 'noindex, follow',
                        jsonld=json.dumps(ld, ensure_ascii=False).replace('</', '<\\/'))
@@ -207,12 +217,108 @@ def miles(a, b):
 def join(names):
     return names[0] if len(names) == 1 else ', '.join(names[:-1]) + ' and ' + names[-1]
 
+# ---------- picker, vote and restaurant pages ----------
+def chips(name, options):
+    return ''.join('<label><input type="radio" name="%s" value="%s"%s><span>%s</span></label>' % (name, v, ' checked' if i == 0 else '', t) for i, (v, t) in enumerate(options))
+
+def picker(towns, middle, heading='h2'):
+    foods = [('', 'Anything')] + [(f[2], e(f[0])) for f in FOODS]
+    starts = ''.join('<option value="%.4f,%.4f">%s</option>' % (*middle[k], e(k)) for k in sorted(towns))
+    return '''<section class="t-band t-navy" id="pick"><div class="t-wrap t-pick" data-picker>
+    <form>
+        <p class="t-note">can't decide?</p>
+        <%s class="t-h2">Where should I eat?</%s>
+        <fieldset><legend>I'm craving</legend><div class="t-opts">%s</div></fieldset>
+        <label class="t-start">Starting from<select name="from"><option value="">Anywhere in Jersey or Philly</option><option value="me">Where I am right now</option>%s</select></label>
+        <fieldset data-far hidden><legend>I'll go</legend><div class="t-opts">%s</div></fieldset>
+        <button class="t-btn" type="submit">Pick my spot</button>
+    </form>
+    <div class="t-reel" aria-live="polite"><p class="t-reel-name">Is this the best?</p><div class="t-reel-info"><p>Hit the button and let's find out.</p></div></div>
+</div></section>
+''' % (heading, heading, chips('food', foods), starts, chips('far', [('10', '10 miles'), ('25', '25 miles'), ('50', '50 miles')]))
+
+VOTE = '''<section class="t-band t-white" id="vote"><div class="t-wrap t-poll" data-poll>
+    <div>
+        <p class="t-note">you pick, I drive</p>
+        <h2 class="t-h2">Where am I going next?</h2>
+        <p class="t-sub">New vote every week. The winner turns into a video.</p>
+    </div>
+    <div><p class="t-poll-q">Loading this week's vote...</p><div class="t-poll-opts"></div><p class="t-poll-msg" role="status"></p></div>
+</div></section>
+'''
+
+def spot_page(s, spots, towns, ranked, unsure, street):
+    # Everything about one restaurant. Only pages with a video and a confirmed spot go to Google.
+    me, town, st = slug(s['name']), s['location'].split(',')[0], s['location'][-2:]
+    food, video, sure = food_of(s), has_video(s), s['name'] not in unsure
+    where = '%s, %s' % (street, s['location']) if street else s['location']
+    go = 'https://www.google.com/maps/dir/?api=1&destination=' + urllib.parse.quote('%s, %s' % (s['name'], where))
+    buttons = ''
+    if s.get('tiktokId'):
+        buttons = '<a class="t-btn" data-tiktok="{0}" href="https://www.tiktok.com/@travelingtastebuds/video/{0}" target="_blank" rel="noopener"><i class="fab fa-tiktok"></i> Watch the review</a>'.format(e(s['tiktokId']))
+    elif s.get('instagramCode'):
+        buttons = '<a class="t-btn" href="https://www.instagram.com/reel/%s/" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> Watch the review</a>' % e(s['instagramCode'])
+    elif s.get('youtubeId'):
+        buttons = '<a class="t-btn" href="https://www.youtube.com/shorts/%s" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> Watch the review</a>' % e(s['youtubeId'])
+    buttons += '<a class="t-btn t-btn-2" href="%s" target="_blank" rel="noopener"><i class="fas fa-diamond-turn-right"></i> Directions</a>' % e(go)
+    badges = ''.join('<a class="t-badge" href="/top-5/%s">#%d %s</a>' % (L['slug'], r, e(re.sub(r'^Top \d+ ', '', L['title']))) for r, L in sorted(ranked[s['name']], key=lambda x: x[0]))
+    if float(s.get('rating') or 0) > 0:
+        badges = '<span class="t-badge">PJ gave it %g/10</span>' % float(s['rating']) + badges
+    pin = ''
+    if on_region(s):
+        x, y = project(s['lat'], s['lng'])
+        pin = ('<div class="t-town-map"><svg viewBox="%.0f %.0f 300 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map showing %s in %s">'
+               '<image href="/Images/region-map.svg" width="%d" height="%d"/><circle class="m-ring" cx="%.0f" cy="%.0f" r="17"/><circle class="m-dot" cx="%.0f" cy="%.0f" r="8"/>'
+               '<g class="m-label"><text x="%.0f" y="%.0f" text-anchor="middle">%s</text></g></svg></div>') % (
+            x - 150, y - 150, e(s['name']), e(town), REGION['width'], REGION['height'], x, y, x, y, x, y + 42, e(town))
+    crumb = '<a href="/best-food/%s">Best food in %s</a>' % (slug(s['location']), e(town)) if s['location'] in towns else '<a href="/food-map">Food map</a>'
+    warn = '' if sure else '<p class="t-warn"><b>Check before you go.</b> PJ has been here, but we haven\'t confirmed it\'s still open.</p>'
+    facts = [('Where', e(where))]
+    if s.get('tags'):
+        facts.append(('Food', e(', '.join(str(t) for t in s['tags'] if t not in ('shore', 'philly')).capitalize().replace('Bbq', 'BBQ').replace('bbq', 'BBQ'))))
+    near = sorted((o for o in spots if o is not s and o['name'] not in unsure), key=lambda o: miles((s['lat'], s['lng']), (o['lat'], o['lng'])))[:30]
+    near = [o for o in near if miles((s['lat'], s['lng']), (o['lat'], o['lng'])) < 25]
+    same = [o for o in near if food_of(o) is food and food is not OTHER][:3]
+    pick = same + [o for o in near if o not in same][:6 - len(same)]
+    body = '''<section class="t-town-hero%s"><div>
+        <p class="t-crumb">%s</p>
+        <h1>%s</h1>
+        <p class="t-sub">%s</p>
+        %s<div class="t-btns">%s</div>
+        <button class="t-been" type="button" data-been="%s" aria-pressed="false"><i class="fas fa-check" aria-hidden="true"></i> <span>I've been here</span></button>
+    </div>%s</section>
+    <main class="t-band"><div class="t-wrap">%s
+        <dl class="t-facts">%s</dl>
+        <p class="t-links"><a href="/food-map?spot=%s"><i class="fas fa-map-pin"></i> See it on the food map</a><a href="/get-on-the-map"><i class="fas fa-pen"></i> Is this your place? Fix the listing</a></p>
+''' % ('' if pin else ' solo', crumb, e(s['name']), e(s.get('snippet') or 'One of the places PJ has eaten in %s.' % town),
+       '<div class="badge-row">%s</div>' % badges if badges else '', buttons, me, pin, warn,
+       ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % f for f in facts), me)
+    if pick:
+        body += '<h2 class="t-h2 t-near">While you\'re over there</h2><div class="t-cards">\n%s</div>\n' % ''.join(card(o, town=True) for o in pick)
+    body += '</div></main>\n<script src="/js/eat.js"></script>\n'
+    title = '%s, %s: %s | Traveling Tastebuds' % (s['name'], s['location'], "PJ's Review" if video else 'On the Food Map')
+    desc = '%s in %s. %s' % (s['name'], where, 'Watch PJ of Traveling Tastebuds try it, get directions and see what else is close by.' if video else "It's on PJ's Traveling Tastebuds food map. Get directions and see what else is close by.")
+    address = {"@type": "PostalAddress", "addressLocality": town, "addressRegion": st, "addressCountry": "US"}
+    if street:
+        address["streetAddress"] = street
+    url = page('spots/' + me, title, desc, [('Home', '/'), ('Food Map', '/food-map'), (s['name'], '/spots/' + me)], body, index=video and sure, extra={
+        "@context": "https://schema.org", "@type": "FoodEstablishment", "name": s['name'], "address": address,
+        "geo": {"@type": "GeoCoordinates", "latitude": s['lat'], "longitude": s['lng']}})
+    return url if video and sure else None
+
+def has_video(s):
+    return bool(s.get('tiktokId') or s.get('instagramCode') or s.get('youtubeId'))
+
 def main():
     spots, lists = load('data/spots.json'), load('data/top5.json')
     by_name = {s['name']: s for s in spots}
     unsure = set(load('data/unconfirmed.json'))
     for n in unsure - set(by_name):
         raise SystemExit('data/unconfirmed.json: "%s" is not in data/spots.json' % n)
+    streets = load('data/addresses.json')
+    twice = [k for k, v in collections.Counter(slug(s['name']) for s in spots).items() if v > 1]
+    if twice:
+        raise SystemExit('data/spots.json: these names would share a page: ' + ', '.join(twice))
 
     # Where each spot sits on PJ's lists: name -> [(rank, list)]
     ranked = collections.defaultdict(list)
@@ -332,17 +438,17 @@ def main():
     rows = ''.join('<li><label><input type="checkbox" data-spot="%s"><b>%s</b><span>%s. #%d on %s%s</span></label><a href="/food-map?spot=%s">Map</a></li>\n' % (
         slug(p['spot']), e(p['name']), e(p['location']), r, e(L['title']), '. ' + e(p['note']) if p.get('note') else '', slug(p['spot'])) for p, L, r in picks)
     body = '<section class="t-band t-red"><div class="t-wrap"><p class="t-note">your checklist</p><h1 class="t-h2" style="font-size:clamp(52px,7.4vw,104px)">The 25 spots you have to try</h1><p class="t-sub">Every one is from PJ\'s own Top 5 lists, starting with his number ones. <strong id="eaten">0 of 25 eaten.</strong></p></div></section>\n'
-    body += '<main class="t-band"><div class="t-wrap"><ul class="t-check">\n%s</ul><p class="t-sub" style="margin-top:28px!important">Hours change, so check before you drive. When you hit one, tag <a href="https://www.instagram.com/the.traveling.tastebuds/">@the.traveling.tastebuds</a>.</p></div></main>\n' % rows
+    body += '<main class="t-band"><div class="t-wrap"><ul class="t-check">\n%s</ul><p class="t-sub" style="margin-top:28px!important">Hours change, so check before you drive. When you hit one, tag <a href="https://www.instagram.com/the.traveling.tastebuds/">@the.traveling.tastebuds</a>. Your checks count toward <a href="/been-there">your full score</a> too.</p></div></main>\n' % rows
     body += '''<script>
 (function () {
     var boxes = document.querySelectorAll('[data-spot]'), out = document.getElementById('eaten'), saved = {};
-    try { saved = JSON.parse(localStorage.getItem('ttb25')) || {}; } catch (e) { /* private mode */ }
+    try { saved = JSON.parse(localStorage.getItem('ttbBeen')) || {}; } catch (e) { /* private mode */ }
     function show() { out.textContent = document.querySelectorAll('[data-spot]:checked').length + ' of ' + boxes.length + ' eaten.'; }
     boxes.forEach(function (b) {
         b.checked = !!saved[b.dataset.spot];
         b.addEventListener('change', function () {
-            saved[b.dataset.spot] = b.checked;
-            try { localStorage.setItem('ttb25', JSON.stringify(saved)); } catch (e) { /* private mode */ }
+            if (b.checked) saved[b.dataset.spot] = 1; else delete saved[b.dataset.spot];
+            try { localStorage.setItem('ttbBeen', JSON.stringify(saved)); } catch (e) { /* private mode */ }
             show();
         });
     });
@@ -351,6 +457,42 @@ def main():
 </script>
 '''
     page('the-25', 'The 25 Spots You Have to Try | Traveling Tastebuds', "PJ's 25 must-try spots in South Jersey, Philly and the Shore.", [('Home', '/')], body, index=False)
+
+    # ----- restaurant pages -----
+    old = os.path.join(ROOT, 'spots')
+    for f in os.listdir(old) if os.path.isdir(old) else ():
+        if f.endswith('.html'):
+            os.remove(os.path.join(old, f))
+    open(os.path.join(ROOT, 'Images/region-map.svg'), 'w').write(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d"><path fill="#2a51a8" d="%s"/><path fill="none" stroke="#3b64bd" stroke-width="1.4" d="%s"/><path fill="none" stroke="#7ba3e6" stroke-width="2" stroke-dasharray="7 6" d="%s"/><g fill="#7ba3e6" opacity=".55">%s</g></svg>\n' % (
+            REGION['width'], REGION['height'], REGION['land'], REGION['counties'], REGION['states'],
+            ''.join('<circle cx="%.0f" cy="%.0f" r="4"/>' % project(s['lat'], s['lng']) for s in region)))
+    urls += [u for u in (spot_page(s, spots, towns, ranked, unsure, streets.get(s['name'])) for s in spots) if u]
+
+    # ----- picker, checklist and vote -----
+    small = []
+    for s in sorted(spots, key=lambda s: s['name'].lower()):
+        tags = {str(t).lower() for t in s.get('tags') or []}
+        row = {'s': slug(s['name']), 'n': s['name'], 't': s['location'], 'a': s['lat'], 'o': s['lng'], 'f': [f[2] for f in FOODS if tags & set(f[3])]}
+        row.update({k: v for k, v in (('d', s.get('snippet')), ('k', s.get('tiktokId')), ('i', s.get('instagramCode')), ('y', s.get('youtubeId')), ('g', logo(s)), ('x', s['name'] in unsure and 1)) if v})
+        small.append(row)
+    json.dump(small, open(os.path.join(ROOT, 'data/picks.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    tail = '<script src="/js/ttb-config.js"></script>\n<script src="/js/eat.js"></script>\n'
+    urls.append(page('where-should-i-eat', 'Where Should I Eat? Let PJ Pick | Traveling Tastebuds',
+                     "Can't decide where to eat in South Jersey, Philly or the Shore? Pick a craving and how far you'll drive, and get one of PJ's spots with his video.",
+                     [('Home', '/'), ('Where Should I Eat?', '/where-should-i-eat')], '<main>' + picker(towns, middle, 'h1') + '</main>\n' + VOTE + tail))
+    urls.append(page('vote', 'Vote on Where PJ Goes Next | Traveling Tastebuds', 'Pick where PJ of Traveling Tastebuds eats next. New vote every week.',
+                     [('Home', '/'), ('Vote', '/vote')], '<main>' + VOTE.replace('h2', 'h1', 1).replace('</h2>', '</h1>').replace('t-h1', 't-h2') + '</main>\n' + picker(towns, middle) + tail))
+    urls.append(page('been-there', "How Many of PJ's Spots Have You Been To? | Traveling Tastebuds", "Check off the places you've eaten from PJ's food map, get your score and share it.",
+                     [('Home', '/'), ('How many have you been to?', '/been-there')], '''<section class="t-band t-red"><div class="t-wrap t-score" data-score>
+    <div><p class="t-note">be honest</p><h1 class="t-h2">How many have you been to?</h1><p class="t-sub">I've eaten at %d. Check off yours. It saves on this phone or computer, no account needed.</p></div>
+    <div class="t-score-box"><b><span data-n>0</span><small>of %d</small></b><p data-rank></p><button class="t-btn" type="button" data-share>Share my score</button><p class="t-form-msg" role="status"></p></div>
+</div></section>
+<main class="t-band"><div class="t-wrap" data-been-list>
+    <div class="t-find"><input type="search" placeholder="Find a town or a place" aria-label="Find a town or a place"><div class="t-opts">%s</div></div>
+    <div data-rows><p>Loading the list...</p></div>
+</div></main>
+''' % (len(spots), len(spots), chips('show', [('all', 'All'), ('been', 'Been there'), ('not', 'Still need to try')])) + tail))
 
     # ----- homepage + other hand-written pages -----
     center = project(39.75, -75.05)
@@ -379,6 +521,8 @@ def main():
         'spot-count': str(len(spots)),
         'map': map_svg(dots, '40 90 960 880', 'Map of South Jersey, Philadelphia and the Shore with a dot for every spot PJ has reviewed', '<text class="m-sea" x="800" y="655">the ocean</text>' + labels),
         'cravings': tiles,
+        'picker': picker(towns, middle),
+        'vote': VOTE,
         'signs': signs(order, towns, 12),
         'town-total': str(len(order)),
         'ranks': rank_rows,
@@ -399,11 +543,11 @@ def main():
     # ----- sitemap: keep hand-written entries, replace generated ones -----
     sm = os.path.join(ROOT, 'sitemap.xml')
     x = open(sm, encoding='utf-8').read()
-    x = re.sub(r'\s*<url>\s*<loc>%s/(best-food|top-5)/[^<]*</loc>.*?</url>' % re.escape(SITE), '', x, flags=re.S)
+    x = re.sub(r'\s*<url>\s*<loc>%s/(?:(?:best-food|top-5|spots)/[^<]*|where-should-i-eat|vote|been-there)</loc>.*?</url>' % re.escape(SITE), '', x, flags=re.S)
     today = datetime.date.today().isoformat()
     add = ''.join('\n    <url>\n        <loc>%s</loc>\n        <lastmod>%s</lastmod>\n        <changefreq>weekly</changefreq>\n        <priority>0.7</priority>\n    </url>' % (u, today) for u in urls)
     open(sm, 'w', encoding='utf-8').write(x.replace('\n</urlset>', add + '\n</urlset>'))
-    print('built', len(order), 'town pages,', len(lists), 'top 5 pages, the 25:', ', '.join(p['name'] for p, _, _ in picks))
+    print('built', len(spots), 'restaurant pages,', len(order), 'town pages,', len(lists), 'top 5 pages, the 25:', ', '.join(p['name'] for p, _, _ in picks))
 
 if __name__ == '__main__':
     main()
