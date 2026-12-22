@@ -4,49 +4,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Traveling Tastebuds | NJ & Philly Food Reviews</title>
-    <link rel="stylesheet" href="/styles.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <title>Traveling Tastebuds | South Jersey &amp; Philly Food Map and Reviews</title>
+    <meta name="description" content="Find where to eat in South Jersey, Philly and the Shore. PJ&#x27;s food map of every spot he has reviewed since 2020, best food by town, and his Top 5 lists.">
+    <link rel="canonical" href="https://travelingtastebuds.org/">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="author" content="Traveling Tastebuds">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="/css/site.css">
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#1e40af">
-    <meta name="description"
-        content="Traveling Tastebuds - South Jersey & Philadelphia's top food influencer. TikTok restaurant reviews, interactive food map, and influencer marketing for local restaurants.">
-    <link rel="canonical" href="https://travelingtastebuds.org/">
-    <meta name="robots" content="index, follow, max-image-preview:large">
-    <meta name="author" content="Traveling Tastebuds">
-    <!-- Open Graph -->
+    <meta name="theme-color" content="#0f2358">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Traveling Tastebuds | NJ & Philly Food Reviews">
-    <meta property="og:description"
-        content="South Jersey & Philadelphia's top food influencer. TikTok restaurant reviews, interactive food map, and influencer marketing for local restaurants.">
+    <meta property="og:title" content="Traveling Tastebuds | South Jersey &amp; Philly Food Map and Reviews">
+    <meta property="og:description" content="Find where to eat in South Jersey, Philly and the Shore. PJ&#x27;s food map of every spot he has reviewed since 2020, best food by town, and his Top 5 lists.">
     <meta property="og:image" content="https://travelingtastebuds.org/ttb-og-image.png">
-    <meta property="og:image:secure_url" content="https://travelingtastebuds.org/ttb-og-image.png">
-    <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Traveling Tastebuds chef hat logo with travelingtastebuds.org">
     <meta property="og:url" content="https://travelingtastebuds.org/">
     <meta property="og:site_name" content="Traveling Tastebuds">
     <meta property="og:locale" content="en_US">
-    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Traveling Tastebuds | NJ & Philly Food Reviews">
-    <meta name="twitter:description"
-        content="South Jersey & Philadelphia's top food influencer. TikTok restaurant reviews, interactive food map, and local restaurant marketing.">
-    <meta name="twitter:image" content="https://travelingtastebuds.org/ttb-og-image.png">
-    <meta name="twitter:image:alt" content="Traveling Tastebuds chef hat logo with travelingtastebuds.org">
-    <!-- Structured Data -->
     <script type="application/ld+json">
         {
             "@context": "https://schema.org",
@@ -75,7 +59,7 @@
             }],
             "sameAs": [
                 "https://www.instagram.com/the.traveling.tastebuds/",
-                "https://www.tiktok.com/@the.traveling.tastebuds",
+                "https://www.tiktok.com/@travelingtastebuds",
                 "https://www.youtube.com/@travelingtastebuds5208",
                 "https://www.facebook.com/TTBReviews"
             ]
@@ -110,628 +94,180 @@
     </script>
 </head>
 
-<body>
-    <!-- Navbar -->
+<body class="t-page">
     <script src="/navbar-loader.js"></script>
 
-    <!-- ===== HERO: TEXT + CAROUSEL SIDE BY SIDE ===== -->
-    <section class="hero-split" id="latest-reviews">
-        <div class="hero-split-inner">
-            <div class="hero-text-side">
-                <div class="hero-badge">
-                    <i class="fas fa-fire"></i> NEW JERSEY'S #1 FOODIE GUIDE
-                </div>
-                <h1 class="hero-split-title">
-                    Eat Good.<br>
-                    <span class="text-sky">Travel Often.</span>
-                </h1>
-                <p class="hero-split-subtitle">
-                    Discovering NJ & Philly's best eats, one bite at a time. Watch our TikTok reviews, explore the
-                    interactive map, and find your next favorite spot.
-                </p>
-                <div class="hero-split-buttons">
-                    <a href="/food-map" class="btn-ttb btn-ttb-primary">
-                        <i class="fas fa-map-marked-alt"></i> View Map
-                    </a>
-                    <a href="/merch" class="btn-ttb btn-ttb-outline">
-                        <i class="fas fa-shopping-bag"></i> Shop Merch
-                    </a>
-                </div>
-                <div class="hero-split-stats">
-                    <div class="hero-mini-stat">
-                        <span class="hero-mini-number" id="spotCount">--</span>
-                        <span class="hero-mini-label">Spots Reviewed</span>
-                    </div>
-                    <div class="hero-mini-stat">
-                        <span class="hero-mini-number">300K+</span>
-                        <span class="hero-mini-label">Total Followers</span>
-                    </div>
-                    <div class="hero-mini-stat">
-                        <span class="hero-mini-number">150M+</span>
-                        <span class="hero-mini-label">Total Views</span>
-                    </div>
-                </div>
-            </div>
-            <div class="hero-carousel-side">
-                <button class="featured-nav-btn featured-prev" onclick="navigateCarousel(-1)" aria-label="Previous">
-                    <i class="fas fa-chevron-left"></i>
-                </button>
-                <button class="featured-nav-btn featured-next" onclick="navigateCarousel(1)" aria-label="Next">
-                    <i class="fas fa-chevron-right"></i>
-                </button>
-                <div class="hero-carousel-wrapper">
-                    <div class="featured-carousel-track" id="featuredCarousel">
-                        <!-- Cards populated by JavaScript -->
-                    </div>
-                </div>
-                <div class="featured-carousel-dots" id="carouselDots">
-                    <!-- Dots populated by JavaScript -->
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== INTERACTIVE MAP TEASER ===== -->
-    <section class="map-teaser-section">
-        <div class="container">
-            <h2 class="section-title">Explore the Food Map</h2>
-            <p class="section-subtitle">Every spot we've reviewed, pinned on an interactive map. Find your next meal.
-            </p>
-            <hr class="section-divider">
-            <div class="map-teaser-card">
-                <div class="map-teaser-preview">
-                    <div id="mapTeaserPreview"></div>
-                    <div class="map-teaser-overlay">
-                        <a href="/food-map" class="btn-ttb btn-ttb-primary">
-                            <i class="fas fa-expand"></i> Open Full Map
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== DISCOUNT PARTNERS (de-emphasized, horizontal scroll) ===== -->
-    <section class="partners-section">
-        <div class="container">
-            <h2 class="section-title">Partner Discounts</h2>
-            <p class="section-subtitle">Rock the TTB merch and get exclusive deals at these local favorites</p>
-            <hr class="section-divider">
-        </div>
-        <div class="container">
-            <div class="partners-scroll" id="partnersScroll">
-                <!-- Populated by JavaScript -->
-            </div>
-            <div class="text-center mt-3">
-                <a href="/merch" class="btn-ttb btn-ttb-accent" style="font-size: 0.9rem;">
-                    <i class="fas fa-shopping-bag"></i> Shop TTB Merch
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== TIKTOK VIDEO OVERLAY ===== -->
-    <div class="tiktok-overlay" id="tiktokOverlay">
-        <div class="tiktok-overlay-backdrop" id="tiktokOverlayBackdrop"></div>
-        <div class="tiktok-overlay-content">
-            <div class="tiktok-overlay-header">
-                <span class="tiktok-overlay-title" id="tiktokOverlayTitle">TikTok Review</span>
-                <button class="tiktok-overlay-close" id="tiktokOverlayClose" aria-label="Close">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-            <div class="tiktok-overlay-frame">
-                <div class="tiktok-overlay-loader" id="tiktokOverlayLoader">
-                    <div class="tiktok-overlay-spinner"></div>
-                    <span>Loading review...</span>
-                </div>
-                <iframe id="tiktokOverlayIframe" allowfullscreen allow="encrypted-media"></iframe>
-            </div>
-            <div class="tiktok-overlay-nav">
-                <button id="tiktokOverlayPrev" aria-label="Previous review">
-                    <i class="fas fa-chevron-left"></i>
-                </button>
-                <span class="tiktok-overlay-counter" id="tiktokOverlayCounter">1 / 10</span>
-                <button id="tiktokOverlayNext" aria-label="Next review">
-                    <i class="fas fa-chevron-right"></i>
-                </button>
-            </div>
+<header class="t-hero"><div class="t-hero-in">
+    <div class="t-hero-text">
+        <p class="t-note">Six years. <!-- build:spot-count -->535<!-- /build --> spots. One very full guy.</p>
+        <h1>Where are we eating?</h1>
+        <p class="t-sub">Everywhere PJ has eaten in South Jersey, Philly and the Shore, on one map, with the videos to prove it.</p>
+        <form class="t-search" action="/food-map" method="get" role="search">
+            <input type="search" name="q" placeholder="Try pizza, Wildwood, wings" aria-label="Search a town, a food or a place">
+            <button class="t-btn" type="submit">Find food</button>
+        </form>
+        <div class="t-quick">
+            <a href="/food-map?area=south">South Jersey</a><a href="/food-map?area=philly">Philly</a><a href="/food-map?area=shore">The Shore</a><a href="/food-map?deals=1">Deals</a>
         </div>
     </div>
-
-    <!-- ===== QUESTION OF THE DAY ===== -->
-    <div class="backdrop"></div>
-    <div class="question-of-the-day-widget d-none">
-        <div class="widgetHover">
-            <div class="exitBtn"
-                style="background-color: var(--background-color); color: var(--header-color); width: fit-content; border-radius: 50%; padding: 0px 6px; font-size: 0.8rem;">
-                X</div>
-            <div style="margin: 0 auto">
-                <img style="max-width: 80px; display: block; margin: 0 auto;" src="/Images/ttbLogo.png"
-                    alt="Traveling Tastebuds Logo" />
-            </div>
-            <div class="widgetText text-center">
-                Foodie <br /> Question of the Day
-            </div>
-        </div>
+    <div class="t-hero-map"><!-- build:map --><svg viewBox="40 90 960 880" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of South Jersey, Philadelphia and the Shore with a dot for every spot PJ has reviewed"><path class="m-land" d="M-1821.7 -1147L-1765.1 -1175.2L-1674.3 -1234.3L-1624.5 -1282.8L-1573.1 -1309.4L-1528.5 -1322.7L-1521.7 -1332.9L-1509.7 -1360L-1487.4 -1379.2L-1480.5 -1406.9L-1418.8 -1436.7L-1386.2 -1465.5L-1393.1 -1508.1L-1415.3 -1529.4L-1411.9 -1552.3L-1423.9 -1572L-1463.4 -1590.6L-1459.9 -1629L-1466.8 -1640.7L-1492.5 -1647.6L-1477.1 -1688.6L-1485.6 -1755.2L-1490.8 -1762.1L-1442.8 -1773.9L-1377.6 -1796.2L-1281.6 -1821.3L-1213 -1831.9L-1201 -1829.8L-1156.4 -1833L-1091.3 -1828.2L-1029.5 -1832.4L-976.4 -1826.1L-882.1 -1810.1L-842.6 -1800L-816.9 -1774.9L-777.5 -1750.4L-756.9 -1745.1L-741.5 -1754.7L-681.5 -1771.7L-628.3 -1771.7L-554.6 -1778.1L-518.6 -1768L-479.1 -1767.5L-455.1 -1780.8L-403.7 -1791.4L-369.4 -1812.7L-357.4 -1813.3L-318 -1859.6L-273.4 -1890L-256.2 -1894.2L-223.6 -1923L-199.6 -1925.7L-165.3 -1917.7L-136.2 -1927.8L-120.8 -1956L-119.1 -2021.5L-132.8 -2098.2L-167.1 -2119.5L-148.2 -2146.2L-124.2 -2152L-120.8 -2134.4L-84.8 -2156.3L-89.9 -2179.2L-122.5 -2204.2L-160.2 -2196.2L-151.6 -2211.7L-177.4 -2238.8L-203.1 -2239.4L-201.4 -2282L-173.9 -2343.2L-141.3 -2345.9L-101.9 -2368.3L-101.9 -2393.8L-71 -2405.5L-24.7 -2434.8L-9.3 -2432.2L42.1 -2469.5L61 -2487.6L67.8 -2512.1L88.4 -2539.2L158.7 -2603.7L211.9 -2656.9L307.9 -2732L306.2 -2738.4L422.8 -2796.5L467.4 -2829.5L498.2 -2829.5L536 -2849.2L584 -2836.4L614.8 -2839.1L770.9 -2834.8L861.7 -2834.3L918.3 -2837L1086.4 -2841.2L1245.8 -2846.6L1247.5 -2788.5L1235.5 -2772.5L1228.7 -2739L1251 -2708.6L1233.8 -2679.3L1230.4 -2630.3L1223.5 -2613.8L1237.3 -2569.1L1247.5 -2558.4L1263 -2529.6L1269.8 -2492.9L1249.3 -2450.3L1259.5 -2383.2L1221.8 -2336.8L1213.2 -2289.4L1199.5 -2247.4L1215 -2233L1213.2 -2178.1L1230.4 -2142.4L1228.7 -2100.9L1242.4 -2078L1235.5 -2066.8L1215 -2026.3L1203 -1965.6L1220.1 -1951.8L1232.1 -1986.9L1264.7 -1986.9L1268.1 -1958.7L1290.4 -1943.2L1287 -1794.6L1278.4 -1564.5L1276.7 -1496.4L1269.8 -1476.7L1283.5 -1442L1240.7 -1295.6L1167 -1033L1172.1 -1010.6L1177.2 -1010.6L1161.8 -773.1L1156.7 -686.3L1149.8 -586.7L1146.4 -543L1179 -491.3L1062.4 -422.1L1096.6 -367.8L1094.9 -350.2L1082.9 -327.8L1046.9 -305.4L1043.5 -283.1L1043.5 -263.4L1021.2 -264.4L1033.2 -236.7L1041.8 -235.7L1067.5 -278.8L1086.4 -270.8L1103.5 -293.2L1139.5 -307.6L1172.1 -311.8L1177.2 -326.2L1215 -310.2L1218.4 -332.1L1233.8 -317.2L1268.1 -312.9L1299 -300.6L1338.4 -315.6L1341.8 -338.5L1371 -342.7L1388.1 -336.3L1516.7 -337.9L1583.6 -348.6L1607.6 -358.2L1659.1 -391.7L1674.5 -413L1695.1 -419.9L1717.4 -446.6L1753.4 -457.8L1773.9 -456.7L1743.1 -429L1727.6 -425.8L1753.4 -409.3L1761.9 -385.9L1791.1 -379.5L1810 -392.8L1837.4 -354.4L1863.1 -363.5L1902.5 -389.1L1906 -404L1935.1 -409.8L1955.7 -403.4L1947.1 -392.3L1832.2 -342.2L1698.5 -276.7L1612.8 -243.7L1473.9 -194.1L1383 -152.6L1309.3 -130.7L1263 -124.3L1252.7 -132.3L1206.4 -118L1142.9 -100.4L1050.4 -105.2L1010.9 -97.7L959.5 -76.4L962.9 -92.4L925.2 -95.6L930.3 -108.9L911.5 -129.7L921.8 -161.6L909.8 -167.5L897.7 -149.4L906.3 -113.7L890.9 -92.9L825.7 -51.4L806.9 -50.8L806.9 -27.9L824 -20.5L866.9 -22.6L908 0.8L932 5.6L938.9 -17.8L945.8 30.1L940.6 87.1L916.6 184L916.6 197.9L894.3 315.6L885.7 407.7L817.2 536.1L782.9 570.7L788 583.5L770.9 612.8L712.6 666.6L673.1 694.3L626.8 743.3L590.8 806.1L553.1 885.5L518.8 917.5L486.2 924.9L467.4 917.5L477.7 870.6L503.4 818.9L508.5 782.2L494.8 770.4L441.6 760.3L431.4 747L400.5 748.6L388.5 767.8L373.1 755L369.6 730L338.8 710.3L333.6 694.3L316.5 700.7L290.8 664.5L278.8 668.7L259.9 643.7L247.9 637.8L230.7 608L198.2 594.7L208.5 520.1L187.9 504.7L186.2 489.8L210.2 455.1L199.9 451.4L162.2 494.6L165.6 515.3L184.4 531.8L186.2 557.9L172.4 572.8L172.4 594.7L196.4 622.4L208.5 653.8L244.5 686.3L261.6 722.5L266.7 753.4L258.2 772L261.6 839.2L289 864.7L304.5 913.7L307.9 934.5L362.8 1000L390.2 1015.5L407.4 1002.7L414.2 1021.8L422.8 1090.6L429.6 1220.5L427.9 1243.4L412.5 1299.3L403.9 1307.3L369.6 1419.7L338.8 1483.6L155.3 1503.9L145 1533.2L134.7 1531L112.4 1515L79.8 1517.2L42.1 1551.3L26.7 1551.8L25 1516.1L37 1478.8L66.1 1463.9L37 1462.9L40.4 1438.9L59.3 1417.6L23.3 1412.8L2.7 1430.4L-4.2 1415.4L4.4 1384.6L49 1370.2L40.4 1352.6L23.3 1356.3L21.6 1315.8L42.1 1282.3L16.4 1290.3L4.4 1315.3L4.4 1347.3L-9.3 1347.8L-28.2 1306.8L-9.3 1302L-11 1273.8L-24.7 1268.4L-31.6 1294.5L-47 1312.1L-36.7 1326.5L-52.2 1359.5L-59 1344.1L-88.2 1356.3L-103.6 1349.9L-131.1 1305.7L-146.5 1298.8L-143.1 1275.9L-184.2 1195.5L-149.9 1188L-141.3 1167.2L-155.1 1171L-170.5 1143.8L-156.8 1122.5L-136.2 1110.8L-125.9 1124.1L-105.3 1110.3L-103.6 1129.4L-65.9 1134.2L-43.6 1155L-38.5 1145.4L-64.2 1112.9L-93.3 1105.5L-107 1083.1L-119.1 1084.7L-146.5 1043.7L-155.1 1058.6L-175.6 1047.9L-177.4 1079.4L-189.4 1075.1L-184.2 1021.3L-153.3 972.3L-129.3 996.3L-115.6 991L-119.1 972.8L-120.8 924.9L-134.5 915.9L-163.6 940.9L-184.2 938.8L-182.5 964.3L-203.1 973.4L-196.2 918L-168.8 864.2L-156.8 891.4L-120.8 897.2L-101.9 880.7L-112.2 851.9L-100.2 822.1L-120.8 827.4L-125.9 855.1L-119.1 871.6L-139.6 862.6L-134.5 829L-144.8 797.6L-156.8 790.2L-129.3 717.7L-108.8 695.4L-112.2 682.6L-88.2 669.3L-76.2 649.5L-35 655.9L-24.7 646.9L-43.6 640L-12.7 602.7L-29.9 599.5L-9.3 534.5L-60.8 543.6L-79.6 572.8L-59 585.6L-52.2 602.7L-72.8 610.1L-131.1 661.8L-143.1 645.3L-131.1 616.5L-144.8 601.6L-144.8 625L-160.2 652.2L-146.5 670.3L-158.5 694.8L-173.9 638.9L-194.5 638.9L-184.2 691.1L-197.9 686.8L-208.2 709.2L-187.6 720.9L-223.6 744.4L-235.6 759.3L-257.9 755L-276.8 731L-299.1 716.7L-293.9 741.2L-278.5 752.3L-275.1 769.9L-228.8 798.7L-225.4 834.4L-233.9 847.7L-211.6 873.2L-251.1 897.2L-239.1 916.9L-244.2 938.2L-259.7 936.1L-271.7 965.4L-261.4 993.6L-290.5 1024.5L-276.8 1058.1L-278.5 1079.9L-268.2 1118.8L-271.7 1166.2L-259.7 1200.8L-221.9 1243.4L-208.2 1276.4L-223.6 1300.4L-249.4 1299.3L-240.8 1318.5L-216.8 1307.3L-203.1 1314.8L-215.1 1339.8L-208.2 1365.4L-177.4 1414.4L-185.9 1426.1L-177.4 1477.8L-192.8 1467.6L-211.6 1436.8L-225.4 1434.6L-233.9 1400.5L-247.7 1405.3L-251.1 1435.7L-263.1 1415.4L-276.8 1417L-285.4 1391.5L-306 1367.5L-345.4 1355.3L-405.4 1353.7L-419.1 1285L-429.4 1280.2L-439.7 1294.5L-422.5 1330.8L-426 1342.5L-463.7 1319.6L-467.1 1301.5L-489.4 1285L-510 1224.2L-544.3 1247.7L-600.9 1277.5L-621.5 1263.1L-633.5 1201.9L-614.6 1158.2L-588.9 1127.8L-554.6 1111.9L-563.2 1106.5L-564.9 1082.6L-542.6 1062.9L-522 1054.9L-520.3 1013.3L-520.3 1009.6L-458.6 946.7L-503.1 902L-522 883.9L-558 921.2L-573.4 901.5L-607.7 898.3L-621.5 889.2L-619.7 863.7L-659.2 844.5L-722.6 833.3L-732.9 812.5L-750.1 805.6L-748.3 774.7L-720.9 743.8L-738 724.6L-760.3 716.1L-770.6 692.2L-796.3 692.7L-825.5 679.4L-846.1 681L-863.2 673.5L-852.9 640L-861.5 617.1L-876.9 610.7L-882.1 581.9L-895.8 573.9L-895.8 552.1L-912.9 561.7L-926.7 534.5L-899.2 526.5L-899.2 506.8L-923.2 508.9L-952.4 496.7L-983.2 507.3L-990.1 496.2L-1026.1 459.9L-1067.3 449.3L-1106.7 496.7L-1139.3 486L-1161.6 490.3L-1163.3 503.1L-1187.3 497.2L-1168.4 514.3L-1190.7 513.7L-1178.7 539.8L-1202.7 560.1L-1250.7 557.9L-1262.7 548.3L-1293.6 548.9L-1326.2 530.8L-1329.6 516.9L-1351.9 507.3L-1329.6 499.9L-1351.9 494.6L-1417.1 578.7L-1435.9 607.5L-1489.1 586.2L-1502.8 587.2L-1525.1 627.2L-1578.2 659.1L-1586.8 676.2L-1595.4 694.8L-1616 694.3L-1672.5 749.1L-1689.7 752.9L-1684.5 433.3L-1821.7 433.3L-1895.5 433.3L-2135.5 433.3L-2183.5 433.3L-2181.8 327.8L-2183.5 283.6L-2183.5 250.1L-2183.5 161.7L-2181.8 12.5L-2183.5 -35.4L-2183.5 -135.5L-2183.5 -267.6L-2183.5 -298L-2183.5 -437L-2183.5 -442.3L-2181.8 -489.2L-2183.5 -662.8L-2183.5 -669.7L-2183.5 -886.5L-2183.5 -965.9L-2101.2 -998.4L-2024.1 -1037.8L-2008.6 -1050.6L-1991.5 -1082.5L-1969.2 -1084.1L-1964 -1069.2L-1902.3 -1107.6L-1821.7 -1147Z"/><path class="m-county" d="M115.9 1106.5L90.1 1075.1L73 1081L54.1 1063.9L2.7 1082.6L-31.6 1048.5L-7.6 1017.1L25 996.8L1 952.1L1 930.8L4.4 895.1L28.4 869L49 836L54.1 813.1L97 791.8M-96.8 64.7L37 175.5L6.1 191.5L6.1 237.3L-21.3 290L-19.6 341.7L-55.6 409.3L-88.2 432.8M259.9 643.7L256.5 599.5L278.8 597.3L340.5 534L414.2 596.8L417.6 543L424.5 527.6L460.5 561.1L522.2 617.6L520.5 679.4L510.2 689L503.4 734.8L491.4 741.2L494.8 770.4M362.8 -106.2L383.3 -129.1L402.2 -136.1L445.1 -170.2L469.1 -180.3L506.8 -228.2L537.7 -200L585.7 -185.6L584 -131.8L596 -124.9L590.8 -101.4L561.7 -51.9L549.7 -59.4L573.7 -2.4L544.5 1.9L548 21.6L515.4 26.4L522.2 45.6L481.1 48.8M465.7 229.8L470.8 186.7L446.8 175L402.2 141.4L222.2 0.8L258.2 -42.3L294.2 -72.7L359.3 -116.9M37 175.5L121 110.5L160.4 122.3L167.3 112.7L179.3 139.3L187.9 131.8L201.6 167.5L234.2 183L235.9 205.9L253 200L266.7 222.4L282.2 219.7L254.7 234.6L259.9 243.7L237.6 264.5L246.2 269.8L203.3 294.8L169 338.5L169 361.4M208.5 653.8L189.6 660.7L174.2 689L136.4 700.1L90.1 696.4M-24.7 646.9L30.1 656.5L61 643.7L86.7 646.3M91.9 727.8L67.8 730.5L52.4 720.4L4.4 732.6L-28.2 731.6L-57.3 761.4L-47 779.5L-79.6 814.1L-100.2 822.1M-119.1 972.8L-101.9 955.3L-72.8 953.1L-79.6 934L-67.6 914.8L1 930.8M282.2 219.7L321.6 274.6L342.2 299.1L328.5 336.9L352.5 343.8M585.7 -185.6L666.3 -209.6L686.8 -172.3L681.7 -141.9L710.8 -157.4L716 -145.1L738.3 -153.1L728 -123.8L710.8 -111L686.8 -100.4L680 -86.5L712.6 -47.1L678.3 -13L652.5 1.4L635.4 28.5L620 17.9L587.4 28L573.7 -2.4M222.2 0.8L201.6 -16.8L146.7 -60.4L28.4 -159.5L91.9 -195.7M304.5 913.7L271.9 904.1L261.6 930.8L222.2 939.8L205 969.6L187.9 982.4L109 985.6M782.9 570.7L750.3 571.3L731.4 535L745.1 511.1L745.1 400.8L668 211.2L736.6 153.7L806.9 156.9L815.4 188.8L858.3 198.4L880.6 175.5L897.7 205.3L916.6 197.9M824 -20.5L813.7 7.7L762.3 58.9L743.4 87.1L700.6 103.1L700.6 90.8L633.7 58.9L635.4 28.5M460.5 561.1L511.9 503.1L580.5 428L616.5 465.8L616.5 489.2L635.4 491.9L678.3 527L704 538.2L731.4 535M673.1 694.3L650.8 687.9L637.1 698.5L597.7 701.2L520.5 679.4M585.7 167L592.5 147.8L633.7 171.8L650.8 174.5L668 211.2M580.5 428L539.4 391.8L499.9 390.2L486.2 331L465.7 298.6L446.8 293.2L448.5 273L424.5 265.5M700.6 103.1L671.4 126L662.8 142.5L637.1 147.3L650.8 174.5M321.6 274.6L355.9 253.3L326.8 226.6L347.3 202.7L369.6 208L400.5 231.4L446.8 175M511.9 503.1L481.1 447.2L460.5 442.4L410.8 375.2L414.2 359.3L386.8 329.4M256.5 388L273.6 430.1L297.6 452.5L357.6 466.9L424.5 527.6M201.6 -16.8L121 110.5"/><path class="m-state" d="M187.9 504.7L186.2 489.8M599.4 -581.3L572 -574.4L534.2 -537.7L510.2 -471.6L491.4 -445.5L457.1 -416.8L469.1 -418.4L441.6 -384.3L390.2 -352.8L397.1 -340.1L407.4 -312.4L429.6 -279.3L390.2 -219.2L371.3 -221.8L355.9 -168.6L369.6 -156.8L357.6 -140.9L359.3 -116.9L362.8 -106.2L376.5 -89.2L405.6 -91.9L422.8 -72.2L419.4 -21.6L426.2 2.4L469.1 12.5L481.1 48.8L517.1 77.5L529.1 105.2L563.4 127L585.7 167L558.2 185.6L541.1 181.4L520.5 208.5L465.7 229.8L424.5 265.5L391.9 285.8L386.8 329.4L352.5 343.8L325 353.9L283.9 359.8L254.7 383.2M806.9 -50.8L812 -77.5L827.4 -86L834.3 -107.3L834.3 -130.7L854.9 -139.3L897.7 -149.4M210.2 455.1L225.6 438.1L234.2 405.6L256.5 388L254.7 383.2L215.3 363.5L169 361.4L136.4 371L110.7 389.1L76.4 432.8L76.4 478.6L86.7 646.3L90.1 696.4L91.9 727.8L97 791.8L109 985.6L115.9 1106.5L119.3 1152.9L122.7 1215.2L290.8 1220L429.6 1220.5M-1684.5 433.3L-1645.1 433.3L-1422.2 432.2L-1365.6 432.2L-1161.6 432.2L-1142.7 432.2L-1026.1 432.2L-726 433.8L-720.9 433.8L-606 433.8L-501.4 433.8L-400.3 433.3L-295.7 433.3L-137.9 432.8L-134.5 432.8L-88.2 432.8L76.4 432.8"/><circle class="m-dot" cx="476" cy="360" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="527" cy="272" r="5.5" style="animation-delay:0.4s"/><circle class="m-dot" cx="402" cy="418" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="436" cy="383" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="397" cy="295" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="393" cy="326" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="443" cy="383" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="419" cy="356" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="430" cy="378" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="425" cy="351" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="367" cy="149" r="5.5" style="animation-delay:0.7s"/><circle class="m-dot" cx="392" cy="427" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="347" cy="426" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="489" cy="313" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="433" cy="289" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="428" cy="526" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="210" cy="469" r="5.5" style="animation-delay:0.5s"/><circle class="m-dot" cx="421" cy="425" r="5.5" style="animation-delay:0.0s"/><circle class="m-dot" cx="429" cy="298" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="452" cy="357" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="398" cy="273" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="415" cy="321" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="408" cy="398" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="346" cy="420" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="432" cy="419" r="5.5" style="animation-delay:0.0s"/><circle class="m-dot" cx="523" cy="166" r="5.5" style="animation-delay:0.6s"/><circle class="m-dot" cx="534" cy="887" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="451" cy="592" r="5.5" style="animation-delay:0.4s"/><circle class="m-dot" cx="418" cy="351" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="285" cy="411" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="551" cy="884" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="547" cy="887" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="421" cy="312" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="545" cy="888" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="394" cy="273" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="423" cy="286" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="350" cy="433" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="493" cy="923" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="450" cy="592" r="5.5" style="animation-delay:0.4s"/><circle class="m-dot" cx="284" cy="409" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="541" cy="338" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="419" cy="650" r="5.5" style="animation-delay:0.6s"/><circle class="m-dot" cx="373" cy="288" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="394" cy="323" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="391" cy="274" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="433" cy="584" r="5.5" style="animation-delay:0.4s"/><circle class="m-dot" cx="392" cy="426" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="297" cy="476" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="546" cy="887" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="544" cy="889" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="535" cy="887" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="122" cy="496" r="5.5" style="animation-delay:0.8s"/><circle class="m-dot" cx="442" cy="234" r="5.5" style="animation-delay:0.4s"/><circle class="m-dot" cx="468" cy="304" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="478" cy="372" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="491" cy="325" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="544" cy="886" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="191" cy="831" r="5.5" style="animation-delay:1.1s"/><circle class="m-dot" cx="549" cy="486" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="410" cy="473" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="587" cy="483" r="5.5" style="animation-delay:0.4s"/><circle class="m-dot" cx="491" cy="923" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="379" cy="297" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="346" cy="244" r="5.5" style="animation-delay:0.5s"/><circle class="m-dot" cx="385" cy="291" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="438" cy="324" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="420" cy="312" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="417" cy="320" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="568" cy="846" r="5.5" style="animation-delay:1.1s"/><circle class="m-dot" cx="536" cy="878" r="5.5" style="animation-delay:1.1s"/><circle class="m-dot" cx="569" cy="846" r="5.5" style="animation-delay:1.1s"/><circle class="m-dot" cx="602" cy="784" r="5.5" style="animation-delay:1.0s"/><circle class="m-dot" cx="450" cy="426" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="721" cy="658" r="5.5" style="animation-delay:0.9s"/><circle class="m-dot" cx="719" cy="660" r="5.5" style="animation-delay:0.9s"/><circle class="m-dot" cx="702" cy="671" r="5.5" style="animation-delay:0.9s"/><circle class="m-dot" cx="734" cy="654" r="5.5" style="animation-delay:0.9s"/><circle class="m-dot" cx="914" cy="202" r="5.5" style="animation-delay:1.3s"/><circle class="m-dot" cx="914" cy="202" r="5.5" style="animation-delay:1.3s"/><circle class="m-dot" cx="817" cy="530" r="5.5" style="animation-delay:1.0s"/><circle class="m-dot" cx="731" cy="648" r="5.5" style="animation-delay:0.9s"/><circle class="m-dot" cx="404" cy="448" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="597" cy="167" r="5.5" style="animation-delay:0.7s"/><circle class="m-dot" cx="481" cy="282" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="412" cy="405" r="5.5" style="animation-delay:0.0s"/><circle class="m-dot" cx="491" cy="327" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="390" cy="60" r="5.5" style="animation-delay:0.9s"/><circle class="m-dot" cx="442" cy="298" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="487" cy="376" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="566" cy="257" r="5.5" style="animation-delay:0.5s"/><circle class="m-dot" cx="400" cy="442" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="378" cy="421" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="482" cy="325" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="493" cy="327" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="689" cy="612" r="5.5" style="animation-delay:0.8s"/><circle class="m-dot" cx="374" cy="291" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="543" cy="888" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="710" cy="668" r="5.5" style="animation-delay:0.9s"/><circle class="m-dot" cx="491" cy="314" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="377" cy="291" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="372" cy="311" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="657" cy="711" r="5.5" style="animation-delay:0.9s"/><circle class="m-dot" cx="628" cy="122" r="5.5" style="animation-delay:0.8s"/><circle class="m-dot" cx="540" cy="891" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="543" cy="889" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="658" cy="707" r="5.5" style="animation-delay:0.9s"/><circle class="m-dot" cx="424" cy="364" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="367" cy="149" r="5.5" style="animation-delay:0.7s"/><circle class="m-dot" cx="367" cy="149" r="5.5" style="animation-delay:0.7s"/><circle class="m-dot" cx="363" cy="76" r="5.5" style="animation-delay:0.8s"/><circle class="m-dot" cx="414" cy="338" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="406" cy="363" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="390" cy="105" r="5.5" style="animation-delay:0.7s"/><circle class="m-dot" cx="553" cy="266" r="5.5" style="animation-delay:0.5s"/><circle class="m-dot" cx="430" cy="300" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="438" cy="311" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="422" cy="332" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="429" cy="399" r="5.5" style="animation-delay:0.0s"/><circle class="m-dot" cx="347" cy="419" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="450" cy="381" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="302" cy="423" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="408" cy="122" r="5.5" style="animation-delay:0.7s"/><circle class="m-dot" cx="469" cy="346" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="370" cy="287" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="447" cy="313" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="371" cy="287" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="538" cy="891" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="298" cy="477" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="421" cy="312" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="370" cy="391" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="419" cy="355" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="391" cy="426" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="306" cy="313" r="5.5" style="animation-delay:0.4s"/><circle class="m-dot" cx="309" cy="414" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="414" cy="309" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="844" cy="284" r="5.5" style="animation-delay:1.0s"/><circle class="m-dot" cx="392" cy="427" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="389" cy="407" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="376" cy="291" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="405" cy="303" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="557" cy="271" r="5.5" style="animation-delay:0.5s"/><circle class="m-dot" cx="421" cy="323" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="409" cy="380" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="382" cy="307" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="658" cy="706" r="5.5" style="animation-delay:0.9s"/><circle class="m-dot" cx="95" cy="474" r="5.5" style="animation-delay:0.8s"/><circle class="m-dot" cx="405" cy="312" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="656" cy="711" r="5.5" style="animation-delay:0.9s"/><circle class="m-dot" cx="346" cy="419" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="400" cy="444" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="297" cy="423" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="393" cy="339" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="640" cy="725" r="5.5" style="animation-delay:0.9s"/><circle class="m-dot" cx="379" cy="356" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="401" cy="439" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="401" cy="444" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="423" cy="425" r="5.5" style="animation-delay:0.0s"/><circle class="m-dot" cx="400" cy="436" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="380" cy="361" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="354" cy="346" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="153" cy="246" r="5.5" style="animation-delay:0.8s"/><circle class="m-dot" cx="386" cy="301" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="436" cy="387" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="542" cy="890" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="332" cy="368" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="411" cy="478" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="496" cy="879" r="5.5" style="animation-delay:1.1s"/><circle class="m-dot" cx="297" cy="330" r="5.5" style="animation-delay:0.4s"/><circle class="m-dot" cx="400" cy="443" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="497" cy="911" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="423" cy="385" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="285" cy="411" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="426" cy="249" r="5.5" style="animation-delay:0.4s"/><circle class="m-dot" cx="453" cy="314" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="410" cy="327" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="471" cy="296" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="628" cy="741" r="5.5" style="animation-delay:0.9s"/><circle class="m-dot" cx="623" cy="122" r="5.5" style="animation-delay:0.8s"/><circle class="m-dot" cx="583" cy="101" r="5.5" style="animation-delay:0.8s"/><circle class="m-dot" cx="400" cy="416" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="399" cy="443" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="391" cy="426" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="392" cy="427" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="422" cy="377" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="198" cy="332" r="5.5" style="animation-delay:0.6s"/><circle class="m-dot" cx="469" cy="319" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="470" cy="319" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="415" cy="417" r="5.5" style="animation-delay:0.0s"/><circle class="m-dot" cx="256" cy="517" r="5.5" style="animation-delay:0.5s"/><circle class="m-dot" cx="389" cy="403" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="304" cy="286" r="5.5" style="animation-delay:0.4s"/><circle class="m-dot" cx="451" cy="592" r="5.5" style="animation-delay:0.4s"/><circle class="m-dot" cx="378" cy="286" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="347" cy="425" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="476" cy="307" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="419" cy="324" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="443" cy="278" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="376" cy="278" r="5.5" style="animation-delay:0.4s"/><circle class="m-dot" cx="442" cy="285" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="547" cy="887" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="427" cy="314" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="486" cy="921" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="450" cy="289" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="553" cy="874" r="5.5" style="animation-delay:1.1s"/><circle class="m-dot" cx="377" cy="287" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="506" cy="300" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="539" cy="891" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="521" cy="351" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="488" cy="407" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="640" cy="724" r="5.5" style="animation-delay:0.9s"/><circle class="m-dot" cx="399" cy="433" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="418" cy="344" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="444" cy="312" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="373" cy="289" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="430" cy="339" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="587" cy="97" r="5.5" style="animation-delay:0.8s"/><circle class="m-dot" cx="399" cy="273" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="591" cy="169" r="5.5" style="animation-delay:0.7s"/><circle class="m-dot" cx="387" cy="281" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="373" cy="302" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="312" cy="86" r="5.5" style="animation-delay:0.8s"/><circle class="m-dot" cx="394" cy="343" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="580" cy="365" r="5.5" style="animation-delay:0.4s"/><circle class="m-dot" cx="521" cy="351" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="580" cy="378" r="5.5" style="animation-delay:0.4s"/><circle class="m-dot" cx="451" cy="314" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="437" cy="324" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="522" cy="210" r="5.5" style="animation-delay:0.5s"/><circle class="m-dot" cx="418" cy="355" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="392" cy="427" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="421" cy="312" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="430" cy="316" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="497" cy="914" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="491" cy="922" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="647" cy="687" r="5.5" style="animation-delay:0.8s"/><circle class="m-dot" cx="659" cy="709" r="5.5" style="animation-delay:0.9s"/><circle class="m-dot" cx="656" cy="708" r="5.5" style="animation-delay:0.9s"/><circle class="m-dot" cx="568" cy="847" r="5.5" style="animation-delay:1.1s"/><circle class="m-dot" cx="568" cy="846" r="5.5" style="animation-delay:1.1s"/><circle class="m-dot" cx="456" cy="396" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="466" cy="298" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="382" cy="366" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="592" cy="803" r="5.5" style="animation-delay:1.0s"/><circle class="m-dot" cx="701" cy="671" r="5.5" style="animation-delay:0.9s"/><circle class="m-dot" cx="817" cy="531" r="5.5" style="animation-delay:1.0s"/><circle class="m-dot" cx="819" cy="527" r="5.5" style="animation-delay:1.0s"/><circle class="m-dot" cx="817" cy="531" r="5.5" style="animation-delay:1.0s"/><circle class="m-dot" cx="523" cy="217" r="5.5" style="animation-delay:0.5s"/><circle class="m-dot" cx="376" cy="372" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="376" cy="371" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="529" cy="506" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="426" cy="333" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="376" cy="291" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="532" cy="113" r="5.5" style="animation-delay:0.8s"/><circle class="m-dot" cx="385" cy="354" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="409" cy="424" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="430" cy="430" r="5.5" style="animation-delay:0.0s"/><circle class="m-dot" cx="456" cy="263" r="5.5" style="animation-delay:0.4s"/><circle class="m-dot" cx="477" cy="488" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="391" cy="427" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="430" cy="339" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="382" cy="362" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="582" cy="347" r="5.5" style="animation-delay:0.4s"/><circle class="m-dot" cx="422" cy="313" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="673" cy="360" r="5.5" style="animation-delay:0.6s"/><circle class="m-dot" cx="559" cy="325" r="5.5" style="animation-delay:0.4s"/><circle class="m-dot" cx="409" cy="378" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="466" cy="370" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="466" cy="370" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="430" cy="290" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="431" cy="290" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="442" cy="361" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="479" cy="283" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="940" cy="69" r="5.5" style="animation-delay:1.5s"/><circle class="m-dot" cx="467" cy="356" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="423" cy="302" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="438" cy="324" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="444" cy="270" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="490" cy="923" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="685" cy="681" r="5.5" style="animation-delay:0.9s"/><circle class="m-dot" cx="814" cy="530" r="5.5" style="animation-delay:1.0s"/><circle class="m-dot" cx="558" cy="483" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="848" cy="477" r="5.5" style="animation-delay:1.0s"/><circle class="m-dot" cx="371" cy="310" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="491" cy="922" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="524" cy="904" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="540" cy="825" r="5.5" style="animation-delay:1.0s"/><circle class="m-dot" cx="552" cy="875" r="5.5" style="animation-delay:1.1s"/><circle class="m-dot" cx="595" cy="741" r="5.5" style="animation-delay:0.9s"/><circle class="m-dot" cx="378" cy="302" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="541" cy="886" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="387" cy="294" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="600" cy="785" r="5.5" style="animation-delay:1.0s"/><circle class="m-dot" cx="551" cy="872" r="5.5" style="animation-delay:1.1s"/><circle class="m-dot" cx="648" cy="716" r="5.5" style="animation-delay:0.9s"/><circle class="m-dot" cx="542" cy="887" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="568" cy="847" r="5.5" style="animation-delay:1.1s"/><circle class="m-dot" cx="641" cy="723" r="5.5" style="animation-delay:0.9s"/><circle class="m-dot" cx="599" cy="783" r="5.5" style="animation-delay:1.0s"/><circle class="m-dot" cx="511" cy="468" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="383" cy="373" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="588" cy="817" r="5.5" style="animation-delay:1.0s"/><circle class="m-dot" cx="645" cy="689" r="5.5" style="animation-delay:0.8s"/><circle class="m-dot" cx="408" cy="229" r="5.5" style="animation-delay:0.4s"/><circle class="m-dot" cx="686" cy="681" r="5.5" style="animation-delay:0.9s"/><circle class="m-dot" cx="640" cy="683" r="5.5" style="animation-delay:0.8s"/><circle class="m-dot" cx="645" cy="679" r="5.5" style="animation-delay:0.8s"/><circle class="m-dot" cx="731" cy="647" r="5.5" style="animation-delay:0.9s"/><circle class="m-dot" cx="877" cy="416" r="5.5" style="animation-delay:1.1s"/><circle class="m-dot" cx="518" cy="905" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="534" cy="894" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="513" cy="262" r="5.5" style="animation-delay:0.4s"/><circle class="m-dot" cx="817" cy="530" r="5.5" style="animation-delay:1.0s"/><circle class="m-dot" cx="487" cy="920" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="819" cy="527" r="5.5" style="animation-delay:1.0s"/><circle class="m-dot" cx="654" cy="712" r="5.5" style="animation-delay:0.9s"/><circle class="m-dot" cx="431" cy="316" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="571" cy="841" r="5.5" style="animation-delay:1.1s"/><circle class="m-dot" cx="545" cy="888" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="422" cy="383" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="429" cy="340" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="432" cy="317" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="431" cy="317" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="417" cy="211" r="5.5" style="animation-delay:0.5s"/><circle class="m-dot" cx="468" cy="320" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="370" cy="315" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="400" cy="343" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="362" cy="286" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="284" cy="409" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="273" cy="92" r="5.5" style="animation-delay:0.9s"/><circle class="m-dot" cx="423" cy="234" r="5.5" style="animation-delay:0.4s"/><circle class="m-dot" cx="429" cy="323" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="493" cy="327" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="541" cy="338" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="384" cy="300" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="479" cy="324" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="508" cy="403" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="431" cy="353" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="423" cy="305" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="480" cy="282" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="454" cy="315" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="494" cy="328" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="440" cy="430" r="5.5" style="animation-delay:0.0s"/><circle class="m-dot" cx="425" cy="300" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="517" cy="149" r="5.5" style="animation-delay:0.7s"/><circle class="m-dot" cx="483" cy="297" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="501" cy="434" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="545" cy="342" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="478" cy="325" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="346" cy="375" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="417" cy="422" r="5.5" style="animation-delay:0.0s"/><circle class="m-dot" cx="542" cy="889" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="643" cy="720" r="5.5" style="animation-delay:0.9s"/><circle class="m-dot" cx="550" cy="878" r="5.5" style="animation-delay:1.1s"/><circle class="m-dot" cx="488" cy="919" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="603" cy="783" r="5.5" style="animation-delay:1.0s"/><circle class="m-dot" cx="429" cy="409" r="5.5" style="animation-delay:0.0s"/><circle class="m-dot" cx="599" cy="784" r="5.5" style="animation-delay:1.0s"/><circle class="m-dot" cx="491" cy="923" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="527" cy="341" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="438" cy="428" r="5.5" style="animation-delay:0.0s"/><circle class="m-dot" cx="423" cy="425" r="5.5" style="animation-delay:0.0s"/><circle class="m-dot" cx="841" cy="358" r="5.5" style="animation-delay:1.0s"/><circle class="m-dot" cx="544" cy="341" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="450" cy="197" r="5.5" style="animation-delay:0.5s"/><circle class="m-dot" cx="534" cy="885" r="5.5" style="animation-delay:1.1s"/><circle class="m-dot" cx="440" cy="382" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="582" cy="379" r="5.5" style="animation-delay:0.4s"/><circle class="m-dot" cx="446" cy="131" r="5.5" style="animation-delay:0.7s"/><circle class="m-dot" cx="298" cy="422" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="400" cy="445" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="325" cy="606" r="5.5" style="animation-delay:0.5s"/><circle class="m-dot" cx="400" cy="443" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="391" cy="408" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="431" cy="293" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="592" cy="357" r="5.5" style="animation-delay:0.4s"/><circle class="m-dot" cx="525" cy="310" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="381" cy="361" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="592" cy="801" r="5.5" style="animation-delay:1.0s"/><circle class="m-dot" cx="544" cy="884" r="5.5" style="animation-delay:1.1s"/><circle class="m-dot" cx="394" cy="340" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="547" cy="345" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="399" cy="444" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="443" cy="312" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="544" cy="889" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="547" cy="887" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="887" cy="27" r="5.5" style="animation-delay:1.4s"/><circle class="m-dot" cx="410" cy="372" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="544" cy="341" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="625" cy="123" r="5.5" style="animation-delay:0.8s"/><circle class="m-dot" cx="447" cy="274" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="490" cy="923" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="377" cy="292" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="362" cy="287" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="395" cy="275" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="491" cy="922" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="588" cy="817" r="5.5" style="animation-delay:1.0s"/><circle class="m-dot" cx="538" cy="321" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="362" cy="286" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="286" cy="204" r="5.5" style="animation-delay:0.6s"/><circle class="m-dot" cx="486" cy="340" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="430" cy="316" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="385" cy="309" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="436" cy="322" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="453" cy="365" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="495" cy="327" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="548" cy="485" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="430" cy="409" r="5.5" style="animation-delay:0.0s"/><circle class="m-dot" cx="432" cy="341" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="454" cy="366" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="442" cy="352" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="268" cy="311" r="5.5" style="animation-delay:0.5s"/><circle class="m-dot" cx="732" cy="653" r="5.5" style="animation-delay:0.9s"/><circle class="m-dot" cx="480" cy="282" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="480" cy="283" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="496" cy="923" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="430" cy="338" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="400" cy="444" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="601" cy="785" r="5.5" style="animation-delay:1.0s"/><circle class="m-dot" cx="399" cy="433" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="525" cy="215" r="5.5" style="animation-delay:0.5s"/><circle class="m-dot" cx="602" cy="784" r="5.5" style="animation-delay:1.0s"/><circle class="m-dot" cx="306" cy="416" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="374" cy="293" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="361" cy="359" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="491" cy="923" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="420" cy="409" r="5.5" style="animation-delay:0.0s"/><circle class="m-dot" cx="399" cy="437" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="554" cy="877" r="5.5" style="animation-delay:1.1s"/><circle class="m-dot" cx="542" cy="886" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="439" cy="225" r="5.5" style="animation-delay:0.5s"/><circle class="m-dot" cx="385" cy="284" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="381" cy="373" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="553" cy="875" r="5.5" style="animation-delay:1.1s"/><circle class="m-dot" cx="421" cy="367" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="382" cy="296" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="383" cy="297" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="553" cy="875" r="5.5" style="animation-delay:1.1s"/><circle class="m-dot" cx="301" cy="426" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="487" cy="323" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="428" cy="315" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="549" cy="886" r="5.5" style="animation-delay:1.2s"/><circle class="m-dot" cx="555" cy="479" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="371" cy="315" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="425" cy="232" r="5.5" style="animation-delay:0.4s"/><circle class="m-dot" cx="452" cy="288" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="553" cy="875" r="5.5" style="animation-delay:1.1s"/><circle class="m-dot" cx="553" cy="875" r="5.5" style="animation-delay:1.1s"/><circle class="m-dot" cx="403" cy="330" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="468" cy="299" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="303" cy="418" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="378" cy="302" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="346" cy="419" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="405" cy="364" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="369" cy="390" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="297" cy="476" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="332" cy="368" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="95" cy="474" r="5.5" style="animation-delay:0.8s"/><circle class="m-dot" cx="349" cy="431" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="346" cy="424" r="5.5" style="animation-delay:0.2s"/><circle class="m-dot" cx="401" cy="445" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="392" cy="427" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="389" cy="438" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="389" cy="407" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="393" cy="439" r="5.5" style="animation-delay:0.1s"/><circle class="m-dot" cx="378" cy="289" r="5.5" style="animation-delay:0.3s"/><circle class="m-dot" cx="657" cy="710" r="5.5" style="animation-delay:0.9s"/><text class="m-sea" x="700" y="800">the ocean</text><a class="m-label" href="/best-food/philadelphia-pa"><text x="365" y="270" text-anchor="end">Philadelphia</text></a><a class="m-label" href="/best-food/cherry-hill-nj"><text x="477" y="288" text-anchor="start">Cherry Hill</text></a><a class="m-label" href="/best-food/medford-nj"><text x="552" y="347" text-anchor="start">Medford</text></a><a class="m-label" href="/best-food/glassboro-nj"><text x="416" y="465" text-anchor="start">Glassboro</text></a><a class="m-label" href="/best-food/swedesboro-nj"><text x="284" y="420" text-anchor="end">Swedesboro</text></a><a class="m-label" href="/best-food/ocean-city-nj"><text x="670" y="721" text-anchor="start">Ocean City</text></a><a class="m-label" href="/best-food/sea-isle-city-nj"><text x="614" y="794" text-anchor="start">Sea Isle City</text></a><a class="m-label" href="/best-food/wildwood-nj"><text x="559" y="891" text-anchor="start">Wildwood</text></a><a class="m-label" href="/best-food/cape-may-nj"><text x="477" y="941" text-anchor="end">Cape May</text></a><a class="m-label" href="/best-food/beach-haven-nj"><text x="831" y="538" text-anchor="start">Beach Haven</text></a></svg><!-- /build -->
+        <figure class="t-pol p1"><img src="/Images/site/twin-peaks.jpg" alt="PJ waving outside a restaurant at night in a TTB hoodie" loading="lazy"><figcaption>hoodie szn</figcaption></figure>
+        <figure class="t-pol p2"><img src="/Images/site/boardwalk.jpg" alt="PJ and Shannon on the boardwalk in front of Skinny Joey's" loading="lazy"><figcaption>PJ + Shan, Wildwood</figcaption></figure>
     </div>
-    <div class="question-of-the-day">
-        <div class="questionExitBtn">X</div>
-        <h3 class="qotdTitle">Question of the Day</h3>
-        <img id="question-image" src="" style="max-width: 180px; border-radius: 12px;" alt="Question Image">
-        <p class="question-text"></p>
-        <div class="answer">
-            <input type="ttbText" placeholder="Enter your answer..." />
-            <button class="submit-button">Submit</button>
-        </div>
-        <div class="qotdContainer">
-            <p class="feedback"></p>
-            <p class="leaderboard" style="margin-bottom: 0px; padding: 8px"></p>
-        </div>
-    </div>
-    <div class="widget-chevron-left" style="opacity: 0">&#x2190;</div>
+</div></header>
+<div class="t-ticker" aria-hidden="true"><div><span>Is this the best?</span><span>Let's find out</span><span>South Jersey, Philly and the Shore</span><span>No gatekeeping</span><span>Where are we going next?</span><span>Is this the best?</span><span>Let's find out</span><span>South Jersey, Philly and the Shore</span><span>No gatekeeping</span><span>Where are we going next?</span><span>Is this the best?</span><span>Let's find out</span><span>South Jersey, Philly and the Shore</span><span>No gatekeeping</span><span>Where are we going next?</span><span>Is this the best?</span><span>Let's find out</span><span>South Jersey, Philly and the Shore</span><span>No gatekeeping</span><span>Where are we going next?</span></div></div>
 
-    <!-- Footer -->
+<section class="t-band"><div class="t-wrap">
+    <h2 class="t-h2">What are you craving?</h2>
+    <div class="t-crave">
+<!-- build:cravings --><a class="pic" href="/food-map?food=burgers"><img src="/Images/site/heemos.jpg" alt="Two smash burgers with fries and onion rings at Heemo&#x27;s" loading="lazy"><b>Burgers</b><span>30 spots</span></a>
+<a class="" href="/food-map?food=pizza"><i class="fas fa-pizza-slice" aria-hidden="true"></i><b>Pizza</b><span>85 spots</span></a>
+<a class="lt" href="/food-map?food=cheesesteaks"><i class="fas fa-hotdog" aria-hidden="true"></i><b>Cheesesteaks</b><span>45 spots</span></a>
+<a class="pic" href="/food-map?food=sweets"><img src="/Images/site/jersey-diner.jpg" alt="Stacked waffle dessert with strawberries and whipped cream at the Jersey Diner" loading="lazy"><b>Sweets</b><span>67 spots</span></a>
+<a class="sk" href="/food-map?food=bars"><i class="fas fa-beer-mug-empty" aria-hidden="true"></i><b>Bars &amp; wings</b><span>119 spots</span></a>
+<a class="" href="/food-map?food=breakfast"><i class="fas fa-egg" aria-hidden="true"></i><b>Breakfast</b><span>61 spots</span></a>
+<a class="" href="/food-map?food=italian"><i class="fas fa-utensils" aria-hidden="true"></i><b>Italian</b><span>50 spots</span></a>
+<a class="sk" href="/food-map?food=seafood"><i class="fas fa-shrimp" aria-hidden="true"></i><b>Seafood</b><span>26 spots</span></a>
+<a class="lt" href="/food-map?food=mexican"><i class="fas fa-pepper-hot" aria-hidden="true"></i><b>Mexican</b><span>15 spots</span></a>
+<a class="" href="/food-map?food=coffee"><i class="fas fa-mug-saucer" aria-hidden="true"></i><b>Coffee</b><span>57 spots</span></a>
+<!-- /build -->
+    </div>
+</div></section>
+
+<section class="t-band t-white"><div class="t-wrap">
+    <h2 class="t-h2">What exit are you?</h2>
+    <p class="t-sub">Pick a town and see everywhere PJ has eaten there.</p>
+    <div class="t-signs">
+<!-- build:signs --><a class="t-sign" href="/best-food/philadelphia-pa"><em>50 spots</em><b>Philadelphia</b><span>Pennsylvania</span></a>
+<a class="t-sign" href="/best-food/wildwood-nj"><em>23 spots</em><b>Wildwood</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/glassboro-nj"><em>18 spots</em><b>Glassboro</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/cherry-hill-nj"><em>17 spots</em><b>Cherry Hill</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/sewell-nj"><em>17 spots</em><b>Sewell</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/ocean-city-nj"><em>14 spots</em><b>Ocean City</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/cape-may-nj"><em>13 spots</em><b>Cape May</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/swedesboro-nj"><em>12 spots</em><b>Swedesboro</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/north-wildwood-nj"><em>11 spots</em><b>North Wildwood</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/marlton-nj"><em>10 spots</em><b>Marlton</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/medford-nj"><em>9 spots</em><b>Medford</b><span>New Jersey</span></a>
+<a class="t-sign" href="/best-food/mullica-hill-nj"><em>9 spots</em><b>Mullica Hill</b><span>New Jersey</span></a>
+<!-- /build -->
+    </div>
+    <p><a class="t-more" href="/best-food/">All <!-- build:town-total -->27<!-- /build --> towns</a></p>
+</div></section>
+
+<!-- build:signup --><section class="t-band t-red" id="the-25"><div class="t-wrap t-sign-up">
+    <div>
+        <p class="t-note">free, no gatekeeping</p>
+        <h2 class="t-h2">The 25 spots you have to try</h2>
+        <p class="t-sub">535 places is a lot. This is the short list, pulled straight from PJ's own rankings. Drop your email and it opens right away, with a box to check off each one.</p>
+        <form class="t-form t-inline" data-ttb-form action="https://formspree.io/f/meqvrjrg" method="POST">
+            <input type="hidden" name="_subject" value="Website: send me the 25">
+            <input type="hidden" name="list" value="The 25">
+            <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input type="email" name="email" placeholder="you@email.com" aria-label="Your email" autocomplete="email" required>
+            <button class="t-btn" type="submit">Get the 25</button>
+            <p class="t-form-msg" role="status"></p>
+        </form>
+        <div class="t-done" hidden><b>You're in.</b><p>Here's your list. Bookmark it, it remembers what you've checked off.</p><p style="margin-top:16px"><a class="t-btn" href="/the-25">Open the 25</a></p></div>
+        <p class="t-fine">New spots, events and merch drops now and then. Unsubscribe whenever by replying "stop".</p>
+    </div>
+    <div class="t-ticket"><h3>The first few</h3><ol><li>Pic-A-Lilli Inn <span>Shamong</span></li><li>Angelo&#x27;s Pizzeria <span>Philadelphia</span></li><li>Burger Barr <span>Sewell</span></li><li>Sam&#x27;s Pizza Palace <span>Wildwood</span></li><li>Keenan&#x27;s <span>North Wildwood</span></li></ol><p>+ 20 more</p></div>
+</div></section>
+<!-- /build -->
+
+<section class="t-band"><div class="t-wrap">
+    <h2 class="t-h2">Fresh off the fork</h2>
+    <p class="t-sub">The newest TikTok reviews on the map. Tap one to watch it here.</p>
+    <div class="t-row" tabindex="0" role="group" aria-label="Newest reviews">
+<!-- build:latest --><a class="t-vid" data-tiktok="7707069428973817102" href="https://www.tiktok.com/@travelingtastebuds/video/7707069428973817102" target="_blank" rel="noopener"><div><img src="/Images/ttbLogo.png" alt="" loading="lazy"></div><p><b>The Hut</b>Glassboro, NJ</p></a>
+<a class="t-vid" data-tiktok="7706701508619816205" href="https://www.tiktok.com/@travelingtastebuds/video/7706701508619816205" target="_blank" rel="noopener"><div><img src="/Images/spotLogos/scarpinatos-at-wedgwood.jpg" alt="" loading="lazy"></div><p><b>Scarpinato&#x27;s at Wedgwood</b>Turnersville, NJ</p></a>
+<a class="t-vid" data-tiktok="7704469539089648909" href="https://www.tiktok.com/@travelingtastebuds/video/7704469539089648909" target="_blank" rel="noopener"><div><img src="/Images/spotLogos/haddon-culinary.png" alt="" loading="lazy"></div><p><b>Haddon Culinary</b>Collingswood, NJ</p></a>
+<a class="t-vid" data-tiktok="7701482115803729165" href="https://www.tiktok.com/@travelingtastebuds/video/7701482115803729165" target="_blank" rel="noopener"><div><img src="/Images/spotLogos/flying-pig-blackwood.jpg" alt="" loading="lazy"></div><p><b>Flying Pig Blackwood</b>Clementon, NJ</p></a>
+<a class="t-vid" data-tiktok="7696289122276658445" href="https://www.tiktok.com/@travelingtastebuds/video/7696289122276658445" target="_blank" rel="noopener"><div><img src="/Images/ttbLogo.png" alt="" loading="lazy"></div><p><b>Grilliant Greek Gyro</b>Maple Glen, PA</p></a>
+<a class="t-vid" data-tiktok="7694063113460518157" href="https://www.tiktok.com/@travelingtastebuds/video/7694063113460518157" target="_blank" rel="noopener"><div><img src="/Images/spotLogos/il-viaggio-1935.jpg" alt="" loading="lazy"></div><p><b>Il Viaggio 1935</b>Pitman, NJ</p></a>
+<a class="t-vid" data-tiktok="7693684125504441614" href="https://www.tiktok.com/@travelingtastebuds/video/7693684125504441614" target="_blank" rel="noopener"><div><img src="/Images/spotLogos/high-street-deli.jpg" alt="" loading="lazy"></div><p><b>High Street Deli</b>Mullica Hill, NJ</p></a>
+<a class="t-vid" data-tiktok="7693322970663636238" href="https://www.tiktok.com/@travelingtastebuds/video/7693322970663636238" target="_blank" rel="noopener"><div><img src="/Images/spotLogos/la-morelense-plus.jpg" alt="" loading="lazy"></div><p><b>La Morelense Plus</b>Marlton, NJ</p></a>
+<a class="t-vid" data-tiktok="7691840019639586062" href="https://www.tiktok.com/@travelingtastebuds/video/7691840019639586062" target="_blank" rel="noopener"><div><img src="/Images/spotLogos/brysons-pub.jpg" alt="" loading="lazy"></div><p><b>Bryson&#x27;s Pub</b>Pennsauken, NJ</p></a>
+<a class="t-vid" data-tiktok="7691469798303141133" href="https://www.tiktok.com/@travelingtastebuds/video/7691469798303141133" target="_blank" rel="noopener"><div><img src="/Images/ttbLogo.png" alt="" loading="lazy"></div><p><b>Jersey Diner</b>Malaga, NJ</p></a>
+<!-- /build -->
+    </div>
+    <p><a class="t-more" href="/food-reviews">All reviews</a></p>
+</div></section>
+
+<section class="t-band t-deep" id="top5"><div class="t-wrap">
+    <h2 class="t-h2">PJ's rankings. Go ahead, argue.</h2>
+    <div class="t-ranks">
+<!-- build:ranks --><a href="/top-5/wings-south-jersey"><b>Top 5 Wings in South Jersey</b><span>#1: Pic-A-Lilli Inn, Shamong</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+<a href="/top-5/cheesesteaks-philly"><b>Top 5 Cheesesteaks in Philly</b><span>#1: Angelo&#x27;s Pizzeria, Philadelphia</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+<a href="/top-5/burgers-south-jersey"><b>Top 5 Burgers in South Jersey</b><span>#1: Burger Barr, Sewell</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+<a href="/top-5/wildwood-eats"><b>Top 5 Wildwood Eats</b><span>#1: Sam&#x27;s Pizza Palace, Wildwood</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+<a href="/top-5/bars-wildwood"><b>Top 5 Bar Spots in the Wildwoods</b><span>#1: Keenan&#x27;s, North Wildwood</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+<a href="/top-5/cheesesteaks-south-jersey"><b>Top 5 Cheesesteaks in South Jersey</b><span>#1: Lillo&#x27;s Tomato Pies, Hainesport</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+<a href="/top-5/ice-cream-south-jersey"><b>Top 5 Ice Cream Spots in South Jersey</b><span>#1: Leo&#x27;s Yum Yum, Medford</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+<a href="/top-5/pizza-south-jersey"><b>Top 5 Pizza Spots in South Jersey</b><span>#1: Tacconelli&#x27;s, Maple Shade</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+<a href="/top-5/diners-south-jersey"><b>Top 5 Diners in South Jersey</b><span>#1: Angelo&#x27;s Glassboro Diner, Glassboro</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+<a href="/top-5/sandwich-shops-south-jersey"><b>Top 5 Sandwich Shops in South Jersey</b><span>#1: Louie G&#x27;s Roast Beef, Sewell</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+<a href="/top-5/dive-bars-south-jersey"><b>Top 10 Dive Bars in South Jersey</b><span>#1: Golden Nugget Tavern, Berlin</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+<!-- /build -->
+    </div>
+</div></section>
+
+<section class="t-split t-navy">
+    <img src="/Images/site/luongo.jpg" alt="PJ behind a tray piled with barbecue, a burger, mac and cheese and string beans" loading="lazy">
+    <div>
+        <p class="t-note">own a restaurant?</p>
+        <h2 class="t-h2">Put your food in front of South Jersey</h2>
+        <p class="t-sub">185K+ people follow Traveling Tastebuds across TikTok, Instagram, Facebook and YouTube to find out where to eat. Get your place on the map or have PJ come film.</p>
+        <div class="t-btns"><a class="t-btn" href="/get-on-the-map">Get on the map</a><a class="t-btn t-btn-2" href="/services">See packages</a></div>
+    </div>
+</section>
+
+<section class="t-band"><div class="t-wrap">
+    <p class="t-note">out in the wild</p>
+    <h2 class="t-h2">It's not all cheesesteaks</h2>
+    <p class="t-sub">It's mostly cheesesteaks. But there's also Phillies games, sunsets and a fiancée who steals bites.</p>
+    <div class="t-wall">
+        <figure class="t-pol "><img src="/Images/site/jersey.jpg" alt="PJ at Citizens Bank Park from behind, in a jersey that says Traveling Taste Buds 26" loading="lazy"><figcaption>#26 at the Bank</figcaption></figure>
+        <figure class="t-pol "><img src="/Images/site/sunset-dinner.jpg" alt="PJ and Shannon at a waterfront table at sunset" loading="lazy"><figcaption>table with a view</figcaption></figure>
+        <figure class="t-pol "><img src="/Images/site/espresso-martini.jpg" alt="PJ and Shannon at a bar with an espresso martini" loading="lazy"><figcaption>espresso martini o'clock</figcaption></figure>
+        <figure class="t-pol "><img src="/Images/site/cornhole.jpg" alt="PJ holding Shannon up at the Jersey Shore Cornhole Classic" loading="lazy"><figcaption>Cornhole Classic<small>Photo: @itsmediabymo</small></figcaption></figure>
+        <figure class="t-pol "><img src="/Images/site/cruise.jpg" alt="PJ and Shannon at the rail of a ship at sunset" loading="lazy"><figcaption>PJ + Shan</figcaption></figure>
+    </div>
+    <p><a class="t-more" href="/about">Meet PJ</a></p>
+</div></section>
+
+<section class="t-split t-deep">
+    <div>
+        <p class="t-note">bags on the beach</p>
+        <h2 class="t-h2">The Jersey Shore Cornhole Classic</h2>
+        <p class="t-sub">32 teams and one beach at The Wharf in Wildwood. It's coming back in 2027.</p>
+        <div class="t-btns"><a class="t-btn" href="/cornhole">See the tournament</a></div>
+    </div>
+    <img src="/Images/site/cornhole-boards.jpg" alt="Cornhole boards set up on the sand by the water at The Wharf in Wildwood" loading="lazy">
+</section>
+
+<section class="t-band"><div class="t-wrap">
+    <p class="t-note">wear it &amp; save</p>
+    <h2 class="t-h2">Your TTB shirt is a coupon</h2>
+    <p class="t-sub">Wear any TTB merch to these spots and save on your meal.</p>
+    <div class="t-perks" style="margin-top:28px">
+<!-- build:perks --><a class="t-perk" href="/food-map?spot=pic-a-lilli"><b>15% Off</b><span>Pic-a-Lilli, Shamong</span></a>
+<a class="t-perk" href="/food-map?spot=lillos-tomato-pies"><b>20% Off</b><span>Lillo&#x27;s Tomato Pies, Hainesport</span></a>
+<a class="t-perk" href="/food-map?spot=friendly-food-mart"><b>20% Off</b><span>Friendly Food Mart, Woodbury</span></a>
+<a class="t-perk" href="/food-map?spot=pizza-villa"><b>10% Off</b><span>Pizza Villa, Bellmawr</span></a>
+<a class="t-perk" href="/food-map?spot=bank-bar"><b>10% Off</b><span>Bank Bar, Philadelphia</span></a>
+<a class="t-perk" href="/food-map?spot=holy-city-publick-house"><b>10% Off</b><span>Holy City Publick House, Gloucester City</span></a>
+<a class="t-perk" href="/food-map?spot=keg-and-kitchen"><b>15% Off</b><span>Keg and Kitchen, Westmont</span></a>
+<a class="t-perk" href="/food-map?spot=kid-rips-tap-and-tavern"><b>10% Off</b><span>Kid Rip&#x27;s Tap &amp; Tavern, Runnemede</span></a>
+<a class="t-perk" href="/food-map?spot=mount-royal-inn"><b>10% Off</b><span>Mount Royal Inn, Mount Royal</span></a>
+<a class="t-perk" href="/food-map?spot=wilsons-pub"><b>10% Off</b><span>Wilson&#x27;s Pub, Haddon Heights</span></a>
+<!-- /build -->
+    </div>
+    <div class="t-btns"><a class="t-btn" href="/merch">Shop merch</a></div>
+</div></section>
+
     <div id="footer-container"></div>
-
-    <!-- Scripts -->
-    <script src="/js/ttb-config.js"></script>
-    <script src="/js/ttb-data.js"></script>
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
-        crossorigin="anonymous"></script>
-    <script>
-        // ========================================
-        // FEATURED CAROUSEL - 3-card center-highlight
-        // ========================================
-        var currentIndex = 0;
-        var carouselSpots = [];
-        var autoAdvanceTimer = null;
-
-        function buildFeaturedCarousel(spots) {
-            carouselSpots = spots;
-            var track = document.getElementById('featuredCarousel');
-            var dotsContainer = document.getElementById('carouselDots');
-            track.innerHTML = '';
-            dotsContainer.innerHTML = '';
-
-            var esc = TTBData.escapeHtml;
-            var safeTikTok = TTBData.sanitizeTikTokId;
-
-            spots.forEach(function (spot, i) {
-                var card = document.createElement('div');
-                card.className = 'featured-card';
-                card.setAttribute('data-index', i);
-
-                var hasFoodImg = spot.foodImage && spot.foodImage.trim() !== '';
-                card.innerHTML =
-                    '<div class="featured-card-media">' +
-                    (hasFoodImg ? '<img src="' + esc(spot.foodImage) + '" alt="" class="featured-card-bg" loading="lazy">' : '') +
-                    '<div class="featured-card-placeholder' + (hasFoodImg ? ' has-food-bg' : '') + '">' +
-                    '<img src="' + esc(spot.logoImage || '/Images/ttbLogo.png') + '" alt="' + esc(spot.name) + '" class="featured-card-logo"' + (spot.logoBgColor ? ' style="background:' + esc(spot.logoBgColor) + ';"' : '') + '>' +
-                    '<div class="featured-card-play-btn"><i class="fas fa-play" style="margin-left:2px;"></i></div>' +
-                    '</div>' +
-                    '<div class="featured-card-overlay">' +
-                    '<span class="featured-card-name">' + esc(spot.name) + '</span>' +
-                    (spot.discount ? '<span class="featured-card-discount"><i class="fas fa-tag"></i> ' + esc(spot.discount) + '</span>' : '') +
-                    '</div>' +
-                    '</div>';
-
-                // Click: active card opens overlay, inactive cards navigate
-                (function (index) {
-                    card.addEventListener('click', function () {
-                        if (index === currentIndex) {
-                            openTikTokOverlay(index);
-                        } else {
-                            navigateToIndex(index);
-                        }
-                    });
-                })(i);
-
-                track.appendChild(card);
-
-                // Dot
-                var dot = document.createElement('button');
-                dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
-                dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
-                (function (index) {
-                    dot.addEventListener('click', function () {
-                        navigateToIndex(index);
-                    });
-                })(i);
-                dotsContainer.appendChild(dot);
-            });
-
-            // Set initial positions
-            updateCardPositions();
-
-            // Start auto-advance
-            startAutoAdvance();
-
-            // Touch/swipe support
-            var startX = 0;
-            var threshold = 50;
-            track.addEventListener('touchstart', function (e) {
-                startX = e.touches[0].clientX;
-            }, {
-                passive: true
-            });
-            track.addEventListener('touchend', function (e) {
-                var diff = startX - e.changedTouches[0].clientX;
-                if (Math.abs(diff) > threshold) {
-                    navigateCarousel(diff > 0 ? 1 : -1);
-                }
-            }, {
-                passive: true
-            });
-
-            // Pause auto-advance on hover
-            track.addEventListener('mouseenter', function () {
-                stopAutoAdvance();
-            });
-            track.addEventListener('mouseleave', function () {
-                startAutoAdvance();
-            });
-        }
-
-        function navigateCarousel(direction) {
-            var newIndex = currentIndex + direction;
-            if (newIndex < 0) newIndex = carouselSpots.length - 1;
-            if (newIndex >= carouselSpots.length) newIndex = 0;
-            navigateToIndex(newIndex);
-        }
-
-        function navigateToIndex(index) {
-            currentIndex = index;
-
-            // Update dots
-            var dots = document.querySelectorAll('.carousel-dot');
-            dots.forEach(function (dot, i) {
-                dot.classList.toggle('active', i === index);
-            });
-
-            updateCardPositions();
-
-            // Reset auto-advance timer
-            stopAutoAdvance();
-            startAutoAdvance();
-        }
-
-        function updateCardPositions() {
-            var cards = document.querySelectorAll('.featured-card');
-            var total = carouselSpots.length;
-            var prevIdx = (currentIndex - 1 + total) % total;
-            var nextIdx = (currentIndex + 1) % total;
-
-            cards.forEach(function (card, i) {
-                card.classList.remove('position-left', 'position-center', 'position-right');
-                if (i === prevIdx) {
-                    card.classList.add('position-left');
-                } else if (i === currentIndex) {
-                    card.classList.add('position-center');
-                } else if (i === nextIdx) {
-                    card.classList.add('position-right');
-                }
-            });
-        }
-
-        function startAutoAdvance() {
-            stopAutoAdvance();
-            autoAdvanceTimer = setInterval(function () {
-                navigateCarousel(1);
-            }, 6000);
-        }
-
-        function stopAutoAdvance() {
-            if (autoAdvanceTimer) {
-                clearInterval(autoAdvanceTimer);
-                autoAdvanceTimer = null;
-            }
-        }
-
-        // Handle window resize
-        window.addEventListener('resize', function () {
-            updateCardPositions();
-        });
-
-        // ========================================
-        // LOAD ALL DATA DYNAMICALLY
-        // ========================================
-        (async function loadHomepage() {
-            // Show skeleton loaders in carousel
-            var track = document.getElementById('featuredCarousel');
-            var skelPositions = ['position-left', 'position-center', 'position-right'];
-            track.innerHTML = skelPositions.map(function (pos) {
-                return '<div class="featured-card ' + pos + '">' +
-                    '<div class="featured-card-media"><div class="skeleton" style="width:100%;height:100%;position:absolute;inset:0;"></div></div>' +
-                    '</div>';
-            }).join('');
-
-            var spots = [];
-            try {
-                spots = await TTBData.getSpots();
-            } catch (err) {
-                console.error('Failed to load spots:', err);
-                track.innerHTML = '<p style="color:var(--text-muted);padding:2rem;text-align:center;">Could not load reviews right now. Please refresh the page.</p>';
-                return;
-            }
-
-            if (!spots.length) {
-                track.innerHTML = '<p style="color:var(--text-muted);padding:2rem;text-align:center;">No reviews yet — check back soon!</p>';
-                return;
-            }
-
-            // Spot count stat (every spot on the map)
-            document.getElementById('spotCount').textContent = spots.length + '+';
-
-            // The carousel and review player below use TikTok videos only
-            spots = spots.filter(function (s) { return s.tiktokId; });
-
-            // Build the featured carousel
-            buildFeaturedCarousel(spots);
-
-            // Map teaser
-            var teaserMap = L.map('mapTeaserPreview', {
-                zoomControl: false,
-                scrollWheelZoom: false,
-                dragging: false,
-                touchZoom: false,
-                doubleClickZoom: false,
-                attributionControl: true
-            }).setView([39.83, -75.10], 10);
-
-            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: '&copy; OpenStreetMap contributors'
-            }).addTo(teaserMap);
-
-            var teaserIcon = L.divIcon({
-                className: 'custom-marker',
-                html: '<div style="width:14px;height:14px;background:#1e40af;border-radius:50%;border:2px solid white;box-shadow:0 2px 8px rgba(0,0,0,0.15);"></div>',
-                iconSize: [14, 14],
-                iconAnchor: [7, 7]
-            });
-
-            spots.forEach(function (spot) {
-                if (spot.lat && spot.lng) L.marker([spot.lat, spot.lng], {
-                    icon: teaserIcon
-                }).addTo(teaserMap);
-            });
-
-            // Partner discounts
-            var esc = TTBData.escapeHtml;
-            var safeTikTok = TTBData.sanitizeTikTokId;
-            var partnersScroll = document.getElementById('partnersScroll');
-            partnersScroll.innerHTML = '';
-            spots.filter(function (s) {
-                return s.discount;
-            }).forEach(function (spot) {
-                var card = document.createElement('div');
-                card.className = 'partner-card';
-                card.innerHTML =
-                    '<img src="' + esc(spot.logoImage || '') + '" alt="' + esc(spot.name) + '"' + (spot.logoBgColor ? ' style="background:' + esc(spot.logoBgColor) + '; padding:6px;"' : '') + '>' +
-                    '<div class="partner-card-name">' + esc(spot.name) + '</div>' +
-                    '<div class="partner-card-discount">' + esc(spot.discount) + '</div>';
-                card.addEventListener('click', function () {
-                    openTikTokModal(safeTikTok(spot.tiktokId), spot.name);
-                });
-                partnersScroll.appendChild(card);
-            });
-        })();
-
-        // ========================================
-        // TIKTOK OVERLAY
-        // ========================================
-        function openTikTokOverlay(spotIndex) {
-            var spot = carouselSpots[spotIndex];
-            if (!spot) return;
-
-            var overlay = document.getElementById('tiktokOverlay');
-            var iframe = document.getElementById('tiktokOverlayIframe');
-            var loader = document.getElementById('tiktokOverlayLoader');
-            var title = document.getElementById('tiktokOverlayTitle');
-            var counter = document.getElementById('tiktokOverlayCounter');
-
-            // Set content
-            title.textContent = spot.name;
-            counter.textContent = (spotIndex + 1) + ' / ' + carouselSpots.length;
-            overlay.setAttribute('data-index', spotIndex);
-
-            // Show loader, load iframe
-            loader.classList.remove('hidden');
-            iframe.src = 'https://www.tiktok.com/embed/' + TTBData.sanitizeTikTokId(spot.tiktokId);
-            iframe.addEventListener('load', function () {
-                loader.classList.add('hidden');
-            }, {
-                once: true
-            });
-
-            // Show overlay
-            overlay.classList.add('active');
-            document.body.style.overflow = 'hidden';
-            stopAutoAdvance();
-        }
-
-        function closeTikTokOverlay() {
-            var overlay = document.getElementById('tiktokOverlay');
-            var iframe = document.getElementById('tiktokOverlayIframe');
-
-            overlay.classList.remove('active');
-            document.body.style.overflow = '';
-            iframe.removeAttribute('src');
-            startAutoAdvance();
-        }
-
-        function navigateOverlay(direction) {
-            var overlay = document.getElementById('tiktokOverlay');
-            var idx = parseInt(overlay.getAttribute('data-index'), 10);
-            var newIdx = idx + direction;
-            if (newIdx < 0) newIdx = carouselSpots.length - 1;
-            if (newIdx >= carouselSpots.length) newIdx = 0;
-
-            // Also sync the carousel behind the overlay
-            navigateToIndex(newIdx);
-            openTikTokOverlay(newIdx);
-        }
-
-        // Overlay event listeners
-        document.getElementById('tiktokOverlayClose').addEventListener('click', closeTikTokOverlay);
-        document.getElementById('tiktokOverlayBackdrop').addEventListener('click', closeTikTokOverlay);
-        document.getElementById('tiktokOverlayPrev').addEventListener('click', function () {
-            navigateOverlay(-1);
-        });
-        document.getElementById('tiktokOverlayNext').addEventListener('click', function () {
-            navigateOverlay(1);
-        });
-        document.addEventListener('keydown', function (e) {
-            var overlay = document.getElementById('tiktokOverlay');
-            if (!overlay.classList.contains('active')) return;
-            if (e.key === 'Escape') closeTikTokOverlay();
-            if (e.key === 'ArrowLeft') navigateOverlay(-1);
-            if (e.key === 'ArrowRight') navigateOverlay(1);
-        });
-
-        // Legacy wrapper for partner cards section
-        function openTikTokModal(videoId, name) {
-            var idx = carouselSpots.findIndex(function (s) {
-                return TTBData.sanitizeTikTokId(s.tiktokId) === TTBData.sanitizeTikTokId(videoId);
-            });
-            if (idx >= 0) {
-                navigateToIndex(idx);
-                openTikTokOverlay(idx);
-            } else {
-                // Fallback: open directly with video ID
-                var overlay = document.getElementById('tiktokOverlay');
-                var iframe = document.getElementById('tiktokOverlayIframe');
-                var loader = document.getElementById('tiktokOverlayLoader');
-                var title = document.getElementById('tiktokOverlayTitle');
-                var counter = document.getElementById('tiktokOverlayCounter');
-
-                title.textContent = name;
-                counter.textContent = '';
-                loader.classList.remove('hidden');
-                iframe.src = 'https://www.tiktok.com/embed/' + TTBData.sanitizeTikTokId(videoId);
-                iframe.addEventListener('load', function () {
-                    loader.classList.add('hidden');
-                }, {
-                    once: true
-                });
-                overlay.classList.add('active');
-                document.body.style.overflow = 'hidden';
-            }
-        }
-
-        // ========================================
-        // QUESTION OF THE DAY
-        // ========================================
-        const questionWidget = document.querySelector(".question-of-the-day-widget");
-        const questionWidgetExitBtn = document.querySelector(".exitBtn");
-        const questionPopUp = document.querySelector(".question-of-the-day");
-        const questionBackDrop = document.querySelector(".backdrop");
-        const widgetChevron = document.querySelector(".widget-chevron-left");
-
-        questionWidgetExitBtn.addEventListener("click", (event) => {
-            questionWidget.style.transform = "translateX(130%)";
-            widgetChevron.style.opacity = "1";
-            event.stopPropagation();
-        });
-
-        widgetChevron.addEventListener("click", () => {
-            questionWidget.style.transform = "translateX(0)";
-            widgetChevron.style.opacity = "0";
-        });
-
-        questionWidget.addEventListener("click", () => {
-            document.querySelector(".question-of-the-day").style.display = "block";
-            document.querySelector(".backdrop").style.display = "block";
-        });
-
-        const questionExitBtn = document.querySelector(".questionExitBtn");
-        questionExitBtn.addEventListener("click", () => {
-            document.querySelector(".question-of-the-day").style.display = "none";
-            document.querySelector(".backdrop").style.display = "none";
-        });
-
-        const questions = [{
-            question: "Where is this food from? (Hint: It's in Glassboro, New Jersey)",
-            imageUrl: "/Images/qotdImages/peterAndSons.jpeg",
-            acceptedAnswers: ["peter and sons", "peter & sons", "peter &amp; sons", "peter and son"],
-            correctFeedback: "Correct! Way to go, you know your New Jersey food spots! Come back tomorrow for another question!",
-            incorrectFeedback: "That's not quite it - the correct answer was Peter and Sons. Stay tuned for tomorrow's Question of the Day!",
-        }];
-
-        const today = new Date();
-        const questionIndex = (today.getDate() - 1) % questions.length;
-        const currentQuestion = questions[questionIndex].question;
-        const currentImage = questions[questionIndex].imageUrl;
-
-        document.querySelector(".question-text").innerText = currentQuestion;
-        document.getElementById("question-image").src = currentImage;
-
-        let score = parseInt(localStorage.getItem("score")) || 0;
-        let answeredCorrectly = localStorage.getItem("answeredCorrectly");
-        let previousQuestion = localStorage.getItem("question");
-
-        if (previousQuestion !== currentQuestion) {
-            answeredCorrectly = false;
-            localStorage.setItem("answeredCorrectly", false);
-        }
-
-        const qotdContainer = document.querySelector(".qotdContainer");
-        const submitButton = document.querySelector(".submit-button");
-        const feedback = document.querySelector(".feedback");
-        const leaderboard = document.querySelector(".leaderboard");
-
-        submitButton.addEventListener("click", () => {
-            const answer = document.querySelector('input[type="ttbText"]').value.trim().toLowerCase();
-            const acceptedAnswers = questions[questionIndex].acceptedAnswers;
-
-            if (answeredCorrectly === "true" || answeredCorrectly === true) {
-                qotdContainer.style.display = "block";
-                feedback.innerText = "You already got it right! Tune in tomorrow for another foodie question!";
-                leaderboard.innerHTML = "You are on a " + score + " day streak! Way to go!";
-            } else if (acceptedAnswers.includes(answer)) {
-                qotdContainer.style.display = "block";
-                feedback.innerText = questions[questionIndex].correctFeedback;
-                score++;
-                answeredCorrectly = true;
-                leaderboard.innerHTML = "You are on a " + score + " day streak! Way to go!";
-            } else {
-                qotdContainer.style.display = "block";
-                feedback.innerText = questions[questionIndex].incorrectFeedback;
-            }
-
-            localStorage.setItem("score", score);
-            localStorage.setItem("question", currentQuestion);
-            localStorage.setItem("answeredCorrectly", answeredCorrectly);
-        });
-
-        // ========================================
-        // SCROLL ANIMATIONS
-        // ========================================
-        const observerOptions = {
-            threshold: 0.1
-        };
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
-
-        // ========================================
-        // LOAD FOOTER
-        // ========================================
-        fetch('/footer.html')
-            .then(r => r.text())
-            .then(html => {
-                document.getElementById('footer-container').innerHTML = html;
-            })
-            .catch(() => { });
-    </script>
+    <script src="/js/site.js"></script>
 </body>
 
 </html>
