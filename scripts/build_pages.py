@@ -335,7 +335,43 @@ def short(n):
 
 PLATFORMS = (('tiktok', 'TikTok'), ('instagram', 'Instagram'), ('facebook', 'Facebook'))
 
-def results_page(data, by_name):
+def stories_html(data):
+    """What owners said afterwards. Only approved stories belong in data/stories.json (the repo is public).
+    Set TTB_STORIES to a file outside the repo to preview ones that still need an OK; those carry an "ask" and get a stamp."""
+    ask = lambda x: '<p class="t-ask">Preview only. %s.</p>' % e(x['ask']) if x.get('ask') else ''
+    out = ''
+    f = data.get('feature')
+    if f:
+        out += '''<section class="t-split t-navy t-story">
+    <img src="%s" alt="%s">
+    <div>
+        <h2 class="t-h2">%s</h2>
+        <p class="t-sub">%s</p>
+        <dl>%s</dl>
+        <p class="t-win">%s</p>%s
+    </div>
+</section>
+''' % (e(f['photo']), e(f['alt']), e(f['title']), e(f['text']),
+       ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (e(label), e(n)) for n, label in f['numbers']), e(f['win']), ask(f))
+    if data['stories']:
+        items = ''
+        for s in data['stories']:
+            said = '<blockquote>\u201c%s\u201d</blockquote>' % e(s['quote']) if s.get('quote') else '<p class="t-claim">%s</p>' % e(s['claim'])
+            items += '<li>%s%s<p class="t-who"><b>%s</b>%s</p>%s%s</li>\n' % (
+                said, '<p>%s</p>' % e(s['note']) if s.get('note') else '', e(s['name']),
+                e('. '.join(x for x in (s.get('by'), s['town'], s['when']) if x)),
+                '<p class="t-saw"><b>%s</b> views</p>' % short(s['views']) if s.get('views') else '', ask(s))
+        out += '''<section class="t-band" id="owners"><div class="t-wrap">
+    <h2 class="t-h2">Then the owners write back</h2>
+    <p class="t-sub">Views are nice. This is the part they care about.</p>
+    <ul class="t-said">
+%s    </ul>
+    <p class="t-fine">Owners' own words, used with their OK. Views are TikTok, Instagram and Facebook where I have them, counted %s. Every place is different, so I can't promise you a line out the door.</p>
+</div></section>
+''' % (items, e(data['checked']))
+    return out
+
+def results_page(data, by_name, stories):
     """Proof for restaurant owners: real view counts, then a form."""
     total = lambda v: sum(v[k] for k, _ in PLATFORMS)
     videos = sorted(data['videos'], key=total, reverse=True)
@@ -366,7 +402,7 @@ def results_page(data, by_name):
 <section class="t-band t-white"><div class="t-wrap"><dl class="t-big">
     <div><dt>views on Instagram and Facebook in 2026</dt><dd>%s</dd></div>%s
 </dl></div></section>
-<section class="t-band t-deep" id="numbers"><div class="t-wrap">
+%s<section class="t-band t-deep" id="numbers"><div class="t-wrap">
     <h2 class="t-h2">What one review can do</h2>
     <p class="t-sub">My ten most-watched reviews since July, each one a single video about a single place.</p>
     <p class="t-res-key">%s</p>
@@ -400,7 +436,7 @@ def results_page(data, by_name):
         <div style="margin-top:14px"><a href="/services" style="color:var(--navy);font-weight:700">Full package details</a></div>
     </div>
 </div></section>
-''' % ('{:,}+'.format(whole // 10000 * 10000), e(data['yearViews']), ''.join('<div><dt>followers on %s</dt><dd>%s</dd></div>' % (e(n), e(x)) for n, x in data['followers']),
+''' % ('{:,}+'.format(whole // 10000 * 10000), e(data['yearViews']), ''.join('<div><dt>followers on %s</dt><dd>%s</dd></div>' % (e(n), e(x)) for n, x in data['followers']), stories_html(stories),
        ''.join('<span><i class="%s"></i>%s</span>' % p for p in PLATFORMS), rows, e(data['checked']), FORM)
     return page('results', 'Restaurant Marketing Results | Traveling Tastebuds',
                 'Real view counts from PJ of Traveling Tastebuds, one of South Jersey\'s food reviewers. See what a single video did for local restaurants and book a shoot.',
@@ -726,7 +762,8 @@ def main():
 ''' % (len(spots), len(spots), chips('show', [('all', 'All'), ('been', 'Been there'), ('not', 'Still need to try')])) + tail))
 
     # ----- results, day trips and events -----
-    urls.append(results_page(load('data/results.json'), by_name))
+    urls.append(results_page(load('data/results.json'), by_name,
+                             load(os.environ.get('TTB_STORIES') or 'data/stories.json')))
     trip_urls, trip_cards = trip_pages(trips, by_name, unsure, streets, ranked)
     urls += trip_urls
     urls.append(events_page(load('data/events.json')))
