@@ -535,3 +535,7 @@ h1, h2, h3, h4, h5, h6, .section-title, .hero-title, .brand-font { font-family: 
 .t-saw b { font: 400 34px/1 var(--display); color: var(--red); margin-right: 4px; }
 .t-ask { display: inline-block; margin: 12px 0 0 !important; padding: 7px 12px; background: #ffe08a; color: #3a2a00; border: 2px dashed #8a6400; font-weight: 700; font-size: 14px; line-height: 1.35; }
 @media (max-width: 760px) { .t-said { grid-template-columns: 1fr; } .t-story > img { max-height: 420px; } }
+.t-model { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 72px; align-items: start; }
+.t-model h3 { margin: 0 0 6px; font: 400 clamp(36px, 4vw, 54px)/1 var(--display); letter-spacing: .01em; color: var(--navy); }
+.t-model p { margin: 0 0 12px; }
+@media (max-width: 760px) { .t-model { grid-template-columns: 1fr; } }

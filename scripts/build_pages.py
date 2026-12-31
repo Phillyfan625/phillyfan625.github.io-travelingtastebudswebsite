@@ -331,6 +331,8 @@ def directions(*stops):
     return url
 
 def short(n):
+    if n >= 1000000:
+        return '%d.%dM' % (n // 1000000, n // 100000 % 10)
     return '%dK' % (n // 1000) if n >= 1000 else str(n)
 
 PLATFORMS = (('tiktok', 'TikTok'), ('instagram', 'Instagram'), ('facebook', 'Facebook'))
@@ -340,6 +342,21 @@ def stories_html(data):
     Set TTB_STORIES to a file outside the repo to preview ones that still need an OK; those carry an "ask" and get a stamp."""
     ask = lambda x: '<p class="t-ask">Preview only. %s.</p>' % e(x['ask']) if x.get('ask') else ''
     out = ''
+    m = data.get('model')
+    if m:
+        out += '''<section class="t-band" id="on-camera"><div class="t-wrap t-model">
+    <div>
+        <h2 class="t-h2">%s</h2>
+        <p class="t-sub">%s</p>
+    </div>
+    <div>
+        <h3>%s</h3>
+        <p class="t-saw"><b>%s</b> views</p>
+        <p>%s</p>
+        %s
+    </div>
+</div></section>
+''' % (e(m['title']), e(m['text']), e(m['name']), short(m['views']), e(m['story']), ask(m))
     f = data.get('feature')
     if f:
         out += '''<section class="t-split t-navy t-story">
@@ -370,6 +387,28 @@ def stories_html(data):
 </div></section>
 ''' % (items, e(data['checked']))
     return out
+
+def alltime_html(data):
+    """The biggest restaurant videos ever, one video per place (TikTok + Instagram copies of the same video)."""
+    videos = sorted(data.get('allTime', []), key=lambda v: -(v['tiktok'] + v['instagram']))
+    if not videos:
+        return ''
+    top = videos[0]['tiktok'] + videos[0]['instagram']
+    rows = ''
+    for v in videos:
+        n = v['tiktok'] + v['instagram']
+        parts = [(k, name, v[k]) for k, name in PLATFORMS[:2] if v[k]]
+        rows += ('<li><div class="t-res-name"><b>%s</b><span>%s. %s</span></div><div class="t-res-num"><b>%s</b><span>views</span></div>'
+                 '<div class="t-res-bar" style="width:%.1f%%" aria-hidden="true">%s</div><p>%s</p></li>\n') % (
+            e(v['name']), e(v['town']), e(v['when']), short(n), 100 * n / top,
+            ''.join('<i class="%s" style="flex:%d"></i>' % (k, x) for k, _, x in parts),
+            ''.join('<span>%s %s</span>' % (name, short(x)) for _, name, x in parts))
+    return '''    <h2 class="t-h2" id="all-time" style="margin-top:72px">The biggest ones ever</h2>
+    <p class="t-sub">Six years of restaurant reviews. These are the ones that got away from me.</p>
+    <ol class="t-res">
+%s    </ol>
+    <p class="t-fine">Lifetime TikTok and Instagram views as of July 2026, one video per place.</p>
+''' % rows
 
 def results_page(data, by_name, stories):
     """Proof for restaurant owners: real view counts, then a form."""
@@ -409,7 +448,7 @@ def results_page(data, by_name, stories):
     <ol class="t-res">
 %s    </ol>
     <p class="t-fine">Counted %s, from the stats inside each app, rounded down. Shares are TikTok and Instagram. Grubr went up before I was tracking Facebook, so its Facebook views aren't in there. Every place is different, so I can't promise you a number.</p>
-</div></section>
+%s</div></section>
 <section class="t-band" id="book"><div class="t-wrap t-sign-up" style="align-items:start">
     <div>
         <h2 class="t-h2">Want your place up there?</h2>
@@ -437,7 +476,7 @@ def results_page(data, by_name, stories):
     </div>
 </div></section>
 ''' % ('{:,}+'.format(whole // 10000 * 10000), e(data['yearViews']), ''.join('<div><dt>followers on %s</dt><dd>%s</dd></div>' % (e(n), e(x)) for n, x in data['followers']), stories_html(stories),
-       ''.join('<span><i class="%s"></i>%s</span>' % p for p in PLATFORMS), rows, e(data['checked']), FORM)
+       ''.join('<span><i class="%s"></i>%s</span>' % p for p in PLATFORMS), rows, e(data['checked']), alltime_html(stories), FORM)
     return page('results', 'Restaurant Marketing Results | Traveling Tastebuds',
                 'Real view counts from PJ of Traveling Tastebuds, one of South Jersey\'s food reviewers. See what a single video did for local restaurants and book a shoot.',
                 [('Home', '/'), ('Results', '/results')], body)
